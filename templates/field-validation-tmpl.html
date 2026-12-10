@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Validação de Reengenharias — {{PROJECT_NAME}}</title>
+<style>
+  :root{
+    --navy:#1E3A5F; --steel:#3E6B9E; --sky:#5B9BD5;
+    --gold:#C8982A; --gold-light:#E8C85A;
+    --white:#fff; --g50:#F8FAFC; --g100:#F1F5F9; --g200:#E2E8F0; --g300:#CBD5E1;
+    --g400:#94A3B8; --g500:#64748B; --g600:#475569; --g700:#334155; --g800:#1E293B; --g900:#0F172A;
+    --success:#16A34A; --success-bg:#F0FDF4; --warning:#CA8A04; --warning-bg:#FEFCE8;
+    --error:#DC2626; --error-bg:#FEF2F2; --info:#2563EB; --info-bg:#EFF6FF;
+    --ele:#F59E0B; --spda:#8B5CF6; --hid:#3B82F6; --esp:#10B981;
+    --hero:linear-gradient(135deg,#1E3A5F 0%,#3E6B9E 50%,#5B9BD5 100%);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--g800);background:var(--g100);line-height:1.5;font-size:.9375rem}
+  .wrap{max-width:1080px;margin:0 auto;background:var(--white);box-shadow:0 20px 40px rgba(30,58,95,.16)}
+  header.hero{background:var(--hero);color:var(--white);padding:2.4rem 2.5rem;position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;top:-40%;right:-10%;width:360px;height:360px;border-radius:50%;background:rgba(200,152,42,.12)}
+  .hero .kicker{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light);font-weight:600}
+  .hero h1{font-size:1.9rem;font-weight:800;margin:.5rem 0 .3rem;line-height:1.15}
+  .hero .sub{font-size:1rem;color:#cbdaeb;font-weight:400}
+  .hero .meta{margin-top:1rem;display:flex;gap:1.6rem;flex-wrap:wrap;font-size:.82rem;color:#dbe6f2}
+  .hero .meta b{color:var(--white);font-weight:600}
+
+  .howto{background:var(--warning-bg);border-bottom:1px solid var(--g200);padding:1rem 2.5rem;font-size:.85rem;color:var(--g700)}
+  .howto b{color:var(--navy)}
+  .howto ol{margin:.4rem 0 0 1.2rem}
+
+  /* Toolbar */
+  .toolbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;padding:.7rem 2.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+  .toolbar .counts{display:flex;gap:.8rem;font-size:.78rem;flex-wrap:wrap}
+  .toolbar .pill{background:rgba(255,255,255,.12);border-radius:1rem;padding:.2rem .7rem}
+  .toolbar .pill b{color:var(--gold-light)}
+  .toolbar .grow{flex:1}
+  .toolbar button{background:var(--gold);color:#fff;border:none;border-radius:.4rem;padding:.5rem .9rem;font-weight:700;font-size:.8rem;cursor:pointer}
+  .toolbar button.sec{background:rgba(255,255,255,.15)}
+  .toolbar select{border-radius:.4rem;border:none;padding:.45rem .6rem;font-size:.78rem}
+
+  main{padding:2rem 2.5rem}
+  .sec-title{display:flex;align-items:center;gap:.6rem;font-size:1.25rem;font-weight:700;color:var(--navy);margin:1.8rem 0 1rem;padding-bottom:.5rem;border-bottom:3px solid var(--gold)}
+  .sec-title .n{background:var(--navy);color:#fff;width:30px;height:30px;border-radius:.45rem;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem}
+  p.lead{color:var(--g600);margin-bottom:.6rem}
+
+  .card{background:var(--white);border:1px solid var(--g200);border-left:5px solid var(--g400);border-radius:.7rem;box-shadow:0 2px 8px rgba(30,58,95,.08);padding:1.3rem 1.4rem;margin-bottom:1.3rem}
+  .card.ele{border-left-color:var(--ele)} .card.spda{border-left-color:var(--spda)}
+  .card.hid{border-left-color:var(--hid)} .card.cond{border-left-color:var(--warning);background:#fffdf5}
+  .card.def{border-left-color:var(--g400);background:var(--g50)}
+  .card-head{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem}
+  .card-head .id{font-size:1.1rem;font-weight:800;color:var(--navy)}
+  .card-head .ti{font-size:1rem;font-weight:600;color:var(--g800);flex:1 1 100%;margin-top:.15rem}
+  .badge{font-size:.66rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:.18rem .5rem;border-radius:.35rem;border:1px solid}
+  .b-ele{background:#FEF3C7;color:#92400E;border-color:#F59E0B}
+  .b-spda{background:#EDE9FE;color:#5B21B6;border-color:#8B5CF6}
+  .b-hid{background:#DBEAFE;color:#1E40AF;border-color:#3B82F6}
+  .b-alta{background:#FEE2E2;color:#991B1B;border-color:#EF4444}
+  .b-media{background:#FEF3C7;color:#92400E;border-color:#F59E0B}
+  .b-baixa{background:#F1F5F9;color:#475569;border-color:#CBD5E1}
+  .b-entra{background:#DCFCE7;color:#166534;border-color:#16A34A}
+  .b-cond{background:#FEFCE8;color:#854D0E;border-color:#CA8A04}
+  .b-alerta{background:#FEF2F2;color:#991B1B;border-color:#DC2626}
+
+  .blk{margin-bottom:.7rem}
+  .blk h4{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--steel);font-weight:700;margin-bottom:.25rem}
+  .blk p,.blk ul{font-size:.86rem;color:var(--g700);line-height:1.55}
+  .blk ul{padding-left:1.1rem;margin-top:.15rem}
+  .blk li{margin-bottom:.15rem}
+  .lit{color:var(--navy);font-style:italic}
+  .calc{background:var(--g50);border:1px solid var(--g200);border-radius:.45rem;padding:.6rem .8rem;font-family:'JetBrains Mono','Fira Code',monospace;font-size:.76rem;color:var(--g700);line-height:1.6;white-space:pre-wrap}
+  .att{background:var(--warning-bg);border-left:3px solid var(--warning);border-radius:.35rem;padding:.55rem .8rem}
+  .norm{background:var(--info-bg);border-left:3px solid var(--info);border-radius:.35rem;padding:.55rem .8rem}
+
+  /* Controles de validação */
+  .controls{margin-top:1rem;padding-top:.9rem;border-top:1px dashed var(--g300)}
+  .controls .q{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--g500);font-weight:700;margin-bottom:.4rem}
+  .opts{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem}
+  .opt{cursor:pointer;border:1.5px solid var(--g300);border-radius:.45rem;padding:.4rem .8rem;font-size:.8rem;font-weight:600;color:var(--g600);background:#fff;user-select:none;transition:.12s}
+  .opt:hover{border-color:var(--steel)}
+  .opt.sel-procede{background:var(--success);color:#fff;border-color:var(--success)}
+  .opt.sel-ajustar{background:var(--warning);color:#fff;border-color:var(--warning)}
+  .opt.sel-descartar{background:var(--error);color:#fff;border-color:var(--error)}
+  .opt.sel-duvida{background:var(--info);color:#fff;border-color:var(--info)}
+  .notes{width:100%;border:1px solid var(--g300);border-radius:.45rem;padding:.6rem .7rem;font-size:.85rem;font-family:inherit;resize:vertical;min-height:54px}
+  .notes:focus{outline:none;border-color:var(--steel)}
+  .valbox{font-size:.78rem;color:var(--g500);margin-top:.4rem}
+  .valbox input{width:130px;border:1px solid var(--g300);border-radius:.35rem;padding:.3rem .5rem;font-size:.82rem;font-family:inherit}
+
+  footer{background:var(--navy);color:#9fb6cd;text-align:center;padding:1.2rem;font-size:.76rem}
+  footer b{color:#fff}
+
+  /* Modal export */
+  .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:100;align-items:center;justify-content:center;padding:1rem}
+  .modal.open{display:flex}
+  .modal .box{background:#fff;border-radius:.7rem;max-width:760px;width:100%;max-height:85vh;display:flex;flex-direction:column;overflow:hidden}
+  .modal .box header{background:var(--navy);color:#fff;padding:1rem 1.3rem;display:flex;justify-content:space-between;align-items:center}
+  .modal .box header h3{font-size:1rem}
+  .modal .box header button{background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:.35rem;padding:.35rem .7rem;cursor:pointer}
+  .modal textarea{flex:1;border:none;padding:1rem 1.3rem;font-family:'JetBrains Mono',monospace;font-size:.78rem;resize:none;line-height:1.55}
+  .modal .acts{padding:.8rem 1.3rem;border-top:1px solid var(--g200);display:flex;gap:.6rem;justify-content:flex-end}
+  .modal .acts button{background:var(--gold);color:#fff;border:none;border-radius:.4rem;padding:.5rem 1rem;font-weight:700;cursor:pointer}
+  @media (max-width:760px){ main,header.hero,.howto,.toolbar{padding-left:1.2rem;padding-right:1.2rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Engenharia de Valor · Validação de Campo · Instalações Prediais</div>
+    <h1>Validação de Reengenharias — {{PROJECT_NAME}}</h1>
+    <div class="sub">Percorra cada item olhando o projeto e marque sua decisão. Ao final, exporte e devolva ao conselho.</div>
+    <div class="meta">
+      <span><b>Empreendimento:</b> {{PROJECT_NAME}}</span>
+      <span><b>Local:</b> {{PROJECT_LOCATION}}</span>
+      <span><b>Projetista:</b> {{PROJECT_DESIGNER}}</span>
+      <span><b>Fase:</b> {{PROJECT_STAGE}}</span>
+    </div>
+  </header>
+
+  <div class="howto">
+    <b>Como usar este documento:</b>
+    <ol>
+      <li>Leia cada card e compare com o projeto / sua leitura de campo.</li>
+      <li>Marque <b>Procede</b>, <b>Ajustar</b>, <b>Descartar</b> ou <b>Dúvida</b> e escreva suas notas (valores reais, correções, contexto).</li>
+      <li>As marcações ficam salvas neste navegador automaticamente (não perde ao fechar).</li>
+      <li>Ao terminar, clique em <b>Exportar resumo</b>, copie o texto e cole de volta no conselho para o relatório final.</li>
+    </ol>
+  </div>
+
+  <div class="toolbar">
+    <div class="counts">
+      <span class="pill">Total: <b id="c-total">0</b></span>
+      <span class="pill">Procede: <b id="c-procede">0</b></span>
+      <span class="pill">Ajustar: <b id="c-ajustar">0</b></span>
+      <span class="pill">Descartar: <b id="c-descartar">0</b></span>
+      <span class="pill">Dúvida: <b id="c-duvida">0</b></span>
+      <span class="pill">Sem marcar: <b id="c-vazio">0</b></span>
+    </div>
+    <div class="grow"></div>
+    <select id="filter" onchange="applyFilter()">
+      <option value="all">Mostrar todos</option>
+      <option value="procede">Só Procede</option>
+      <option value="ajustar">Só Ajustar</option>
+      <option value="descartar">Só Descartar</option>
+      <option value="duvida">Só Dúvida</option>
+      <option value="vazio">Só sem marcar</option>
+    </select>
+    <button class="sec" onclick="resetAll()">Limpar</button>
+    <button onclick="exportSummary()">Exportar resumo</button>
+  </div>
+
+  <main>
+
+    <section>
+      <div class="sec-title"><span class="n">1</span> Reengenharias propostas</div>
+      <p class="lead">{{INTRO_LEAD}} <!-- Ex: "N itens identificados na análise das X pranchas. Cada card traz o estado atual com citação literal, proposta, embasamento, cálculo e pontos de atenção. O status indica como o item entra no resultado consolidado." --></p>
+
+      <!-- ============================================================= -->
+      <!-- {{RE_CARDS}} — inserir 1 card por reengenharia aqui.          -->
+      <!-- Classes de card: ele | spda | hid | esp | cond | def          -->
+      <!-- Badges de status: b-entra (entra no montante) | b-cond        -->
+      <!--   (condicional/investimento/lead) | b-alerta (virou alerta)   -->
+      <!-- Badges de prioridade: b-alta | b-media | b-baixa              -->
+      <!-- Badges de disciplina: b-ele | b-spda | b-hid | b-esp          -->
+      <!-- REGRA (R10.1): "Estado Atual" SEMPRE com citação literal em    -->
+      <!--   <span class="lit">"..."</span>. Sem adjetivo.               -->
+      <!-- REGRA (R10.3): incluir <div class="calc"> com cálculo de       -->
+      <!--   sanidade dimensional quando houver número.                  -->
+      <!-- Os controles de validação (Procede/Ajustar/Descartar/Dúvida + -->
+      <!--   notas + valor) são injetados automaticamente pelo JS em      -->
+      <!--   QUALQUER .card[data-id]. Não precisa adicioná-los à mão.     -->
+      <!-- ============================================================= -->
+
+      <!-- CARD DE EXEMPLO (substituir/replicar) -->
+      <div class="card ele" data-id="RE-01">
+        <div class="card-head">
+          <span class="id">RE-01</span>
+          <span class="badge b-ele">{{DISCIPLINA}}</span>
+          <span class="badge b-alta">{{PRIORIDADE}}</span>
+          <span class="badge b-entra">{{STATUS}}</span>
+          <span class="ti">{{TITULO_DA_RE}}</span>
+        </div>
+        <div class="blk"><h4>Estado Atual</h4><p>{{ESTADO_ATUAL — com <span class="lit">"citação literal da prancha"</span> (R10.1)}}</p></div>
+        <div class="blk"><h4>Proposta</h4><p>{{PROPOSTA — ações concretas}}</p></div>
+        <div class="blk norm"><h4>Embasamento</h4><p>{{NBR + item específico}}</p></div>
+        <div class="blk"><h4>Cálculo de Sanidade</h4><div class="calc">{{CÁLCULO DIMENSIONAL COM UNIDADES (R10.3)}}</div></div>
+        <div class="blk att"><h4>Pontos de Atenção</h4><ul><li>{{ponto 1}}</li><li>{{ponto 2}}</li></ul></div>
+      </div>
+      <!-- /CARD DE EXEMPLO -->
+
+    </section>
+
+    <section>
+      <div class="sec-title"><span class="n">2</span> Itens "A Definir" no projeto (não quantificáveis agora)</div>
+      <p class="lead">{{DEF_LEAD}} <!-- Itens grafados "A DEFINIR" / dependentes de projeto ausente. Omitir esta seção inteira se o projeto estiver completo. --></p>
+
+      <!-- {{DEF_CARDS}} — 1 card .def por bloco de itens em aberto. Omitir seção se vazia. -->
+      <div class="card def" data-id="DEF-01">
+        <div class="card-head">
+          <span class="id">DEF-01</span>
+          <span class="badge b-ele">{{DISCIPLINA}}</span>
+          <span class="ti">{{TÍTULO DO BLOCO EM ABERTO}}</span>
+        </div>
+        <div class="blk"><h4>O que está em aberto</h4><ul><li>{{item "A DEFINIR" com citação literal}}</li></ul></div>
+        <div class="blk att"><h4>O que destrava valor</h4><p>{{qual dado/projeto destrava a quantificação}}</p></div>
+      </div>
+
+    </section>
+
+    <section>
+      <div class="sec-title"><span class="n">3</span> Confirmações que preciso de você</div>
+      <p class="lead">{{CONF_LEAD}} <!-- Perguntas objetivas que fecham o valor das melhores REs. Omitir seção se não houver. --></p>
+
+      <!-- {{CONF_CARDS}} — 1 card .def por confirmação pendente. -->
+      <div class="card def" data-id="CONF-01">
+        <div class="card-head"><span class="id">CONF-01</span><span class="badge b-ele">{{DISCIPLINA}}</span><span class="ti">{{PERGUNTA CURTA}}</span></div>
+        <div class="blk"><p>{{detalhe da confirmação e qual RE ela fecha}}</p></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <b>{{COMPANY}}</b> · Engenharia de Valor · Instalações Prediais<br>
+    {{PROJECT_NAME}} · Documento de validação de campo · {{DATE}}
+  </footer>
+
+</div>
+
+<!-- Modal de export -->
+<div class="modal" id="modal">
+  <div class="box">
+    <header><h3>Resumo da validação — copie e cole de volta no conselho</h3><button onclick="closeModal()">Fechar</button></header>
+    <textarea id="exportText" readonly></textarea>
+    <div class="acts"><button onclick="copyText()">Copiar para a área de transferência</button></div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = '{{PROJECT_SLUG}}-validacao-v1';
+  const cards = Array.from(document.querySelectorAll('.card[data-id]'));
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch(e){ state = {}; }
+
+  const OPTS = [
+    {k:'procede', label:'Procede'},
+    {k:'ajustar', label:'Ajustar'},
+    {k:'descartar', label:'Descartar'},
+    {k:'duvida', label:'Dúvida'}
+  ];
+
+  function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); updateCounts(); }
+
+  function buildControls(card){
+    const id = card.dataset.id;
+    if(!state[id]) state[id] = {decision:'', note:'', value:''};
+    const wrap = document.createElement('div');
+    wrap.className = 'controls';
+    const q = document.createElement('div'); q.className='q'; q.textContent='Sua decisão'; wrap.appendChild(q);
+    const opts = document.createElement('div'); opts.className='opts';
+    OPTS.forEach(o=>{
+      const b = document.createElement('div');
+      b.className = 'opt';
+      b.textContent = o.label;
+      b.onclick = ()=>{
+        state[id].decision = (state[id].decision===o.k)?'':o.k;
+        renderOpts(opts, id); save();
+      };
+      opts.appendChild(b);
+    });
+    wrap.appendChild(opts);
+    renderOpts(opts, id);
+
+    const val = document.createElement('div'); val.className='valbox';
+    val.innerHTML = 'Valor/medida real (opcional): ';
+    const vi = document.createElement('input');
+    vi.type='text'; vi.placeholder='ex: R$ ... / 120 m / CPVC';
+    vi.value = state[id].value || '';
+    vi.oninput = ()=>{ state[id].value = vi.value; save(); };
+    val.appendChild(vi);
+    wrap.appendChild(val);
+
+    const ta = document.createElement('textarea');
+    ta.className='notes'; ta.placeholder='Suas notas: correções, contexto, decisão...';
+    ta.value = state[id].note || '';
+    ta.oninput = ()=>{ state[id].note = ta.value; save(); };
+    wrap.appendChild(ta);
+
+    card.appendChild(wrap);
+  }
+
+  function renderOpts(opts, id){
+    Array.from(opts.children).forEach((el,i)=>{
+      const k = OPTS[i].k;
+      el.className = 'opt' + (state[id].decision===k ? ' sel-'+k : '');
+    });
+  }
+
+  function updateCounts(){
+    let c = {procede:0,ajustar:0,descartar:0,duvida:0,vazio:0};
+    cards.forEach(card=>{
+      const d = state[card.dataset.id]?.decision;
+      if(d && c[d]!==undefined) c[d]++; else c.vazio++;
+    });
+    document.getElementById('c-total').textContent = cards.length;
+    document.getElementById('c-procede').textContent = c.procede;
+    document.getElementById('c-ajustar').textContent = c.ajustar;
+    document.getElementById('c-descartar').textContent = c.descartar;
+    document.getElementById('c-duvida').textContent = c.duvida;
+    document.getElementById('c-vazio').textContent = c.vazio;
+  }
+
+  function applyFilter(){
+    const f = document.getElementById('filter').value;
+    cards.forEach(card=>{
+      const d = state[card.dataset.id]?.decision || 'vazio';
+      const show = (f==='all') || (f==='vazio'? d==='vazio' : d===f);
+      card.style.display = show ? '' : 'none';
+    });
+  }
+
+  function resetAll(){
+    if(!confirm('Limpar todas as marcações e notas?')) return;
+    state = {}; save();
+    cards.forEach(card=>{
+      const ctrl = card.querySelector('.controls'); if(ctrl) ctrl.remove();
+      buildControls(card);
+    });
+    applyFilter();
+  }
+
+  function titleOf(card){
+    const ti = card.querySelector('.ti'); return ti?ti.textContent.trim():'';
+  }
+
+  function exportSummary(){
+    const labelMap = {procede:'PROCEDE', ajustar:'AJUSTAR', descartar:'DESCARTAR', duvida:'DÚVIDA', '':'(sem marcar)'};
+    let out = 'RESUMO DE VALIDAÇÃO — {{PROJECT_NAME}}\n';
+    out += 'Data: ____/____/2026\n';
+    out += '================================================\n\n';
+    cards.forEach(card=>{
+      const id = card.dataset.id;
+      const s = state[id] || {};
+      const dec = labelMap[s.decision||''];
+      out += id + ' — ' + titleOf(card) + '\n';
+      out += '  Decisão: ' + dec + '\n';
+      if(s.value) out += '  Valor/medida: ' + s.value + '\n';
+      if(s.note) out += '  Notas: ' + s.note + '\n';
+      out += '\n';
+    });
+    out += '================================================\n';
+    let c = {procede:0,ajustar:0,descartar:0,duvida:0,vazio:0};
+    cards.forEach(card=>{ const d=state[card.dataset.id]?.decision||'vazio'; c[d]!==undefined?c[d]++:c.vazio++; });
+    out += `Procede: ${c.procede} | Ajustar: ${c.ajustar} | Descartar: ${c.descartar} | Dúvida: ${c.duvida} | Sem marcar: ${c.vazio}\n`;
+    document.getElementById('exportText').value = out;
+    document.getElementById('modal').classList.add('open');
+  }
+  function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+  function copyText(){
+    const ta = document.getElementById('exportText');
+    ta.select(); document.execCommand('copy');
+    navigator.clipboard && navigator.clipboard.writeText(ta.value);
+    alert('Resumo copiado. Cole de volta no conselho.');
+  }
+
+  cards.forEach(buildControls);
+  updateCounts();
+  applyFilter();
+</script>
+</body>
+</html>

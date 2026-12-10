@@ -1,0 +1,166 @@
+# WF-002: Levantamento de quantitativos (operador + agentes)
+# Origem: operador, 2026-10-13 — "estou pensando em ter um workflow estruturado… para que de fato eu consiga escalar
+# meus levantamentos com vocês. Para isso eu preciso de confiança e organização… quando eu falar de levantamento, é
+# muito claro os papéis… os agentes têm que entregar com nível de confiabilidade cada vez maior e sempre relatar o que
+# foi estimado e o porquê… e ao longo do tempo a gente tem que travar esses gaps."
+# Aprendido em: Obra T (cabos, R01 → motor) e Construtora V Obra A (motor × lista do projetista).
+
+workflow:
+  id: wf-levantamento
+  name: "Levantamento de quantitativos — operador + agentes"
+  version: "1.4"   # 1.4 (24/10/2026): guarda de índices das obras anteriores na F3
+                   # 1.3 (24/10/2026, Obra A): aulas do operador viram regra + teste; F9 análise técnica; F10 entrega
+                   # 1.2 (20/10/2026, Obra V): Revit, abertura com 3 perguntas, conferente às cegas, integrador da squad
+                   # 1.1 (18/10/2026, Obra M): integração na base, rodadas R+1, precificação e EAP
+  orchestrator: "@council-chief"
+  disciplinas:
+    eletrica: "ativa — cabos e eletrodutos pelo motor (task levantar-cabos)"
+    hidraulica: "ativa (v1, 14/10/2026) — tubos, peças, conexões e prumadas pelo motor (task levantar-hidraulica)"
+    hvac: "método v0.1 (20/10/2026), sem obra ainda — linhas frigorígenas, dreno, VRF, dutos e exaustão por regras (task levantar-hvac, data/hvac-levantamento.yaml); sem motor próprio: cálculo em script da obra"
+
+  principio: |
+    O agente LÊ, o motor CALCULA, o operador DECIDE. Toda quantidade sai de ferramenta (nenhuma conta de cabeça);
+    tudo que não está no desenho é ESTIMADO com regra escrita e aparece na lista de estimativas com o porquê.
+    Lista de material do projetista, levantamento antigo ou gabarito são REFERÊNCIA para validar — nunca fonte.
+
+  # ---------------------------------------------------------------- papéis
+  papeis:
+    operador:
+      quem: "operador (Tecnnika)"
+      faz:
+        - "Abertura: valida o modelo do edifício (pé-direito, alturas que o projeto omite, escopo, fronteiras) — ~10 min"
+        - "Decisões: responde às perguntas numeradas com impacto em m e R$ (2–3 rodadas curtas)"
+        - "Aprovação final e preço — ~15 min"
+      nao_faz: "revisar planilha linha a linha; refazer conta"
+    coordenador:
+      quem: "@council-chief"
+      faz:
+        - "Inventário, pendências documentais, modelo do edifício (building.yaml), legenda rotulada, tabela de fronteiras"
+        - "Roda as ferramentas em todas as pranchas antes da leitura (vetor, grafo, tracinhos, símbolos)"
+        - "Divide o trabalho, escreve os briefings, confere o que volta, consolida, emite"
+        - "Abre gap para toda estimativa recorrente (ver ciclo de gaps)"
+    leitor:
+      quem: "1 agente por bloco de pranchas (tipo de maior multiplicador = agente próprio)"
+      faz: "rótulos e alturas dos nós, circuito/origem de cada grupo de tracinhos, trechos não desenhados (extras com nota), exclusões"
+      entrega: "leitura_*.yaml + calc_*.json + relatório com estimativas e porquês"
+    ferramenteiro:
+      quem: "1 agente por ferramenta por vez (dono único do script enquanto edita)"
+      faz: "melhora uma ferramenta medindo antes × depois contra uma referência; roda a regressão"
+    conferente:
+      quem: "1 agente que NÃO leu aquele bloco"
+      faz: "amostra de trechos/pontos refeita + todos os avisos do motor (tracinhos, símbolos, pontas livres)"
+    motor:
+      quem: "scripts/levantamento-*.py"
+      faz: "mede, calcula verticais/terra compartilhado, confere, gera imagem de auditoria e cabos_*.json"
+
+  # ---------------------------------------------------------------- fases
+  fases:
+    F0_abertura:
+      dono: coordenador
+      passos:
+        - "Inventário de pranchas, revisões, formato (PDF vetorial? texto real ou SHX? página girada? DWG?)"
+        - "Pendências documentais (unifilar, quadro de cargas, cortes) → pedir ao cliente já na abertura"
+        - "building.yaml: pavimentos, piso a piso, H_teto, alturas da tabela, convenções para o omitido, multiplicadores, estilos do PDF, fronteiras (cada trecho com UM dono)"
+        - "Legenda: mosaico (levantamento-simbolos.py --mosaico) rotulado UMA vez por projetista"
+      gate_operador: "operador valida building.yaml e fronteiras (perguntas numeradas)"
+      obrav_1_2:
+        - "Ler ANTES: registros de processo das obras de referência + achados da reengenharia da obra (já leram as pranchas, com citação)"
+        - "Perguntas de abertura que mudam o plano (AskUserQuestion, ≤ 3, com recomendação): ex. cabos sem fiação no projeto, Ø não cotado × modelo, escopo da ETE"
+        - "Modelo vertical POR DISCIPLINA e por prédio (corte da própria disciplina vale para ela; anexo com pé-direito próprio) — R33.6"
+        - "Revit: peça pelo bloco + família E pelo símbolo da prancha; Z=0 → verticais por regra declarada; unidade por $INSUNITS; deduplicar geometria — R33.1–R33.4"
+        - "Lançar as frentes em lotes de até ~7 (R33.10); CHECKPOINT com 'RETOMAR AQUI' a cada marco"
+    F1_ferramentas:
+      dono: coordenador
+      passos:
+        - "vetor → grafo (+ overlay) → tracinhos (modo auto + convenção do projetista) → símbolos (--rascunho)"
+        - "Conferir escala (arcos de porta / cota) e pontas livres; ampliações excluídas"
+    F2_leitura:
+      dono: leitores (em paralelo)
+      regras:
+        - "Briefing curto e autossuficiente (templates/brief-agente-levantamento.md): aponta arquivos, não despeja contexto"
+        - "Cada leitor só escreve nos SEUS arquivos; script compartilhado tem um dono de edição por vez"
+        - "Trabalho longo em etapas que gravam em arquivo (agente pode cair por contexto; outro retoma)"
+        - "Se o número não fecha, PARAR e dizer — nunca maquiar"
+      pronto_quando:
+        - "motor com 0 divergências não justificadas (tracinhos e símbolos)"
+        - "regressão da referência intacta (TAG aptos A/B/C = 263,17 / 260,87 / 335,74 m/unid)"
+        - "lista de estimativas com o porquê de cada uma"
+    F3_conferencia:
+      dono: coordenador + conferente
+      conferente_as_cegas: "outra sessão conta as plantas de maior multiplicador SEM ler o trabalho da frente; comparação item a item; divergência de contagem se resolve no desenho entre os dois; conceito sobe ao operador (R33.5)"
+      passos:
+        - "imagem de auditoria de cada prancha lida pelo coordenador"
+        - "conferente refaz amostra (≥ 10 % dos trechos/pontos) e todos os avisos"
+        - "comparação com a referência disponível (lista do projetista, R anterior, gabarito) — diferença investigada dos dois lados"
+        - "guarda de índices (tasks/guardar-indices-levantamento.md): ficha da obra → guardar → todo CRÍTICO/atenção vira erro corrigido, explicação registrada ou regra corrigida; 0 alerta sem explicação antes de entregar"
+    F4_decisao:
+      dono: operador
+      formato: "lista numerada; cada item com opções, recomendação e impacto em m e R$"
+    F5_entrega:
+      dono: coordenador
+      passos:
+        - "memorial (build_cabos_premium.py) — nova revisão, nunca sobrescrever; datas e textos ao cliente sem menção a ferramentas (R6.11)"
+        - "relatório de estimativas (o que foi estimado, por quê, impacto) e inconsistências do projeto (I-xx)"
+      integracao: "scripts/levantamento-integrar-bases.py --config obra-integracao.yaml (bases Construtora C) + scripts/levantamento-verificar-bases.py (0 divergência, 0 repetida na consolidada); limpeza de textos por config (R33.8); consolidador funde as dúvidas em A/B/C (R33.11)"
+      travas_entrega:   # R31.17–R31.22 — aprendidas no Obra M
+        - "frentes congeladas e md5 das entradas gravado antes de integrar; conferido depois de gerar"
+        - "consolidada com cada descrição UMA vez (SUMIF por descrição soma todas as abas); verificador confere"
+        - "itens × cabos_*.json reconciliados por (bitola, função); cabo só sai da planilha se está no memorial"
+        - "gerador que recusa sobrescrever ou falha no meio PARA o integrador; ler o log inteiro"
+        - "área de impressão até a última linha; XML válido; 0 externalLink; sem nome de outra obra/cliente"
+    F6_rodadas:
+      dono: coordenador + operador
+      passos:
+        - "decisões em lote (operador responde 'R:' sob cada item); 'me mostra' = figura com o caso real e o universo classificado"
+        - "cada rodada = revisão R+1 (anterior em Revisões anteriores/), seção 'O que mudou' no relatório, comparativo provado"
+        - "decisão que só renomeia material não muda quantidade: provar por Ø e pela soma geral"
+        - "aula do operador numa prancha (ex.: isométrico, gás) → regra escrita + teste contra a contagem dele → aplicar às demais com conferência; perguntar se vale para todas (R37.3)"
+        - "resposta aplicada por script idempotente com backup; anotação do operador no PDF não é projeto (R37.7)"
+    F7_precificacao:
+      dono: coordenador + frentes precos/quadros
+      task: "tasks/precificar-levantamento.md"
+      passos:
+        - "perguntar: quadros (unifilar × referência × sem preço) e fonte (hierarquia × SINAPI × distribuidores)"
+        - "conferir preço × exclusões/considerações antes de aceitar (zero justificado; nada em dobro)"
+        - "família de material por regra; Σ por família = agente; dashboard importada pelo Excel e olhada"
+        - "fontes por item só na memória interna"
+    F8_eap:
+      dono: coordenador
+      task: "tasks/montar-eap.md"
+      passos:
+        - "perguntar: códigos, locais, mão de obra, perdas e verbas"
+        - "transformar a pasta-modelo pelo Excel; dados com asserts; status 'EAP confere'"
+        - "tudo que a obra preenche: âmbar + instrução na célula + aba PREENCHER · OBRA"
+        - "indicadores por local por fórmula, FORA da área congelada; congelamento e layout do modelo intocados (R36.15, R37.10)"
+    F9_analise_tecnica:
+      dono: coordenador (+ fork do relatório)
+      task: "tasks/relatar-analise-levantamento.md"
+      passos:
+        - "perguntar quais documentos o cliente JÁ recebeu; citar só esses, com o nome junto do código (R36.12)"
+        - "itens por disciplina em cartões (constatação, onde, por que importa, origem, premissa, entrega) com recorte da prancha"
+        - "classe pelo efeito no levantamento: bloqueia × imprecisão × confirmação (R36.14, R37.9)"
+        - "seções NL (fora por falta de informação) e QL (quantidade tomada da lista, com motivo e registro — R36.13)"
+        - "build.py com travas assert → contrato.html → motor da skill; pdfplumber 0 termos, 0 (cid:; olhar páginas"
+        - "crivo de cada cartão (scripts/analise-critica-crivo.py): divergência interna do projeto fica como confirmação; nenhum cartão sai sem a marca do operador (R61.2)"
+    F9b_portao_de_verdade:
+      dono: coordenador + verificadores às cegas
+      checklist: "checklists/entrega-levantamento-checklist.md"
+      passos:
+        - "recontagem às cegas: scripts/recontagem-amostra.py (sorteio + maior valor); divergência conferida pelo coordenador"
+        - "preço: lista-precos-coerentes.py (avisos G e H justificados); confiança A só com SINAPI pelo código ou cotação"
+        - "texto: sanidade-texto.py com 0 ERRO"
+        - "página de validação ao operador: pagina-validacao-conferir.py com 0 problema; quadro único quando decisões tocam o mesmo total"
+    F10_entrega:
+      dono: coordenador (texto) + operador (envio)
+      passos:
+        - "pasta de entrega: planilhas finais + EAP + análise; anteriores em Revisões anteriores; arquivo aberto (~$) não se sobrescreve"
+        - "e-mail pronto para colar: o que foi entregue, método próprio e confiança, pedido de leitura das pendências (confirmar premissas, as 3 que mais destravam), 'é o começo' e apoio nas revisões (R37.11)"
+
+  # ---------------------------------------------------------------- confiabilidade e ciclo de gaps
+  confiabilidade:
+    toda_linha_tem: "método (medido | inferido pela topologia | estimado por regra | adotado) e fonte"
+    relatorio_obrigatorio: "metros por classe de método; meta: estimado < 5 % dos metros"
+  ciclo_de_gaps: |
+    Toda estimativa que aparece em 2 projetos vira gap em data/gaps-levantamento-autonomo.md com dono (ferramenteiro)
+    e critério de fechamento medido contra referência. Lição na Categoria 27 de lessons-learned. Objetivo: o
+    coordenador levantar um projeto inteiro sozinho, com o operador só na abertura, nas decisões e na aprovação.

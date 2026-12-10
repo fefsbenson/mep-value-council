@@ -1,0 +1,4325 @@
+{
+ "obra": "Obra P2",
+ "documento": "TNK-202611-096",
+ "revisao": "R01",
+ "fonte": "extraído de reports/analise-unica-r00 (cartoes_finais.json do build de 28/11 01:51, crivo.py, r01.py) pelo scripts/motor/cartoes (prova da fase D, 30/11/2026); fontes de cada cartão lidas à mão",
+ "cartoes": [
+  {
+   "id": "AC-ELE-01",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-IMPL-01",
+    "F0E-I-04"
+   ],
+   "pranchas": [
+    "ELE.0101 R00",
+    "ELE.0104",
+    "ELE.0105",
+    "ELE.0102"
+   ],
+   "titulo": "O interior elétrico das áreas comuns e do castelo d'água remete a folhas que não fazem parte do conjunto (ELE.0102 a ELE.0106)",
+   "texto": {
+    "constatacao": "Cada anexo da implantação traz a remissão \"VER FOLHA ELE.0102\" … \"ELE.0106\" (e \"VER FOLHA ELE-106\" nos reservatórios), folhas que não estão no conjunto recebido. A implantação nomeia 5 quadros gerais (\"QGFL-ADM. GERAL 1\" a \"5\"), 12 quadros de distribuição (QDC-S.FESTAS, WINE BAR, ACADEMIA, BICICL., PORTARIA, SERVIÇO, MERCADO, \"QDC-COWONKING\", C.CAMPO, CHURRASQ.1, CHURRASQ.2 e C.D'ÁGUA) e 4 quadros de força (QF-ETE, QF-FILTRO, QF-B-AP.1 e QF-B-AP.2), com o alimentador de cada um na tabela \"DESCRIÇÃO DOS TRECHOS\"; do quadro para dentro, nada está desenhado.",
+    "onde": "ELE.0101 R00 (churrasqueiras, salão de festas, coworking, mercado, portaria, serviço, bicicletário, academia, casa de campo e reservatórios)",
+    "por_que_importa": "Sem as plantas dos anexos não há pontos, eletrodutos e cabos internos de nenhuma área comum construída: é a maior parte da instalação elétrica das áreas comuns.",
+    "entrega": "Enviar as folhas ELE.0102 a ELE.0106 (plantas elétricas dos anexos, das áreas de lazer e do castelo d'água)."
+   },
+   "efeito_levantamento": {
+    "classe": "bloqueia",
+    "texto": "O levantamento conta cada um dos 21 quadros como conjunto montado e leva os alimentadores até a subida no quadro (vala de 0,60 m e centro do quadro). O trecho dentro do anexo e toda a instalação interna não foram levantados.",
+    "registro": "Planilha de Telecom, Elétrica e SPDA · consideração 29"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "VER FOLHA ELE.0104/ELE.0105",
+      "folha": "ELE.0101 R00"
+     },
+     {
+      "texto": "VER FOLHA ELE.0102",
+      "folha": "ELE.0101 R00"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/levantamento-obra-p2/r00/ele-impl/figuras/ELE-IMPL-01-1-0101.jpg",
+      "folha": "ELE.0101 R00",
+      "legenda": "ELE.0101 R00 — QGFL-ADM. GERAL 2 no coworking e as remissões \"VER FOLHA ELE.0104/ELE.0105\"",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/levantamento-obra-p2/r00/ele-impl/figuras/ELE-IMPL-01-2-0101.jpg",
+      "folha": "ELE.0101 R00",
+      "legenda": "ELE.0101 R00 — QGFL-ADM. GERAL 3 e QDC-CHURRASQ.1 com \"VER FOLHA ELE.0102\"",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "planta",
+     "documento": "ELE.0101 — remissões das áreas comuns e do castelo d'água às folhas ELE.0102 a ELE.0106"
+    },
+    {
+     "tipo": "lista_mestra",
+     "documento": "Lista Mestra de Elétrica, sem as folhas ELE.0102 a ELE.0106"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: elétrica das áreas comuns e do castelo d'água, dentro das 7 planilhas",
+    "falha": "falha de projeto: as plantas remetem a ELE.0102 a ELE.0106, que não foram emitidas",
+    "leitura": "ELE.0101 (remissões das áreas comuns e do castelo d'água às folhas ELE.0102 a 0106); Lista Mestra sem essas folhas",
+    "efeito": "material: o interior elétrico das áreas comuns não tem base de contagem (pontos, circuitos, quadros)",
+    "tipo": "documento_ausente",
+    "prova": "remissão na ELE.0101 + Lista Mestra"
+   },
+   "pacote": "ELE",
+   "decisao": {
+    "acao": "ajusta",
+    "marca": "A61",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md), pedido A61: o castelo d'água fica neste cartão (a elétrica dele remete à ELE.0106, que falta)"
+   }
+  },
+  {
+   "id": "AC-ELE-02",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-BASE-01",
+    "ELE-APTO-02",
+    "F0E-I-03"
+   ],
+   "pranchas": [
+    "ELE.0203 R00",
+    "ELE.0201 R00",
+    "ELE.0202",
+    "ELE.0206 R00"
+   ],
+   "titulo": "O esquema de prumadas citado nas plantas não existe: barramento, medição por pavimento e prumadas de telecom e alarme sem vista vertical",
+   "texto": {
+    "constatacao": "As plantas de pavimento remetem ao \"ESQUEMA DE PRUMADAS\", que não está nas 9 folhas. O térreo mostra a \"CAIXA DISPOSITIVO DE PROTEÇÃO BUS WAY DISJUNTOR TERMOMAGNÉTICO TRIPOLAR, 800A, 20kA\", a caixa concentradora, as caixas de distribuição e o \"Q-MED\"; nos pavimentos, o barramento aparece só no comentário \"BARRAMENTO DE ALUMÍNIO 1.000A\", e os 4 alimentadores \"3#25 1,0kV LSOH + #16 750V\" partem do nicho \"Q-MED\" da arquitetura, sem a derivação do barramento nem a caixa de medição desenhadas. As prumadas \"E.1\", \"E.2\", \"I.1\", \"T.1\", \"TV.1\" (\"Ø50\"), \"LC.1\" e \"LC.2\" (\"Ø25\") e \"AI.1\" (\"AºCº Ø25\") têm rótulo e diâmetro em cada pavimento, sem vista vertical; o quadro de origem dos circuitos da circulação (TABELA 1 e 2) também não aparece.",
+    "onde": "ELE.0201 R00 (entrada); ELE.0202 a 0205 R00 (TRECHO 01, shaft e poços dos elevadores); ELE.0206 R00 nota 07",
+    "por_que_importa": "Sem o esquema não se define o comprimento do barramento, o número e o tipo das caixas de derivação, a medição das 56 unidades de cada torre fora do térreo, nem o número de eletrodutos e cabos verticais por prumada: itens de alto valor e de prazo de fornecimento longo.",
+    "entrega": "Emitir o esquema de prumadas: barramento (comprimento, flanges, caixas de derivação por pavimento e tampa), medição por pavimento, prumadas de telecom e alarme e o quadro de origem dos circuitos da circulação."
+   },
+   "efeito_levantamento": {
+    "classe": "imprecisao",
+    "texto": "O levantamento adota o barramento do térreo ao 14º (14 × 2,88 = 40,32 m por torre, 322,6 m na obra), 1 caixa de derivação com medição por pavimento (14 por torre, 112 na obra), 1 fixação por laje e 1 tampa final; as prumadas de telecom e alarme pelo piso a piso (2,88 m por pavimento; AI.1, LC.1 e LC.2 até o barrilete), com o diâmetro da planta; os cabos da circulação na prumada E.2 pela TABELA 1 e 2, com um circuito estimado para as tomadas do 13º e do 14º (cerca de 593 m por torre). Tudo marcado como estimado; as caixas da entrada e o Q-MED entram como conjuntos. Se a medição for centralizada no térreo, entram cerca de 1.400 m de 3#25 + #16 por torre.",
+    "registro": "Planilha de Telecom, Elétrica e SPDA · considerações 13 e 21; Planilha de Cabos Elétricos · aba Cabos não desenhados"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "LC.1",
+      "folha": "ELE.0203 R00"
+     },
+     {
+      "texto": "LC.2",
+      "folha": "ELE.0203 R00"
+     },
+     {
+      "texto": "Ø25",
+      "folha": "ELE.0203 R00"
+     },
+     {
+      "texto": "VER ESQUEMA DE PRUMADAS",
+      "folha": "ELE.0203 R00"
+     },
+     {
+      "texto": "CAIXA DISPOSITIVO DE PROTEÇÃO BUS WAY … 800A, 20kA",
+      "folha": "ELE.0201 R00"
+     },
+     {
+      "texto": "Q-MED",
+      "folha": "ELE.0201 R00"
+     },
+     {
+      "texto": "Q-MED",
+      "folha": "ELE.0203 R00"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/ELE-APTO-02-3-0203-esquema.jpg",
+      "folha": "ELE.0203 R00",
+      "legenda": "ELE.0203 R00 — prumadas \"LC.1\" e \"LC.2\" (\"Ø25\") com a remissão \"VER ESQUEMA DE PRUMADAS\", folha que não está no conjunto",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/ELE-BASE-01-3-0201-800A.jpg",
+      "folha": "ELE.0201 R00",
+      "legenda": "ELE.0201 R00 — abrigo de entrada: \"CAIXA DISPOSITIVO DE PROTEÇÃO BUS WAY … 800A, 20kA\", medição fiscal, caixas de distribuição e o \"Q-MED\"",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/levantamento-obra-p2/r00/ele-base/figuras/ELE-BASE-01-1-0203.jpg",
+      "folha": "ELE.0203 R00",
+      "legenda": "ELE.0203 R00 — nicho \"Q-MED\" do hall: os 4 alimentadores do TRECHO 01 partem dele; o barramento só aparece no comentário",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "planta",
+     "documento": "ELE.0201 — entrada"
+    },
+    {
+     "tipo": "planta",
+     "documento": "ELE.0202 a 0205 — trecho 01, shaft e poços dos elevadores"
+    },
+    {
+     "tipo": "nota",
+     "documento": "ELE.0206 — nota 07"
+    },
+    {
+     "tipo": "lista_mestra",
+     "documento": "Lista Mestra de Elétrica, sem o esquema de prumadas"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: barramento, medição e prumadas das torres",
+    "falha": "falha de projeto: o «esquema de prumadas» é citado nas plantas e não existe no conjunto",
+    "leitura": "ELE.0201 (entrada), ELE.0202 a 0205 (trecho 01, shaft e poços dos elevadores), ELE.0206 nota 07; Lista Mestra",
+    "efeito": "material: barramento (322,6 m), caixas de derivação e prumadas de telecom e alarme ficam estimados",
+    "tipo": "documento_ausente",
+    "prova": "chamadas nas ELE.0202 a 0206 + Lista Mestra"
+   },
+   "pacote": "ELE",
+   "decisao": {
+    "acao": "ajusta",
+    "marca": "A60",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md), pedido A60: o circuito das tomadas do 13º e do 14º entrou estimado na prumada E.2 (507 → 593 m por torre)"
+   }
+  },
+  {
+   "id": "AC-ELE-03",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-APTO-03",
+    "ELE-APTO-14"
+   ],
+   "pranchas": [
+    "ELE.0203 R00",
+    "ELE.0001 R00",
+    "ELE.0202"
+   ],
+   "titulo": "Tomadas de 220 V dos apartamentos: a tabela de alturas das plantas e a legenda geral dão significados diferentes aos mesmos símbolos",
+   "texto": {
+    "constatacao": "A tabela \"ALTURA PONTOS ELÉTRICA\" das plantas dos pavimentos diz: tomada com dois traços = \"10A/250V (220V) USO COMUM 40cm\"; dois traços com cauda = \"10A … USO COMUM - ESTAR 100cm\" (com \"EM.\" 210cm); dois traços com barra = \"20A … TERRAÇO 50cm\" (MLSR 70cm, FG 30cm); dois traços com barra e cauda = \"20A … 110cm\" (banho 100cm, EX 190cm). A legenda geral ELE.0001 dá ao símbolo com barra \"10A/250V … 40 cm\" e ao com cauda \"10A/250V, INSTALADA A 210 cm\", e não tem o símbolo de dois traços sem barra. Todas as tomadas dos apartamentos são de 220 V, e a observação da folha pede: \"AS TOMADAS COM TENSÃO DE ALIMENTAÇÃO 220V DEVERÃO SER NA COR VERMELHA E IDENTIFICADAS COM ETIQUETA \"220V\"\".",
+    "onde": "ELE.0202–0205 R00 (legenda auxiliar \"ALTURA PONTOS ELÉTRICA\") × ELE.0001 R00 (legenda de tomadas)",
+    "por_que_importa": "Muda a corrente da tomada (10A ou 20A) e a altura de 20 tomadas por pavimento (100 ou 210 cm), portanto as descidas de eletroduto e cabo. A compra é de tomadas vermelhas com etiqueta (104 por pavimento tipo, 12.496 na obra), não das brancas usuais.",
+    "entrega": "Unificar a legenda geral e a tabela das plantas (símbolo × corrente × altura)."
+   },
+   "efeito_levantamento": {
+    "classe": "imprecisao",
+    "texto": "O levantamento segue a tabela da própria planta (mais específica) e descreve as tomadas dos apartamentos como 220 V, vermelhas. Pela legenda geral, as 2.400 caixas com tomada \"estar\" ficariam a 2,10 m: cerca de 2,1 km a menos de eletroduto de descida na obra, e 8 tomadas por pavimento passariam de 20A para 10A.",
+    "registro": "Planilha de Telecom, Elétrica e SPDA · consideração 20"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "ALTURA PONTOS ELÉTRICA",
+      "folha": "ELE.0203 R00"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r04-1.jpg",
+      "folha": "ELE.0203 R00",
+      "legenda": "ELE.0203 R00 — tabela \"ALTURA PONTOS ELÉTRICA\" da planta (a mesma das folhas 0202 a 0205): (1) dois traços, 10 A a 40 cm; (2) com cauda, 10 A a 100 cm; (3) com barra, 20 A a 50 cm; (4) com barra e cauda, 20 A a 110 cm",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r04-2.jpg",
+      "folha": "ELE.0001 R00",
+      "legenda": "ELE.0001 R00 — legenda geral das tomadas de 220 V: (3) o símbolo com barra é de 10 A a 40 cm; (2) o com cauda fica a 210 cm; o de barra e cauda confere (20 A a 110 cm), e o de dois traços sem barra não existe",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/levantamento-obra-p2/r00/ele-apto/figuras/ELE-APTO-14-1-0203.jpg",
+      "folha": "ELE.0203 R00",
+      "legenda": "ELE.0203 R00 — observação das tomadas de 220 V, na cor vermelha e com etiqueta",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "tabela",
+     "documento": "ELE.0203 — tabela «ALTURA PONTOS ELÉTRICA» (igual nas 0202 a 0205)"
+    },
+    {
+     "tipo": "legenda",
+     "documento": "ELE.0001 — legenda geral, tomadas de 220 V"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: tomadas e eletrodutos de descida dos apartamentos (Telecom, Elétrica e SPDA)",
+    "falha": "falha de projeto: a tabela de alturas das plantas e a legenda geral dão corrente e altura diferentes aos mesmos símbolos de tomada (com barra: 20 A a 50 cm × 10 A a 40 cm; com cauda: 100 cm × 210 cm)",
+    "leitura": "ELE.0203 (tabela «ALTURA PONTOS ELÉTRICA», igual nas 0202 a 0205; observação das tomadas de 220 V vermelhas); ELE.0001 (legenda geral, as três tomadas de 220 V)",
+    "efeito": "material: corrente de 8 tomadas por pavimento (20 A × 10 A) e cerca de 2,1 km de eletroduto de descida das 2.400 tomadas de estar (100 cm × 210 cm)",
+    "tipo": "divergencia"
+   },
+   "pacote": "ELE",
+   "decisao": {
+    "acao": "mantem",
+    "marca": "r04",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r04: voto «manter»; aplicado: tabela de alturas × legenda geral: texto da R00 confere com a prancha; só as fotos mudam"
+   }
+  },
+  {
+   "id": "AC-ELE-04",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-IMPL-10"
+   ],
+   "pranchas": [
+    "ELE.0101 R00",
+    "ELE.0108 R00",
+    "ELE.0101 IMP R00",
+    "ELE.0108 DET R00"
+   ],
+   "titulo": "Segurança perimetral: a altura das caixas difere entre a legenda da implantação e os detalhes, e a altura do muro só aparece num trecho",
+   "texto": {
+    "constatacao": "A legenda da implantação dá \"CAIXA DE 4x4\", H=0,40 m\" (item 04) e \"H=0,30 m DO TOPO DO MURO\" (item 09); os detalhes 10 e 11 da ELE.0108 desenham a caixa a 0,55 m do piso externo e o detalhe 13 a 0,41 m do topo do muro, com \"2xØ32-PVC\" descendo e \"Ø25-PVC\" subindo 0,15 m acima do topo. São 56 pontos ao longo de 884 m de muro; a altura do muro só está escrita junto da casa de campo (\"MURO H=2,00m\").",
+    "onde": "ELE.0101 IMP R00 (legenda, itens 04 e 09; muro do perímetro); ELE.0108 DET R00 (detalhes 10, 11, 13 e 14)",
+    "por_que_importa": "A descida de 2×Ø32 e a subida de Ø25 em cada ponto dependem da altura da caixa e do muro.",
+    "entrega": "Definir uma altura única para a caixa do ponto (legenda ou detalhe) e dar a altura do muro ou do gradil em cada trecho do perímetro."
+   },
+   "efeito_levantamento": {
+    "classe": "imprecisao",
+    "texto": "O levantamento adota o detalhe para as descidas de 2×Ø32 e as subidas de Ø25 dos 56 pontos: caixa a 0,55 m do piso externo e muro de 2,00 m em todo o perímetro, marcados como estimados. Pela legenda, a altura da caixa muda de 0,11 a 0,15 m em cada ponto. Sensores e central ficam com o condomínio (nota 3), nas exclusões.",
+    "registro": "Planilha de Telecom, Elétrica e SPDA · consideração 36"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "H=0,30 m DO TOPO DO MURO",
+      "folha": "ELE.0101 R00"
+     },
+     {
+      "texto": "2xØ32-PVC",
+      "folha": "ELE.0108 R00"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r09-1.jpg",
+      "folha": "ELE.0101 R00",
+      "legenda": "ELE.0101 R00 — legenda dos itens: (1) item 04, caixa da segurança perimetral a 0,40 m; (2) item 09, caixa a 0,30 m do topo do muro",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r09-2.jpg",
+      "folha": "ELE.0108 R00",
+      "legenda": "ELE.0108 R00 — detalhe 10 (o 11 é igual): (3) caixa no muro a 0,55 m do piso externo, com 2xØ32 descendo e Ø25 subindo ao topo do muro",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r09-3.jpg",
+      "folha": "ELE.0108 R00",
+      "legenda": "ELE.0108 R00 — detalhe 13: (4) caixa 0,41 m abaixo do topo do muro",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "legenda",
+     "documento": "ELE.0101 — legenda, itens 04 e 09"
+    },
+    {
+     "tipo": "detalhe",
+     "documento": "ELE.0108 — detalhes 10, 11 e 13"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: infraestrutura seca da segurança perimetral (caixas e eletrodutos no muro)",
+    "falha": "falha de projeto: a legenda da implantação (itens 04 e 09) e os detalhes 10, 11 e 13 dão alturas diferentes à mesma caixa, e a altura do muro só está escrita junto da casa de campo",
+    "leitura": "ELE.0101 (legenda, itens 04 e 09; muro do perímetro); ELE.0108 (detalhes 10, 11 e 13)",
+    "efeito": "material: metros de eletroduto de descida (2×Ø32) e de subida (Ø25) dos 56 pontos, que mudam 0,11 a 0,15 m por ponto",
+    "tipo": "divergencia"
+   },
+   "pacote": "ELE",
+   "decisao": {
+    "acao": "mantem",
+    "marca": "r09",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r09: voto «manter»; aplicado: altura da caixa da segurança perimetral: efeito diz quanto muda por ponto"
+   }
+  },
+  {
+   "id": "AC-ELE-05",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-BASE-06"
+   ],
+   "pranchas": [
+    "ELE.0206 R00",
+    "ELE.0201 R00",
+    "ELE.0001 R00"
+   ],
+   "titulo": "Descidas do SPDA: material diferente em cada folha e nenhuma vista vertical",
+   "texto": {
+    "constatacao": "Plantas (térreo e cobertura): \"Ø8mm CA-25\" em cada PR. Legenda geral: \"BARRA DE AÇO CA-50, Ø8mm, COM CONTINUIDADE DESDE O ANEL … ATÉ A MALHA … DEDICADA EXCLUSIVAMENTE AO SPDA\" e nota 25 \"DEVERÃO SER UTILIZADAS AS BARRAS DE AÇO DOS PILARES COMO SUBSISTEMA DE DESCIDAS\". Legenda do SPDA da cobertura: \"DESCIDA DO SPDA. EM VERGALHÃO DE AÇO DO PRÓPRIO PILAR\" e \"VERGALHÃO DE AÇO GALVANIZADO A QUENTE (FOGO) … MOD. RE-BAR Ø8mm (50mm²)\".",
+    "onde": "ELE.0201 R00, ELE.0206 R00 (legenda do SPDA), ELE.0001 R00 (legenda e nota 25)",
+    "por_que_importa": "Barra dedicada galvanizada × armadura estrutural muda a compra (cerca de 363 m por torre) e a responsabilidade (instalações × estrutura); CA-25 × CA-50 muda o aço.",
+    "entrega": "Definir o material das descidas (barra dedicada CA-50, vergalhão galvanizado ou armadura do pilar) e desenhar o subsistema de descidas em elevação."
+   },
+   "efeito_levantamento": {
+    "classe": "imprecisao",
+    "texto": "O levantamento adota a barra Ø8 dedicada (legenda geral) do anel ao topo da captação: 6 × 44,40 m + 2 × 48,40 m (PR4 e PR8 até a cobertura das caixas d'água) = 363,20 m por torre (2.905,6 m na obra), com emendas a cada 12 m, marcados \"estimado (não desenhado)\".",
+    "registro": "Planilha de Telecom, Elétrica e SPDA · consideração 42"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "em vergalhão de aço do próprio pilar",
+      "folha": "ELE.0206 R00"
+     },
+     {
+      "texto": "RE-BAR Ø8mm galvanizado",
+      "folha": "ELE.0206 R00"
+     },
+     {
+      "texto": "Ø8mm CA-25",
+      "folha": "ELE.0201 R00"
+     },
+     {
+      "texto": "#50-Cu NU",
+      "folha": "ELE.0201 R00"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/levantamento-obra-p2/r00/ele-base/figuras/ELE-BASE-06-1-0206.jpg",
+      "folha": "ELE.0206 R00",
+      "legenda": "ELE.0206 R00 — legenda do SPDA: descida \"em vergalhão de aço do próprio pilar\" e \"RE-BAR Ø8mm galvanizado\"",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/levantamento-obra-p2/r00/ele-base/figuras/ELE-BASE-06-2-0201.jpg",
+      "folha": "ELE.0201 R00",
+      "legenda": "ELE.0201 R00 — descida PR4 com \"Ø8mm CA-25\" e o cabo \"#50-Cu NU\" para a caixa C.A.",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "planta",
+     "documento": "ELE.0201 — descidas do SPDA"
+    },
+    {
+     "tipo": "legenda",
+     "documento": "ELE.0206 — legenda do SPDA"
+    },
+    {
+     "tipo": "legenda",
+     "documento": "ELE.0001 — legenda geral e nota 25"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: SPDA das torres",
+    "falha": "falha de projeto: as descidas têm material diferente em cada folha e nenhuma vista vertical",
+    "leitura": "ELE.0201, ELE.0206 (legenda do SPDA), ELE.0001 (legenda geral e nota 25)",
+    "efeito": "material: 2.905,6 m de descida mudam de produto conforme a folha adotada",
+    "tipo": "divergencia"
+   },
+   "pacote": "ELE",
+   "decisao": {
+    "acao": "mantem",
+    "marca": null,
+    "anotacao": "mantido sem marcação do operador na revisão da R00 (23–24/11); listado em «mantidos sem marcação sua» do RESPOSTA-R01.md"
+   }
+  },
+  {
+   "id": "AC-ELE-06",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-APTO-01",
+    "F0E-I-02"
+   ],
+   "pranchas": [
+    "ELE.0203 R00",
+    "ELE.0206 R00",
+    "ELE.0202",
+    "ELE.0101 R00"
+   ],
+   "titulo": "Os quadros não têm diagrama unifilar nem quadro de cargas: o lote 0500 não faz parte do conjunto",
+   "texto": {
+    "constatacao": "A folha da cobertura remete aos unifilares: \"VER DIAGRAMA UNIFILAR DOS QUADROS (QDC's E QF's), NAS FOLHAS DO LOTE 0500\", que não estão no conjunto recebido. Nas plantas, o quadro dos apartamentos é \"QUADRO DE DISTRIBUIÇÃO DE CIRCUITOS (QDC) DE EMBUTIR, PARA 32 MÓDULOS\" (nota 04), e o detalhe \"VISTA 1\" mostra a caixa \"(REF. STECK)\" e a chegada \"3#25 1,0kV LSOH #16 750V\" em \"PVC Ø50\". Não há disjuntores, DR, DPS, potências nem queda de tensão escritos para os QDC-TIPO, para os quadros de cada torre (Q-MED, QDC-TORRE, QDC-COB e QF-B.INC) nem para os 21 quadros das áreas comuns.",
+    "onde": "ELE.0206 R00 nota 07; ELE.0202 a 0205 R00 (nota 04 e VISTA 1 na 0203); ELE.0101 R00 (quadros das áreas comuns)",
+    "por_que_importa": "Sem unifilar não se confere a composição de cada quadro (disjuntor geral, circuitos, DR e DPS) nem a seção dos circuitos sem número escrito contra a carga.",
+    "entrega": "Emitir o lote 0500: diagramas unifilares e quadros de cargas dos QDC-TIPO, dos quadros de cada torre (Q-MED, QDC-TORRE, QDC-COB e QF-B.INC) e dos 21 quadros das áreas comuns."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "Os quadros entram como conjunto montado, pelo nome e pelo local: 480 QDC-TIPO de embutir para 32 módulos (1 por apartamento), os quadros de cada torre e os 21 quadros das áreas comuns. Os 7 circuitos de cada apartamento foram lidos nas chamadas da planta (1 iluminação, 2 tomadas gerais, 3 cozinha e serviço, 4 lavadora, 5 e 6 chuveiros, 7 ar-condicionado). O diagrama falta para conferir a proteção e as seções, não para contar os quadros.",
+    "registro": "Planilha de Telecom, Elétrica e SPDA · consideração 12; exclusão 3"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "(REF. STECK)",
+      "folha": "ELE.0203 R00"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/levantamento-obra-p2/r00/ele-apto/figuras/ELE-APTO-01-1-0203.jpg",
+      "folha": "ELE.0203 R00",
+      "legenda": "ELE.0203 R00 — VISTA 1, detalhe da instalação do QDC-TIPO: caixa \"(REF. STECK)\" e circuitos chegando, sem unifilar",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "nota",
+     "documento": "ELE.0206 — nota 07"
+    },
+    {
+     "tipo": "nota",
+     "documento": "ELE.0202 a 0205 — nota 04 e vista 1 na 0203"
+    },
+    {
+     "tipo": "planta",
+     "documento": "ELE.0101 — quadros das áreas comuns"
+    },
+    {
+     "tipo": "lista_mestra",
+     "documento": "Lista Mestra de Elétrica, sem o lote 0500"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: quadros das torres e dos apartamentos",
+    "falha": "falha de projeto: lote 0500 (unifilares e quadros de cargas) não faz parte do conjunto",
+    "leitura": "ELE.0206 nota 07; ELE.0202 a 0205 (nota 04, vista 1 na 0203); ELE.0101 (quadros das áreas comuns); Lista Mestra sem o lote 0500",
+    "efeito": "material: composição dos quadros (disjuntores, DR, DPS) sem base; quadros entram como conjunto",
+    "tipo": "documento_ausente",
+    "prova": "Lista Mestra sem o lote 0500"
+   },
+   "pacote": "ELE",
+   "decisao": {
+    "acao": "mantem",
+    "marca": null,
+    "anotacao": "mantido sem marcação do operador na revisão da R00 (23–24/11); listado em «mantidos sem marcação sua» do RESPOSTA-R01.md"
+   }
+  },
+  {
+   "id": "AC-ELE-07",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-BASE-03"
+   ],
+   "pranchas": [
+    "ELE.0206 R00",
+    "ELE.0001 R00"
+   ],
+   "titulo": "Alimentadores no \"SHAFT ABERTO\" (pressurização e elevadores) com isolação EPR comum — a nota 10 pede cabo livre de halogênio",
+   "texto": {
+    "constatacao": "Cobertura: \"SHAFT ABERTO — PRESS 3#4 EPR,90º · ELEV.1 3#10 EPR,90º · ELEV.2 3#10 EPR,90º\" e, chegando pelo mesmo shaft, \"QDC-COB 4#10 EPR,90º\" com \"PE #10 750V\". A nota 10 da legenda (e a nota 5 das plantas) diz: \"OS CONDUTORES INSTALADOS EM SHAFT ABERTO, NÃO TUBULADOS, DEVERÃO SER DO TIPO NÃO-PROPAGANTES DE CHAMA, LIVRES DE HALOGÊNIO E COM BAIXA EMISSÃO DE FUMAÇA\". Proteção: o \"PE #10 750V\" do QDC-COB sobe no mesmo shaft e serve de condutor de proteção comum aos alimentadores do shaft; na cobertura a chamada da pressurização é \"PRESS 4#4\" (com o T) e os pontos dos elevadores (\"3Ø+PE\") recebem o PE localmente, sem caminho desenhado.",
+    "onde": "ELE.0206 R00 (chamadas do shaft e do QDC-COB, pontos dos elevadores e da pressurização); ELE.0001 R00 nota 10",
+    "por_que_importa": "Cabo EPR comum em shaft aberto contraria a nota de segurança contra incêndio; a compra (tipo de cabo) muda.",
+    "entrega": "Definir o tipo de cabo no shaft aberto (livre de halogênio, conforme a nota 10) e indicar no unifilar a origem do PE dos pontos dos elevadores."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "Levantado como desenhado: 3 condutores EPR por alimentador no shaft (PRESS #4, ELEV.1/ELEV.2 #10), com o PE comum #10 do QDC-COB contado uma vez; na cobertura, PE da pressurização pela chamada e PE dos elevadores estimado da barra do QDC-COB ao ponto (26,97 m de #10 por torre, marcado).",
+    "registro": "Planilha de Telecom, Elétrica e SPDA · consideração 22"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "SHAFT ABERTO",
+      "folha": "ELE.0206 R00"
+     },
+     {
+      "texto": "EPR,90º",
+      "folha": "ELE.0206 R00"
+     },
+     {
+      "texto": "Ø32 AºCº 4#10 EPR,90º",
+      "folha": "ELE.0206 R00"
+     },
+     {
+      "texto": "PE #10 750V",
+      "folha": "ELE.0206 R00"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/levantamento-obra-p2/r00/ele-base/figuras/ELE-BASE-03-1-0206.jpg",
+      "folha": "ELE.0206 R00",
+      "legenda": "ELE.0206 R00 — chamada \"SHAFT ABERTO\": PRESS 3#4 e ELEV.1/ELEV.2 3#10 \"EPR,90º\"",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/levantamento-obra-p2/r00/ele-base/figuras/ELE-BASE-03-2-0206.jpg",
+      "folha": "ELE.0206 R00",
+      "legenda": "ELE.0206 R00 — chegada do QDC-COB pelo shaft: \"Ø32 AºCº 4#10 EPR,90º\" + \"PE #10 750V\"",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "nota",
+     "documento": "ELE.0001 — nota 10"
+    },
+    {
+     "tipo": "planta",
+     "documento": "ELE.0206 — chamadas do shaft e do QDC-COB"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: alimentadores da pressurização e dos elevadores",
+    "falha": "falha de projeto: a nota 10 pede cabo livre de halogênio no shaft aberto e a planta especifica EPR comum",
+    "leitura": "ELE.0001 nota 10; ELE.0206 (chamadas do shaft e do QDC-COB)",
+    "efeito": "material: o cabo comprado muda (EPR × LSOH)",
+    "tipo": "divergencia"
+   },
+   "pacote": "ELE",
+   "decisao": {
+    "acao": "mantem",
+    "marca": null,
+    "anotacao": "mantido sem marcação do operador na revisão da R00 (23–24/11); listado em «mantidos sem marcação sua» do RESPOSTA-R01.md"
+   }
+  },
+  {
+   "id": "AC-ELE-08",
+   "disciplina": "ELE",
+   "origens": [
+    "NOVO-02"
+   ],
+   "pranchas": [
+    "ELE.0203 R00",
+    "ELE.0202"
+   ],
+   "titulo": "Barramento blindado especificado pela corrente (\"1.000A\"): o requisito do projeto é o K de queda de tensão, e nem todo barramento de 1.000 A o atende",
+   "texto": {
+    "constatacao": "Nos pavimentos, o barramento aparece só no comentário \"BARRAMENTO DE ALUMÍNIO 1.000A PARÂMETRO DE QUEDA DE TENSÃO: K<= 0,0152 (V/100m.A), PARA cosø >= 0,92\"; não há tabela de especificação do barramento (corrente nominal, K máximo, corrente de curto-circuito, grau de proteção e derivações por pavimento). Na lista pública de barramentos blindados homologados da CELESC, que informa o K de cada modelo, 4 modelos de alumínio de 1.000 A têm K acima de 0,0152: HB HBc-A-1000 (0,0168), Sacs PTA-10E (0,0170), WEG PA1000 (0,0164) e WEG CA1000 (0,0163).",
+    "onde": "ELE.0202 a 0205 R00 (comentário do barramento no hall, junto do shaft); lista de barramentos blindados homologados da CELESC",
+    "por_que_importa": "A corrente nominal não garante a queda de tensão que o projeto calculou. Comprado pelo rótulo \"1.000A\", o barramento pode vir com K maior e entregar, no topo da prumada, queda de tensão acima da prevista, sem que a compra perceba.",
+    "entrega": "Emitir a tabela de especificação do barramento blindado: corrente nominal, K máximo com o fator de potência de referência, corrente de curto-circuito, grau de proteção e número de derivações por pavimento."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "A quantidade não muda: 40,32 m por torre (322,6 m na obra), com as caixas de derivação, as fixações e a tampa de AC-ELE-02. O item do levantamento descreve o barramento pela corrente do projeto (\"1.000A\"); o K de no máximo 0,0152 V/100 m·A deve acompanhar a especificação de compra.",
+    "registro": "Planilha de Telecom, Elétrica e SPDA · aba Levantamento · Torres, item “Barramento blindado (busway) de alumínio 1.000A — trecho vertical no shaft”"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "BARRAMENTO DE ALUMÍNIO 1.000A PARÂMETRO DE QUEDA DE TENSÃO: K<= 0,0152 (V/100m.A), PARA cosø >= 0,92",
+      "folha": "ELE.0203 R00"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/ELE-BAR-1-ELE0203.jpg",
+      "folha": "ELE.0203 R00",
+      "legenda": "ELE.0203 R00 — hall do pavimento: comentário \"BARRAMENTO DE ALUMÍNIO 1.000A PARÂMETRO DE QUEDA DE TENSÃO: K<= 0,0152 (V/100m.A), PARA cosø >= 0,92\", com a seta para a prumada E.1",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "planta",
+     "documento": "ELE.0202 a 0205 — comentário do barramento no hall, junto do shaft"
+    },
+    {
+     "tipo": "outro",
+     "documento": "lista de barramentos blindados homologados da concessionária"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: barramento blindado das prumadas",
+    "falha": "falha de projeto: especificado pela corrente («1.000A»), o requisito real é o K de queda de tensão",
+    "leitura": "ELE.0202 a 0205 (comentário do barramento no hall, junto do shaft); lista de barramentos homologados citada no cartão",
+    "efeito": "material: o produto comprado (nem todo barramento de 1.000 A atende o K)",
+    "tipo": "especificacao"
+   },
+   "pacote": "ELE",
+   "decisao": {
+    "acao": "mantem",
+    "marca": null,
+    "anotacao": "mantido sem marcação do operador na revisão da R00 (23–24/11); listado em «mantidos sem marcação sua» do RESPOSTA-R01.md"
+   }
+  },
+  {
+   "id": "AC-ELE-09",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-APTO-05"
+   ],
+   "pranchas": [
+    "ELE.0203 R00",
+    "ELE.0202"
+   ],
+   "titulo": "Um único circuito de 2,5 mm² atende 18 tomadas por apartamento",
+   "texto": {
+    "constatacao": "Em cada apartamento o circuito \"2\" (#2.5, duas fases e PE) alimenta 11 tomadas de 10A a 40cm, 5 de 10A a 100cm e 2 de 20A (banhos), conforme o número escrito ao lado de cada tomada; não há quadro de cargas para conferir a potência prevista.",
+    "onde": "ELE.0202–0205 R00, todos os apartamentos",
+    "por_que_importa": "Sem o quadro de cargas, não se confere a corrente, a queda de tensão nem o disjuntor do circuito, que tem cerca de 71 m de percurso por apartamento e reúne as tomadas de todos os ambientes, inclusive as dos banhos.",
+    "entrega": "Apresentar o quadro de cargas e confirmar a divisão dos circuitos de tomadas gerais."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "O levantamento segue o projeto: o circuito 2 em #2,5 (duas fases e PE) para as 18 tomadas. Pela carga mínima da NBR 5410 (100 VA por tomada de uso geral e 600 VA nas tomadas de 20 A dos banhos), são 2.800 VA, cerca de 12,7 A em 220 V, compatíveis com 2,5 mm² e disjuntor de 16 A; a confirmação depende do quadro de cargas (AC-ELE-06). Se o projeto dividir o circuito, entra um circuito a mais por apartamento (cabo e disjuntor).",
+    "registro": "Planilha de Telecom, Elétrica e SPDA · consideração 10"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": " ao lado de cada tomada é o circuito, que passa por todos os ambientes; (1) rótulo de cabo ",
+      "folha": "ELE.0203 R00"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-s21-1.jpg",
+      "folha": "ELE.0203 R00",
+      "legenda": "ELE.0203 R00 — apartamento 02: o número \"2\" ao lado de cada tomada é o circuito, que passa por todos os ambientes; (1) rótulo de cabo \"1 2 / #2.5\"; (2) o QDC-TIPO, de onde o circuito sai",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-s21-2.jpg",
+      "folha": "ELE.0203 R00",
+      "legenda": "ELE.0203 R00 — vista 1, QDC-TIPO: (1) a saída dos circuitos 1 e 2 em #2,5, eletroduto PVC Ø25; (2) o quadro, sem disjuntores nem cargas indicados",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "planta",
+     "documento": "ELE.0203 — apartamento 02, circuitos das tomadas"
+    },
+    {
+     "tipo": "vista",
+     "documento": "ELE.0203 — vista 1 do QDC-TIPO"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: circuito de tomadas de uso geral dos apartamentos (cabo e proteção, Telecom, Elétrica e SPDA)",
+    "falha": "falha de projeto: um circuito de 2,5 mm² com 18 tomadas espalhadas por todos os ambientes, inclusive os banhos, e cerca de 71 m de percurso, sem quadro de cargas que mostre a carga prevista, a queda de tensão e o disjuntor",
+    "leitura": "ELE.0203 (apartamento 02: o número «2» ao lado de cada tomada; rótulo «1 2 / #2.5»; vista 1 do QDC-TIPO, saída dos circuitos 1 e 2 em #2,5 e PVC Ø25, sem disjuntores nem cargas); ELE.0202 a 0205, todos os apartamentos",
+    "efeito": "material: cabo e disjuntor de um circuito a mais por apartamento (480 na obra) se o quadro de cargas dividir o circuito 2; pela NBR 5410, 2.800 VA (12,7 A) cabem em 2,5 mm² com 16 A",
+    "tipo": "especificacao"
+   },
+   "pacote": "ELE",
+   "decisao": {
+    "acao": "mantem",
+    "marca": "s21",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), s21: voto «discordo», nota «tem que incluir e nas considerações explicar o que estamos considerando»; aplicado: AC-ELE-33 volta (nota: incluir e explicar nas considerações o que o levantamento considera; chave ELE-APTO-05). Registro: consideração nova da planilha de Telecom, Elétrica e SPDA (chave ELE-APTO-05 no índice)."
+   }
+  },
+  {
+   "id": "AC-ELE-10",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-IMPL-08"
+   ],
+   "pranchas": [
+    "ELE.0101 R00",
+    "ELE.0101 IMP R00"
+   ],
+   "titulo": "O cabo de sinalização das chaves-boia muda de seção no meio do caminho",
+   "texto": {
+    "constatacao": "Nos trechos 07 a 14 (saída de cada torre) e 25, a sinalização CB.2, CMDO, CB.5 e CB.6 é \"#2.5-1kV\"; nos trechos 15 a 24, 26, 28 e 29 os mesmos circuitos aparecem como \"#4-1kV\" ou \"#4\". O CB.2 de cada torre segue para o reservatório inferior (comando do recalque) e CMDO/CB.5/CB.6 para a guarita, em eletrodutos separados a partir dos trechos 18 a 20.",
+    "onde": "ELE.0101 IMP R00 (tabela \"DESCRIÇÃO DOS TRECHOS\", trechos 07–29)",
+    "por_que_importa": "Não faz sentido o mesmo circuito mudar de seção no meio do caminho: a corrente de um circuito de sinalização é a mesma em todo o percurso, e se a distância até a guarita pede #4, pede #4 desde a torre. A troca ainda obriga a emendas em caixa enterrada, sujeitas a umidade, em cada circuito.",
+    "entrega": "Definir uma seção única para cada circuito de sinalização (CB.2, CMDO, CB.5 e CB.6), da torre até a guarita e até o reservatório inferior."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "O levantamento conta cada trecho como está escrito na tabela: #2,5 na saída das torres (trechos 07 a 14 e 25) e #4 nos trechos 15 a 24, 26, 28 e 29. Se a seção única for #4, os metros de #2,5 desses circuitos passam a #4; se for #2,5, os de #4 passam a #2,5.",
+    "registro": "Planilha de Telecom, Elétrica e SPDA · consideração 34"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "DESCRIÇÃO DOS TRECHOS",
+      "folha": "ELE.0101 R00"
+     },
+     {
+      "texto": "#2.5-1kV",
+      "folha": "ELE.0101 R00"
+     },
+     {
+      "texto": "#4-1kV",
+      "folha": "ELE.0101 R00"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r10-1.jpg",
+      "folha": "ELE.0101 R00",
+      "legenda": "ELE.0101 R00 — tabela \"DESCRIÇÃO DOS TRECHOS\": (1) na saída da torre (trecho 07, igual aos 08 a 14), a sinalização CB.2, CMDO, CB.5 e CB.6 é \"#2.5-1kV\"; (2) do trecho 16 em diante, os mesmos circuitos aparecem em \"#4-1kV\"",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "tabela",
+     "documento": "ELE.0101 — «DESCRIÇÃO DOS TRECHOS», trechos 07 a 14 e 25 em #2.5-1kV"
+    },
+    {
+     "tipo": "tabela",
+     "documento": "ELE.0101 — «DESCRIÇÃO DOS TRECHOS», trechos 15 a 24, 26, 28 e 29 em #4"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: cabos de sinalização e comando das chaves-boia, da torre à guarita e ao reservatório inferior",
+    "falha": "falha de projeto: o mesmo circuito de sinalização muda de seção no caminho (#2,5 na saída das torres, #4 adiante), sem justificativa técnica (a corrente é a mesma) e com emendas em caixa enterrada",
+    "leitura": "ELE.0101, tabela «DESCRIÇÃO DOS TRECHOS»: trechos 07 a 14 e 25 em «#2.5-1kV», trechos 15 a 24, 26, 28 e 29 em «#4»",
+    "efeito": "material: a seção comprada dos cabos CB.2, CMDO, CB.5 e CB.6 (os metros de #2,5 passam a #4, ou o contrário) e as emendas enterradas que somem com a seção única",
+    "tipo": "divergencia"
+   },
+   "pacote": "ELE",
+   "decisao": {
+    "acao": "mantem",
+    "marca": "r10",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r10: voto «manter», nota «Não faz sentindo mudar de bitola no meio do caminho.»; aplicado: nota do operador: «não faz sentido mudar de bitola no meio do caminho» é a falha"
+   }
+  },
+  {
+   "id": "AC-ELE-11",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-IMPL-14",
+    "F0E-I-06"
+   ],
+   "pranchas": [
+    "ELE.0001 R00",
+    "ELE.0101 R00"
+   ],
+   "titulo": "Rótulos da medição divergentes entre a legenda geral e a implantação (Torres 1 a 7 e administrações 1 a 3 na legenda; 8 torres e 5 administrações na planta), e o quadro do coworking escrito \"QDC-COWONKING\"",
+   "texto": {
+    "constatacao": "A legenda geral cita \"QUADRO DE MEDIDORES - TORRES 1 A 7\" e \"CAIXA DE MEDIÇÃO … (PARA AS ADMINISTRAÇÕES GERAIS 1, 2 E 3)\"; a implantação tem 8 torres e, na tabela \"DESCRIÇÃO DOS TRECHOS\", as medições das administrações gerais 1 a 5. O tronco que alimenta o quadro do coworking está rotulado \"QDC-COWONKING\", e o grupo do QDC-WINE BAR do trecho 21 traz um rótulo solto \"C.5\".",
+    "onde": "ELE.0001 R00 (legenda: quadro de medidores e caixa de medição); ELE.0101 R00 (tabela \"DESCRIÇÃO DOS TRECHOS\", trechos 02 a 06 e 21; tronco do coworking)",
+    "por_que_importa": "Rótulo errado ou incompleto induz erro de compra e de montagem: a legenda não cobre a Torre 08 nem as administrações 4 e 5, e o nome do quadro do coworking e o rótulo solto confundem a identificação dos circuitos na obra.",
+    "entrega": "Corrigir a legenda geral (8 torres e 5 administrações gerais), o rótulo do quadro do coworking e o rótulo solto \"C.5\" do trecho 21."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "O levantamento segue a planta: 8 torres, 5 caixas de medição das administrações e o QDC-COWORKING. O material não muda; a correção é da identificação na compra e na montagem.",
+    "registro": "Sem registro em planilha"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "QUADRO DE MEDIDORES - TORRES 1 A 7",
+      "folha": "ELE.0001 R00"
+     },
+     {
+      "texto": "PARA AS ADMINISTRAÇÕES GERAIS 1, 2 E 3",
+      "folha": "ELE.0001 R00"
+     },
+     {
+      "texto": "DESCRIÇÃO DOS TRECHOS",
+      "folha": "ELE.0101 R00"
+     },
+     {
+      "texto": "QDC-COWONKING",
+      "folha": "ELE.0101 R00"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r12-1.jpg",
+      "folha": "ELE.0001 R00",
+      "legenda": "ELE.0001 R00 — legenda: (1) \"QUADRO DE MEDIDORES - TORRES 1 A 7\"; (2) caixa de medição \"PARA AS ADMINISTRAÇÕES GERAIS 1, 2 E 3\"",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r12-2.jpg",
+      "folha": "ELE.0101 R00",
+      "legenda": "ELE.0101 R00 — tabela \"DESCRIÇÃO DOS TRECHOS\": (3) e (4) as medições das administrações gerais 4 e 5, além das 1, 2 e 3 da legenda",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r12-3.jpg",
+      "folha": "ELE.0101 R00",
+      "legenda": "ELE.0101 R00 — junto do coworking: (5) o tronco que alimenta o quadro, rotulado \"QDC-COWONKING\"",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "legenda",
+     "documento": "ELE.0001 — legenda: quadro de medidores e caixa de medição"
+    },
+    {
+     "tipo": "tabela",
+     "documento": "ELE.0101 — «DESCRIÇÃO DOS TRECHOS», trechos 02 a 06 e 21"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: medição e quadros da implantação elétrica (quadro de medidores, caixas de medição e QDC-COWORKING)",
+    "falha": "falha de projeto: a legenda geral dá a medição para as Torres 1 a 7 e as administrações 1 a 3, e a implantação desenha 8 torres e 5 administrações; o quadro do coworking está rotulado «QDC-COWONKING»",
+    "leitura": "ELE.0001 (legenda: quadro de medidores e caixa de medição); ELE.0101 (descrição dos trechos 02 a 06 e 21; tronco do coworking)",
+    "efeito": "execução: identificação do quadro de medidores da Torre 08, das caixas de medição das administrações 4 e 5 e do QDC-COWORKING na compra e na montagem; o material segue a planta",
+    "tipo": "divergencia"
+   },
+   "pacote": "ELE",
+   "decisao": {
+    "acao": "mantem",
+    "marca": "r12",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r12: voto «manter»; aplicado: rótulos da medição: sem os postes (são da concessionária, fora do levantamento desde a R01)"
+   }
+  },
+  {
+   "id": "AC-HID-01",
+   "disciplina": "HID",
+   "origens": [
+    "NOVO-09"
+   ],
+   "pranchas": [
+    "HID 0401 R01",
+    "HID 0102 R02"
+   ],
+   "titulo": "Hidrômetro das áreas comuns: a certidão de diretrizes do SAAE pede, e o projeto não desenha",
+   "texto": {
+    "constatacao": "A certidão de diretrizes do SAAE de Indaiatuba (19/12/2024) diz que \"cada apartamento deverá ter o seu hidrômetro, bem como as áreas de uso comum, para possibilitar a medição individualizada\". No esquema vertical da HID 0401, a saída de água fria que atende os anexos (\"AF2 (TORRE 01): 9BCD, 8LAV, 3PIA, 3FIL, 1SPA\", \"VAI ATENDER OS ANEXOS VER IMPLANTAÇÃO, FOLHA HID-0102\") segue em \"PEAD ØVAR.\" sem hidrômetro, e a implantação também não o desenha.",
+    "onde": "HID 0401 R01 (esquema vertical, saída AF2 aos anexos); HID 0102 R02 (implantação de água); certidão de diretrizes do SAAE de Indaiatuba, de 19/12/2024, p. 1",
+    "por_que_importa": "Sem o desenho, não se sabe o diâmetro, a posição nem quantos hidrômetros as áreas comuns terão: as folhas dos anexos mostram água fria vinda de mais de uma torre (AC-HID-09).",
+    "entrega": "Desenhar o hidrômetro das áreas comuns (diâmetro, posição e cavalete) em cada saída de água fria que atende os anexos."
+   },
+   "efeito_levantamento": {
+    "classe": "imprecisao",
+    "texto": "O levantamento prevê 1 hidrômetro multijato DN 1.1/2\", com 2 registros de gaveta 1.1/2\" e o cavalete de ferro galvanizado. O diâmetro e o número de hidrômetros ficam a definir pelo projeto.",
+    "registro": "Planilha de Água Fria · consideração 9"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "VAI ATENDER OS ANEXOS",
+      "folha": "HID 0401 R01"
+     },
+     {
+      "texto": "pescoço de ganso",
+      "folha": "Certidão de diretrizes do SAAE de Indaiatuba, 19/12/2024, p. 1: (1) cavalete, \"pescoço de ganso\" e macromedidor na entrada do condomínio; (2) hidrômetro em cada apartamento e nas áreas de uso comum, para a medição individualizada"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-p03-1.jpg",
+      "folha": "HID 0401 R01",
+      "legenda": "HID 0401 R01 — esquema vertical, saída de água fria aos anexos: (1) a AF2 atende 9 bacias, 8 lavatórios, 3 pias, 3 filtros e 1 spa das áreas comuns, sem hidrômetro no caminho; (2) \"VAI ATENDER OS ANEXOS\", com remissão à implantação",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-p03-2.jpg",
+      "folha": "Certidão de diretrizes do SAAE de Indaiatuba, 19/12/2024, p. 1: (1) cavalete, \"pescoço de ganso\" e macromedidor na entrada do condomínio; (2) hidrômetro em cada apartamento e nas áreas de uso comum, para a medição individualizada",
+      "legenda": "Certidão de diretrizes do SAAE de Indaiatuba, 19/12/2024, p. 1: (1) cavalete, \"pescoço de ganso\" e macromedidor na entrada do condomínio; (2) hidrômetro em cada apartamento e nas áreas de uso comum, para a medição individualizada",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "esquema",
+     "documento": "HID 0401 — esquema vertical, saída AF2 aos anexos"
+    },
+    {
+     "tipo": "planta",
+     "documento": "HID 0102 — implantação de água"
+    },
+    {
+     "tipo": "certidao",
+     "documento": "certidão de diretrizes do SAAE de Indaiatuba, 19/12/2024, p. 1"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: hidrometria da água fria das áreas comuns, na planilha de Água Fria",
+    "falha": "falha de projeto: a certidão de diretrizes do SAAE pede hidrômetro nas áreas de uso comum, e a saída de água fria aos anexos (AF2) não tem hidrômetro no esquema vertical nem na implantação",
+    "leitura": "HID 0401 (esquema vertical, saída AF2 aos anexos, «PEAD ØVAR.»); HID 0102 (implantação de água); certidão de diretrizes do SAAE, p. 1",
+    "efeito": "material: 1 hidrômetro multijato DN 1.1/2\" com 2 registros de gaveta 1.1/2\" e cavalete, previsto sem desenho; o diâmetro e o número de hidrômetros dependem do projeto",
+    "tipo": "falta_no_desenho"
+   },
+   "pacote": "HID",
+   "decisao": {
+    "acao": "mantem",
+    "marca": "p03",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), p03: voto «prever», nota «Já prevê, abre o cartão na análise critica para tratar desse assunto.»; aplicado: «prever»: o levantamento já prevê o hidrômetro das áreas comuns; o cartão trata do assunto com o projetista"
+   }
+  },
+  {
+   "id": "AC-HID-02",
+   "disciplina": "HID",
+   "origens": [
+    "NOVO-08"
+   ],
+   "pranchas": [
+    "HID 0401 R01"
+   ],
+   "titulo": "Pescoço de ganso da entrada de água: a certidão de diretrizes do SAAE pede, e a nota do projeto dispensa",
+   "texto": {
+    "constatacao": "A certidão de diretrizes do SAAE de Indaiatuba (19/12/2024) diz que \"deverão ser instalados, na entrada do condomínio vertical, cavalete, «pescoço de ganso» e macromedidor, os quais serão dimensionados por departamento competente do SAAE\". A nota da HID 0401 dispensa a coluna: \"COTA DA TORNEIRA DE BÓIA DOS RESERVATÓRIOS INFERIORES (643,10) ESTÁ MAIS DE 4,50m ACIMA DA COTA DO HIDRÔMETRO GERAL (635,65), NÃO NECESSITANDO DE «PESCOÇO DE GANSO» (COLUNA PIEZOMÉTRICA)\". A nota justifica a dispensa pela diferença de cota e não cita a exigência da certidão.",
+    "onde": "HID 0401 R01 (nota junto ao hidrômetro geral); certidão de diretrizes do SAAE de Indaiatuba, de 19/12/2024, p. 1",
+    "por_que_importa": "Se o SAAE mantiver a exigência, a entrada de água ganha uma coluna piezométrica que o projeto não desenha, com a altura que o SAAE definir, junto do cavalete do hidrômetro geral.",
+    "entrega": "Confirmar com o SAAE a dispensa do pescoço de ganso pela diferença de cota da nota ou desenhar a coluna com a altura que o SAAE definir."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "O levantamento segue a nota do projeto: sem pescoço de ganso. Se o SAAE o exigir, entra uma coluna de ferro galvanizado 2\" com a altura que ele definir; pela diferença de cota da nota (7,45 m), cerca de 16 m de tubo e 3 joelhos.",
+    "registro": "Sem registro em planilha"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "pescoço de ganso",
+      "folha": "Certidão de diretrizes do SAAE de Indaiatuba, 19/12/2024, p. 1: (1) cavalete, \"pescoço de ganso\" e macromedidor na entrada do condomínio, dimensionados pelo SAAE; (2) hidrômetro em cada apartamento e nas áreas de uso comum"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-p02-1.jpg",
+      "folha": "HID 0401 R01",
+      "legenda": "HID 0401 R01 — (1) a nota que dispensa o pescoço de ganso: a torneira de boia dos reservatórios inferiores (643,10) está mais de 4,50 m acima do hidrômetro geral (635,65); (2) a diferença de cota, de 7,45 m",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-p02-2.jpg",
+      "folha": "Certidão de diretrizes do SAAE de Indaiatuba, 19/12/2024, p. 1: (1) cavalete, \"pescoço de ganso\" e macromedidor na entrada do condomínio, dimensionados pelo SAAE; (2) hidrômetro em cada apartamento e nas áreas de uso comum",
+      "legenda": "Certidão de diretrizes do SAAE de Indaiatuba, 19/12/2024, p. 1: (1) cavalete, \"pescoço de ganso\" e macromedidor na entrada do condomínio, dimensionados pelo SAAE; (2) hidrômetro em cada apartamento e nas áreas de uso comum",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "nota",
+     "documento": "HID 0401 — nota junto ao hidrômetro geral"
+    },
+    {
+     "tipo": "certidao",
+     "documento": "certidão de diretrizes do SAAE de Indaiatuba, 19/12/2024, p. 1"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: entrada de água fria do condomínio (cavalete e hidrômetro geral), na planilha de Água Fria",
+    "falha": "falha de projeto: a nota da HID 0401 dispensa o pescoço de ganso que a certidão de diretrizes do SAAE pede na entrada do condomínio, sem citar a exigência",
+    "leitura": "HID 0401 (nota junto ao hidrômetro geral, cotas 643,10 e 635,65); certidão de diretrizes do SAAE de Indaiatuba, 19/12/2024, p. 1",
+    "efeito": "material: coluna de ferro galvanizado 2\" (cerca de 16 m de tubo e 3 joelhos) se o SAAE exigir o pescoço de ganso",
+    "tipo": "divergencia"
+   },
+   "pacote": "HID",
+   "decisao": {
+    "acao": "mantem",
+    "marca": "p02",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), p02: voto «seguir», nota «Levar isso para a análise crítica.»; aplicado: «seguir» o projeto (sem pescoço de ganso) e levar o assunto à análise crítica"
+   }
+  },
+  {
+   "id": "AC-HID-03",
+   "disciplina": "HID",
+   "origens": [
+    "HIM-15",
+    "F0H-I-12"
+   ],
+   "pranchas": [
+    "HID 0110 R00",
+    "HID 0110 PIS R00"
+   ],
+   "titulo": "Piscinas: o projeto contempla só a filtragem, e o volume da legenda difere do volume da planta (adulto 173,0 e 160,00 m³; infantil 7,35 e 8,20 m³)",
+   "texto": {
+    "constatacao": "Legendas: \"PISCINA ADULTO … VOLUME TOTAL 173,0m3\" e \"PISCINA INFANTIL … VOLUME TOTAL 7,35m3\". Planta: \"PISCINA ADULTO VOLUME = 160,00m3\" (A=120,85 m² × H=1,30 m = 157,10 m³ + prainha 3,11 m³) e \"PISCINA INFANTIL VOLUME = 8,20m3\". Nota: \"O PROJETO HIDRÁULICO DA PISCINA CONTEMPLA APENAS O SISTEMA DE FILTRAGEM … CASCATA … AUTOMAÇÃO … CONSULTAR PROJETO ESPECÍFICO\".",
+    "onde": "HID 0110 PIS R00",
+    "por_que_importa": "O filtro e a bomba são dimensionados pelo volume e pelo tempo de recirculação; com dois volumes para a mesma piscina, não se sabe qual a filtragem atende. O projeto de cascata e automação não faz parte do conjunto recebido.",
+    "entrega": "Unificar o volume de cada piscina entre a legenda e a planta, conferindo o dimensionamento da filtragem, e enviar o projeto específico de cascata e automação."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "O levantamento segue a legenda nos equipamentos (filtros 42SC7 e 15 TP, bombas de 3,0 cv e 1/3 cv), que atendem aos dois volumes: o 42SC7 filtra 33,0 m³/h, 198 m³ em 6 horas; o 15 TP filtra 5,5 m³/h, 11 m³ em 2 horas. A cascata e a automação ficam com o projeto específico citado na nota.",
+    "registro": "Planilha de Hidrossanitário · aba Levantamento · Áreas Comuns (piscinas)"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "PISCINA ADULTO VOLUME = 160,00m3",
+      "folha": "HID 0110 R00"
+     },
+     {
+      "texto": "VOLUME TOTAL 7,35m3",
+      "folha": "HID 0110 R00"
+     },
+     {
+      "texto": "VOLUME TOTAL 173,0m3",
+      "folha": "HID 0110 R00"
+     },
+     {
+      "texto": "VOLUME = 8,20m3",
+      "folha": "HID 0110 R00"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r14-1.jpg",
+      "folha": "HID 0110 R00",
+      "legenda": "HID 0110 R00 — planta das piscinas: em âmbar, a nota (o projeto contempla só a filtragem; cascata e automação em projeto específico); em azul, \"PISCINA ADULTO VOLUME = 160,00m3\"",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r14-2.jpg",
+      "folha": "HID 0110 R00",
+      "legenda": "HID 0110 R00 — legendas dos equipamentos: em verde, \"VOLUME TOTAL 7,35m3\" (infantil, filtro 15 TP, 5,5 m³/h em 2 horas) e \"VOLUME TOTAL 173,0m3\" (adulto, filtro 42SC7, 33,0 m³/h em 6 horas)",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r14-3.jpg",
+      "folha": "HID 0110 R00",
+      "legenda": "HID 0110 R00 — planta da piscina infantil: em azul, \"VOLUME = 8,20m3\"",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "tabela",
+     "documento": "HID 0110 — quadros de volume das piscinas adulto e infantil"
+    },
+    {
+     "tipo": "legenda",
+     "documento": "HID 0110 — legendas dos equipamentos, volume total"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: filtragem das piscinas (filtros, bombas e tubulação), na planilha de Hidrossanitário",
+    "falha": "falha de projeto: a legenda dos equipamentos e a planta dão volumes diferentes às mesmas piscinas (adulto 173,0 × 160,00 m³; infantil 7,35 × 8,20 m³), e o projeto específico de cascata e automação não faz parte do conjunto",
+    "leitura": "HID 0110 (nota da filtragem; quadros «PISCINA ADULTO VOLUME = 160,00m3» e «PISCINA INFANTIL VOLUME = 8,20m3»; legendas dos equipamentos, «VOLUME TOTAL 173,0m3» e «7,35m3»)",
+    "efeito": "execução: o tempo de recirculação e o volume de enchimento regulados na partida de cada piscina; o material levantado (filtros 42SC7 e 15 TP) atende aos dois volumes, e a cascata e a automação dependem do projeto específico",
+    "tipo": "divergencia"
+   },
+   "pacote": "HID",
+   "decisao": {
+    "acao": "mantem",
+    "marca": "r14",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r14: voto «manter»; aplicado: piscinas: o equipamento da legenda atende aos dois volumes (a falha é o volume divergente); a cascata e a automação ficam com o projeto específico (linha NL própria). Não é mais bloqueio: o 1.1 só cita o ELE-IMPL-01."
+   }
+  },
+  {
+   "id": "AC-HID-04",
+   "disciplina": "HID",
+   "origens": [
+    "NOVO-10"
+   ],
+   "pranchas": [
+    "HID 0110 R00"
+   ],
+   "titulo": "Piscinas: a planta desenha mais dispositivos de retorno e de aspiração do que a legenda especifica, e numera os itens de outro jeito",
+   "texto": {
+    "constatacao": "Na planta da HID 0110 há 7 retornos \"DR 04\" na piscina adulto, 3 retornos \"DR 05\" na prainha e 3 aspirações \"DA 06\". A legenda dos equipamentos e dispositivos da piscina adulto especifica 3 retornos do modelo IFC75 (item 04), 4 retornos do modelo IFC90 na prainha (item 4A) e 2 aspirações do modelo VF20 (item 05). A numeração também difere: a prainha é 4A na legenda e 05 na planta; a aspiração é 05 na legenda e 06 na planta.",
+    "onde": "HID 0110 R00 (planta das piscinas adulto e prainha; legenda dos equipamentos e dispositivos da piscina adulto, itens 04, 4A e 05)",
+    "por_que_importa": "O número de dispositivos define as conexões e os trechos de retorno e de aspiração de cada piscina; o modelo vem da legenda, e a posição, da planta.",
+    "entrega": "Unificar o número de dispositivos de retorno e de aspiração entre a planta e a legenda da HID 0110, com a mesma numeração dos itens."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "O levantamento segue a planta, com o modelo da legenda: 7 retornos IFC75 na piscina adulto, 3 retornos IFC90 na prainha e 3 aspirações VF20, com as conexões de cada um. Se valer a legenda, ficam 3, 4 e 2.",
+    "registro": "Planilha de Hidrossanitário · consideração 9"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "DR 04",
+      "folha": "HID 0110 R00"
+     },
+     {
+      "texto": "DR 05",
+      "folha": "HID 0110 R00"
+     },
+     {
+      "texto": "DA 06",
+      "folha": "HID 0110 R00"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-p07-1.jpg",
+      "folha": "HID 0110 R00",
+      "legenda": "HID 0110 R00 — planta das piscinas: (1) a (7) retornos \"DR 04\" da piscina adulto; (8) a (10) retornos \"DR 05\" da prainha; (11) a (13) aspirações \"DA 06\"",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-p07-2.jpg",
+      "folha": "HID 0110 R00",
+      "legenda": "HID 0110 R00 — legenda dos dispositivos: (1) retorno IFC75 da piscina adulto, 3 x; (2) retorno IFC90 da prainha, 4 x; (3) aspiração VF20, 2 x",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "planta",
+     "documento": "HID 0110 — planta das piscinas adulto e prainha (DR 04, DR 05 e DA 06)"
+    },
+    {
+     "tipo": "legenda",
+     "documento": "HID 0110 — legenda dos equipamentos e dispositivos, itens 04, 4A e 05"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: hidráulica das piscinas (dispositivos de retorno e de aspiração e suas conexões), na planilha de Hidrossanitário",
+    "falha": "falha de projeto: a planta da HID 0110 desenha 7 retornos na piscina adulto, 3 na prainha e 3 aspirações, e a legenda especifica 3, 4 e 2, com outra numeração (4A e 05 na legenda, DR 05 e DA 06 na planta)",
+    "leitura": "HID 0110 (planta das piscinas adulto e prainha, rótulos DR 04, DR 05 e DA 06; legenda dos equipamentos e dispositivos da piscina adulto, itens 04, 4A e 05)",
+    "efeito": "material: número de dispositivos de retorno e de aspiração e das conexões de cada um",
+    "tipo": "divergencia"
+   },
+   "pacote": "HID",
+   "decisao": {
+    "acao": "mantem",
+    "marca": "p07",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), p07: voto «planta», nota «E levantar esse problema na análise crítica»; aplicado: «planta»: o levantamento segue a planta (IFC75 7, IFC90 3, VF20 3) e leva o problema à análise"
+   }
+  },
+  {
+   "id": "AC-HID-05",
+   "disciplina": "HID",
+   "origens": [
+    "HIM-05"
+   ],
+   "pranchas": [
+    "HID 0111 R00",
+    "HID 0102 R02"
+   ],
+   "titulo": "Duas memórias de reservação diferentes na mesma folha (424 m³ / 1,10 dia × 444 m³ / 1,16 dia): provável erro de digitação no volume do reservatório superior (224 no lugar de 244)",
+   "texto": {
+    "constatacao": "O quadro junto ao abrigo do hidrômetro geral diz \"VOLUME TOTAL CONSUMO = 200+224 = 424,00m3\" e \"RESERVA = 1,10 DIAS\"; o quadro das caixas d'água, na mesma folha e na implantação, diz \"200+244 = 444,00m3\" e \"RESERVA = 1,16 DIAS\". O volume de consumo do reservatório superior escrito na folha é \"244,00m3\" (8 torres × 30,50 m³). O 224 do primeiro quadro difere do 244 num só algarismo: é provável erro de digitação, e a reserva de 1,10 dia sai dele (424 m³ e 444 m³ divididos pelo mesmo consumo diário, de cerca de 384 m³, dão 1,10 e 1,16 dia).",
+    "onde": "HID 0111 R00 (quadro junto ao abrigo do hidrômetro geral e quadro das caixas d'água); HID 0102 R02 (o mesmo quadro de 444 m³)",
+    "por_que_importa": "A mesma folha dá duas reservas ao mesmo conjunto de reservatórios: quem confere a reservação pelo quadro do abrigo do hidrômetro lê 1,10 dia em vez de 1,16.",
+    "entrega": "Corrigir o quadro junto ao abrigo do hidrômetro geral para 200 + 244 = 444,00 m³ e 1,16 dia, como o quadro das caixas d'água, ou dizer qual dos dois vale."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "O material não muda: os dois quadros têm os mesmos 4 tanques de 50 m³ do reservatório inferior e as mesmas células das torres, e o levantamento conta tanques e células pelo desenho. A correção é do quadro que acompanha a obra.",
+    "registro": "Sem registro em planilha"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "200+224 = 424,00m3",
+      "folha": "HID 0111 R00"
+     },
+     {
+      "texto": "1,10 DIAS",
+      "folha": "HID 0111 R00"
+     },
+     {
+      "texto": "200+244 = 444,00m3",
+      "folha": "HID 0111 R00"
+     },
+     {
+      "texto": "1,16 DIAS",
+      "folha": "HID 0111 R00"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r24-1.jpg",
+      "folha": "HID 0111 R00",
+      "legenda": "HID 0111 R00 — quadro junto ao abrigo do hidrômetro geral: em azul, \"200+224 = 424,00m3\" e \"1,10 DIAS\"; o 224 não confere com o reservatório superior",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r24-2.jpg",
+      "folha": "HID 0111 R00",
+      "legenda": "HID 0111 R00 — quadro das caixas d'água: em verde, \"200+244 = 444,00m3\" e \"1,16 DIAS\", que fecham com o consumo de 30,50 m³ por torre × 8 = 244,00 m³",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "tabela",
+     "documento": "HID 0111 — quadro junto ao abrigo do hidrômetro geral (424 m³)"
+    },
+    {
+     "tipo": "tabela",
+     "documento": "HID 0111 — quadro das caixas d'água (444 m³)"
+    },
+    {
+     "tipo": "tabela",
+     "documento": "HID 0102 — quadro de reservação (444 m³)"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: reservatórios de água fria levantados (inferior e células do superior)",
+    "falha": "falha de projeto: a mesma folha traz duas memórias de reservação (424 m³ / 1,10 dia e 444 m³ / 1,16 dia); o 224 do quadro do abrigo é provável erro de digitação do 244 do reservatório superior",
+    "leitura": "HID 0111 (quadro junto ao abrigo do hidrômetro geral; quadro das caixas d'água, «VOLUME CONSUMO = 244,00m3»); HID 0102 (o mesmo quadro de 444 m³)",
+    "efeito": "execução: a reservação declarada no quadro que acompanha a obra (1,10 ou 1,16 dia); o material, tanques e células, é o mesmo nos dois quadros",
+    "tipo": "divergencia"
+   },
+   "pacote": "HID",
+   "decisao": {
+    "acao": "mantem",
+    "marca": "r24",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r24: voto «manter», nota «e chamar a atenção ao possível erro de digitação, o que culminou com a divergência»; aplicado: nota do operador: chamar a atenção para o provável erro de digitação (224 no lugar de 244)"
+   }
+  },
+  {
+   "id": "AC-HID-06",
+   "disciplina": "HID",
+   "origens": [
+    "HIM-17",
+    "F0H-I-09"
+   ],
+   "pranchas": [
+    "HID 0102 R02",
+    "HID 0108 R01",
+    "HID 0102 IMA R02",
+    "HID 0103 IME R02",
+    "HID 0108 ANX R01"
+   ],
+   "titulo": "Implantação remete a churrasqueira junto à Torre 04 à folha 0109 — ela está desenhada na 0108",
+   "texto": {
+    "constatacao": "Na implantação de água, a moldura da \"CHURRASQ.\" vizinha à Torre 04 diz \"VER FOLHA HID.0109\"; a HID 0109 é a casa de campo, e a churrasqueira está na HID 0108 (\"PLANTA CHURRASQUEIRA\"), com a alimentação \"VEM DA TORRE 04\".",
+    "onde": "HID 0102 IMA R02 e HID 0103 IME R02; HID 0108 ANX R01",
+    "por_que_importa": "Remissão errada (documental).",
+    "entrega": "Corrigir a remissão da implantação para a HID.0108."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "O levantamento conta a churrasqueira pela HID 0108, onde ela está desenhada. O material não muda; a remissão errada leva a obra à folha da casa de campo.",
+    "registro": "Sem registro em planilha"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "FOLHA HID.0109",
+      "folha": "HID 0102 R02"
+     },
+     {
+      "texto": "PLANTA CHURRASQUEIRA",
+      "folha": "HID 0108 R01"
+     },
+     {
+      "texto": "VEM DA TORRE 04",
+      "folha": "HID 0108 R01"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r26-1.jpg",
+      "folha": "HID 0102 R02",
+      "legenda": "HID 0102 R02 — implantação de água: em azul, a moldura da churrasqueira remete à \"FOLHA HID.0109\", que é a casa de campo",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r26-2.jpg",
+      "folha": "HID 0108 R01",
+      "legenda": "HID 0108 R01 — em verde, a \"PLANTA CHURRASQUEIRA\"; em âmbar, a alimentação \"VEM DA TORRE 04\", da churrasqueira vizinha à Torre 04",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "planta",
+     "documento": "HID 0102 e 0103 — moldura «CHURRASQ.» e remissão «VER FOLHA HID.0109»"
+    },
+    {
+     "tipo": "planta",
+     "documento": "HID 0108 — «PLANTA CHURRASQUEIRA»"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: água fria e esgoto da churrasqueira das áreas comuns",
+    "falha": "falha de projeto: a implantação remete a churrasqueira vizinha à Torre 04 à HID 0109, que é a casa de campo; ela está na HID 0108",
+    "leitura": "HID 0102 e HID 0103 (moldura «CHURRASQ.», «VER FOLHA HID.0109»); HID 0108 («PLANTA CHURRASQUEIRA», «VEM DA TORRE 04»)",
+    "efeito": "execução: a remissão leva a obra à folha da casa de campo para executar a churrasqueira; o material segue a HID 0108",
+    "tipo": "divergencia"
+   },
+   "pacote": "HID",
+   "decisao": {
+    "acao": "mantem",
+    "marca": "r26",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r26: voto «manter»; aplicado: remissão da churrasqueira: sem a frase do lounge (a lista mestra dá a HID 0108 com «LOUNGE» no título)"
+   }
+  },
+  {
+   "id": "AC-HID-07",
+   "disciplina": "HID",
+   "origens": [
+    "NOVO-03"
+   ],
+   "pranchas": [
+    "HID 0001 R01",
+    "HID 0111 R00",
+    "HID 0205 R01",
+    "HID 0102 R02"
+   ],
+   "titulo": "Recalque enterrado em PEAD da classe PN 6, abaixo da altura manométrica das bombas (68 mca)",
+   "texto": {
+    "constatacao": "A especificação dos materiais da hidráulica dá, para o recalque: \"PEAD: TUBULAÇÃO DE REDE EXTERNA DE ÁGUA POTÁVEL (REDE DE ABASTECIMENTO E DISTRIBUIÇÃO) EM POLIETILENO DE ALTA DENSIDADE (PEAD) SERÁ EM PE-80, CLASSE DE PRESSÃO (PN 6/SDR 21)\"; para os hidrantes, \"SERÁ EM PE-100, CLASSE DE PRESSÃO (PN 10/SDR 17)\". A implantação leva o recalque da casa de bombas às torres em \"8x PEAD Ø75 (RECALQUE …)\", e a legenda das bombas de recalque dá \"Q = 9,60m³/h\" e \"HM = 68,0mca (TORRE 01 AO 08)\". Na torre, o mesmo recalque é \"CPVC - PN12\".",
+    "onde": "HID 0001 R01 (especificação dos materiais, item 01); HID 0102 R02 (implantação de água); HID 0111 R00 (legenda das bombas de recalque); HID 0205 R01 (legenda auxiliar)",
+    "por_que_importa": "A classe PN 6 trabalha até 0,6 MPa (cerca de 61 mca). Na saída das bombas, a pressão é a altura manométrica, 68 mca, somada à carga do reservatório inferior: acima da pressão nominal do tubo, antes dos transientes de partida e parada das bombas.",
+    "entrega": "Rever a classe de pressão do PEAD do recalque pela pressão de trabalho das bombas, com os transientes (PE-100 PN 10/SDR 17, como a rede de hidrantes, ou a classe que o cálculo indicar), e corrigir a especificação dos materiais."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "O levantamento segue a especificação do projeto: tubo PEAD PE-80 PN 6 (SDR 21) Ø75 no recalque, 1.611,4 m na implantação. Com PE-100 PN 10 (SDR 17), a classe da rede de hidrantes, os metros não mudam; muda a especificação do tubo.",
+    "registro": "Planilha de Água Fria · aba Levantamento · Implantação, item “Tubo PEAD PE-80 PN6 (SDR 21) Ø75 mm” (1.611,4 m)"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "PE-80, CLASSE DE PRESSÃO (PN 6/SDR 21)",
+      "folha": "HID 0001 R01"
+     },
+     {
+      "texto": "PE-100, CLASSE DE PRESSÃO (PN 10/SDR 17)",
+      "folha": "HID 0001 R01"
+     },
+     {
+      "texto": "Q = 9,60m³/h",
+      "folha": "HID 0111 R00"
+     },
+     {
+      "texto": "HM = 68,0mca (TORRE 01 AO 08)",
+      "folha": "HID 0111 R00"
+     },
+     {
+      "texto": "RECALQUE ÁGUA FRIA CPVC - PN12",
+      "folha": "HID 0205 R01"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/HID-REC-1-HID0001.jpg",
+      "folha": "HID 0001 R01",
+      "legenda": "HID 0001 R01 — especificação dos materiais: recalque em PEAD \"PE-80, CLASSE DE PRESSÃO (PN 6/SDR 21)\" (item 01) e hidrantes em \"PE-100, CLASSE DE PRESSÃO (PN 10/SDR 17)\" (item 06)",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/levantamento-obra-p2/r00/hid-impl/figuras/HIM-02-1-0111.jpg",
+      "folha": "HID 0111 R00",
+      "legenda": "HID 0111 R00 — legenda das bombas de recalque: \"Q = 9,60m³/h\" e \"HM = 68,0mca (TORRE 01 AO 08)\"",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/HID-REC-2-HID0205.jpg",
+      "folha": "HID 0205 R01",
+      "legenda": "HID 0205 R01 — legenda auxiliar: \"RECALQUE ÁGUA FRIA CPVC - PN12\" na torre",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "especificacao",
+     "documento": "HID 0001 — especificação dos materiais, item 01"
+    },
+    {
+     "tipo": "planta",
+     "documento": "HID 0102 — implantação de água"
+    },
+    {
+     "tipo": "legenda",
+     "documento": "HID 0111 — legenda das bombas de recalque"
+    },
+    {
+     "tipo": "legenda",
+     "documento": "HID 0205 — legenda auxiliar"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: recalque enterrado da água fria",
+    "falha": "falha de projeto: PEAD PN 6 abaixo da altura manométrica das bombas (68 mca)",
+    "leitura": "HID 0001 (especificação, item 01); HID 0102 (implantação de água); HID 0111 (legenda das bombas); HID 0205",
+    "efeito": "material: a classe do tubo comprado",
+    "tipo": "especificacao"
+   },
+   "pacote": "HID",
+   "decisao": {
+    "acao": "mantem",
+    "marca": null,
+    "anotacao": "mantido sem marcação do operador na revisão da R00 (23–24/11); listado em «mantidos sem marcação sua» do RESPOSTA-R01.md"
+   }
+  },
+  {
+   "id": "AC-HID-08",
+   "disciplina": "HID",
+   "origens": [
+    "HTA-02"
+   ],
+   "pranchas": [
+    "HID 0401 R01"
+   ],
+   "titulo": "O detalhe dos hidrômetros e o esquema vertical dão diâmetros diferentes para o barrilete de cada pavimento",
+   "texto": {
+    "constatacao": "O \"DETALHE INSTALAÇÕES - HIDRÔMETROS\" especifica \"06- TUBO EM CPVC Ø35\", \"07- CONECTOR MACHO CPVC Ø35x1.1/4\"\", \"08- VÁLVULA… Ø1.1/4\"\", \"10- ADAPTADOR CURTO PVC Ø40x1.1/4\"\" e \"09- TUBO EM PVC Ø40\". O esquema vertical, em todos os pavimentos, marca a derivação como \"Ø73x54+Ø54x42\" (ou \"Ø89x54+Ø54x42\") e o coletor dos quatro hidrômetros como \"Ø50\".",
+    "onde": "HID 0401 R01",
+    "por_que_importa": "Muda a bitola de 1 tubo, 1 conector, 1 registro, 1 adaptador, 4 tês e 1 cap em cada um dos 15 pavimentos de cada torre (120 conjuntos).",
+    "entrega": "Unificar o diâmetro da derivação e do coletor dos hidrômetros entre o detalhe e o esquema vertical."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "O levantamento adota as bitolas do esquema vertical (CPVC Ø42, registro 1.1/2\", PVC Ø50) e a composição do detalhe; se valer o detalhe, os mesmos itens passam a Ø35, 1.1/4\" e Ø40.",
+    "registro": "Planilha de Água Fria · consideração 16"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "Ø73x54+ Ø54x42",
+      "folha": "HID 0401 R01"
+     },
+     {
+      "texto": "Ø50",
+      "folha": "HID 0401 R01"
+     },
+     {
+      "texto": "DETALHE INSTALAÇÕES - HIDRÔMETROS",
+      "folha": "HID 0401 R01"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r19-1.jpg",
+      "folha": "HID 0401 R01",
+      "legenda": "HID 0401 R01 — esquema vertical, dois pavimentos: em verde, a derivação \"Ø73x54+ Ø54x42\" (CPVC Ø42) e o barrilete dos 4 hidrômetros, \"Ø50\"",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r19-2.jpg",
+      "folha": "HID 0401 R01",
+      "legenda": "HID 0401 R01 — \"DETALHE INSTALAÇÕES - HIDRÔMETROS\": em azul, CPVC Ø35, conector e válvula de 1.1/4\", PVC Ø40, tê Ø40x25 e cap Ø40",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "esquema",
+     "documento": "HID 0401 — esquema vertical, derivação Ø73x54 + Ø54x42 e coletor Ø50"
+    },
+    {
+     "tipo": "detalhe",
+     "documento": "HID 0401 — «DETALHE INSTALAÇÕES - HIDRÔMETROS», itens 06 a 10"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: barrilete dos hidrômetros de cada pavimento (água fria das torres)",
+    "falha": "falha de projeto: na mesma folha, o detalhe dos hidrômetros dá Ø35, 1.1/4\" e Ø40, e o esquema vertical dá Ø42, 1.1/2\" e Ø50 aos mesmos trechos",
+    "leitura": "HID 0401: esquema vertical (derivação «Ø73x54+ Ø54x42», coletor «Ø50») e «DETALHE INSTALAÇÕES - HIDRÔMETROS», legenda itens 06 a 10",
+    "efeito": "material: bitola de tubo, conector, registro, adaptador, 4 tês e cap em 120 conjuntos (15 pavimentos × 8 torres)",
+    "tipo": "divergencia"
+   },
+   "pacote": "HID",
+   "decisao": {
+    "acao": "mantem",
+    "marca": "r19",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r19: voto «manter»; aplicado: bitolas do barrilete dos hidrômetros: texto da R00 confere; só as fotos mudam"
+   }
+  },
+  {
+   "id": "AC-HID-09",
+   "disciplina": "HID",
+   "origens": [
+    "HTA-03"
+   ],
+   "pranchas": [
+    "HID 0201 R02",
+    "HID 0401 R01",
+    "HID 0107 R01",
+    "HID 0102 R02",
+    "HID 0104"
+   ],
+   "titulo": "A saída de água fria para os anexos aparece em todas as torres na planta do térreo, mas o esquema vertical a atribui só à Torre 01 e sem diâmetro",
+   "texto": {
+    "constatacao": "A planta \"PAVIMENTO TÉRREO - TORRES 01 a 08\" desenha uma saída \"AF-PVC Ø40\" do shaft até a borda da torre, onde passa a \"AF-PEAD Ø40\", e vale para as 8 torres. O esquema vertical mostra o mesmo trecho como \"PVC ØVAR.\" e \"PEAD ØVAR.\", com a nota \"AF2 (TORRE 01): 9BCD, 8LAV, 3PIA, 3FIL, 1SPA\". Na implantação de água (HID 0102), a linha \"TUBULAÇÃO DE ÁGUA FRIA - ALIMENTAÇÃO CAIXAS D'ÁGUA E ANEXOS\" sai só das Torres 01, 03, 04, 06 e 08; nas folhas dos anexos, as chamadas de água fria vêm das mesmas torres, e a única \"VEM DA TORRE 05\" (HID 0107, salão de festas) está na linha da rede de hidrantes, em PEAD Ø75.",
+    "onde": "HID 0201 R02; HID 0401 R01; HID 0102 R02 (implantação de água); HID 0104 a 0109 (chamadas \"VEM DA TORRE\")",
+    "por_que_importa": "Define em quantas torres existe a saída para os anexos e com que diâmetro em cada uma.",
+    "entrega": "Corrigir o esquema vertical (saída atribuída só à Torre 01, com \"ØVAR.\") e a planta do térreo (saída nas 8 torres) para as 5 torres que alimentam os anexos pela implantação, com o diâmetro de cada saída."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "O levantamento leva a saída (PVC Ø40, 7,65 m no térreo e 2,82 m de descida) às 5 torres de onde a implantação tira a alimentação dos anexos: 01, 03, 04, 06 e 08. Se valer a planta do térreo, entram mais 3 saídas (cerca de 31 m de PVC Ø40).",
+    "registro": "Planilha de Água Fria · consideração 17"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "AF-PVC Ø40",
+      "folha": "HID 0201 R02"
+     },
+     {
+      "texto": "AF-PEAD Ø40",
+      "folha": "HID 0201 R02"
+     },
+     {
+      "texto": "PVC ØVAR.",
+      "folha": "HID 0401 R01"
+     },
+     {
+      "texto": "PEAD ØVAR.",
+      "folha": "HID 0401 R01"
+     },
+     {
+      "texto": "AF2 (TORRE 01)",
+      "folha": "HID 0401 R01"
+     },
+     {
+      "texto": "VEM DA TORRE 05",
+      "folha": "HID 0107 R01"
+     },
+     {
+      "texto": "PEAD Ø75",
+      "folha": "HID 0107 R01"
+     },
+     {
+      "texto": "PEAD Ø40",
+      "folha": "HID 0102 R02"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r20-1.jpg",
+      "folha": "HID 0201 R02",
+      "legenda": "HID 0201 R02 — planta do térreo (típica das 8 torres): em verde, a saída de água fria do shaft até a fachada, \"AF-PVC Ø40\", que passa a \"AF-PEAD Ø40\" fora da torre",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r20-2.jpg",
+      "folha": "HID 0401 R01",
+      "legenda": "HID 0401 R01 — esquema vertical: em azul, a mesma saída sem diâmetro (\"PVC ØVAR.\", \"PEAD ØVAR.\") e atribuída só à Torre 01 (\"AF2 (TORRE 01)\"); em âmbar, a remissão aos anexos pela implantação",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r20-3.jpg",
+      "folha": "HID 0107 R01",
+      "legenda": "HID 0107 R01 — salão de festas: a chamada \"VEM DA TORRE 05\" (azul) está junto da linha \"PEAD Ø75\" da rede de hidrantes (âmbar), e não da água fria",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r20-4.jpg",
+      "folha": "HID 0102 R02",
+      "legenda": "HID 0102 R02 — implantação de água (1:250): (1) a saída de água fria aos anexos da Torre 06, \"PEAD Ø40\"; (2) o mesmo ponto na Torre 05, por onde só passam as linhas de recalque e de incêndio",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "planta",
+     "documento": "HID 0201 — saída AF-PVC Ø40 / AF-PEAD Ø40"
+    },
+    {
+     "tipo": "esquema",
+     "documento": "HID 0401 — esquema vertical, AF2 (TORRE 01)"
+    },
+    {
+     "tipo": "planta",
+     "documento": "HID 0102 — implantação, linha de alimentação dos anexos"
+    },
+    {
+     "tipo": "planta",
+     "documento": "HID 0104 a 0109 — chamadas «VEM DA TORRE»"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: saída de água fria das torres aos anexos",
+    "falha": "falha de projeto: o esquema vertical atribui a saída só à Torre 01 e sem diâmetro («ØVAR.»), a planta do térreo a desenha nas 8 torres, e a implantação e as folhas dos anexos só a tiram das Torres 01, 03, 04, 06 e 08",
+    "leitura": "HID 0201 (saída «AF-PVC Ø40»/«AF-PEAD Ø40»); HID 0401 (esquema vertical, «PVC ØVAR.», «AF2 (TORRE 01)»); HID 0102 (implantação: a linha de alimentação dos anexos sai só das Torres 01, 03, 04, 06 e 08); HID 0104 a 0109 (chamadas «VEM DA TORRE»); HID 0107 (a «VEM DA TORRE 05» é da rede de hidrantes)",
+    "efeito": "material: número de saídas de PVC Ø40 aos anexos (10,47 m cada: 5 pela implantação, 8 pela planta do térreo) e o diâmetro de cada uma",
+    "tipo": "divergencia"
+   },
+   "pacote": "HID",
+   "decisao": {
+    "acao": "mantem",
+    "marca": "r20",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r20: voto «manter»; aplicado: achado: a Torre 05 não tem a saída aos anexos (HID 0102, linha de alimentação dos anexos só nas Torres 01, 03, 04, 06 e 08; a única «VEM DA TORRE 05» das folhas dos anexos é da rede de hidrantes). Lote 4 do coordenador: 5 torres."
+   }
+  },
+  {
+   "id": "AC-HID-10",
+   "disciplina": "HID",
+   "origens": [
+    "HTA-17",
+    "HTA-08"
+   ],
+   "pranchas": [
+    "HID 0202 R01",
+    "HID 0302 R01",
+    "HID 0303 R01"
+   ],
+   "titulo": "Apartamento tipo: planta, vistas e isométrico dão Ø25 e Ø20 aos mesmos trechos de água fria",
+   "texto": {
+    "constatacao": "Na planta tipo, o trecho \"(pelo forro piso)\" até a pia da varanda é \"PVC Ø25\"; no detalhe B, o mesmo trecho é \"PVC Ø20\". No detalhe B, a \"VISTA 3 - BANHO 2\" rotula \"PVC Ø25\" a subida do lavatório, logo depois da \"BUCHA DE REDUÇÃO Ø25x20\" da bacia, e as vistas 4 (banho 1) e 2 (varanda) repetem \"PVC Ø25\" nas subidas do lavatório e da pia. O isométrico do mesmo detalhe rotula \"PVC Ø20\" essas subidas e o trecho \"(sob a laje de piso)\"; no detalhe C (apartamento PCD), as mesmas subidas estão em \"PVC Ø20\". Não há conexão de ampliação de 20 para 25 desenhada.",
+    "onde": "HID 0202 R01 (planta tipo); HID 0302 R01 (vistas 2, 3 e 4 e isométrico); HID 0303 R01",
+    "por_que_importa": "Diâmetro de cerca de 4 m de tubo até a varanda e de 2,2 m de subidas por apartamento tipo.",
+    "entrega": "Unificar o diâmetro desses trechos entre a planta, as vistas e o isométrico do detalhe B."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "O levantamento segue o detalhe B e o isométrico: Ø20 no trecho da varanda e nas subidas (as pontas já são Ø20 × 1/2\"). Se valer o Ø25, cerca de 6,2 m por apartamento tipo passam a Ø25 e entra uma bucha de redução por subida.",
+    "registro": "Planilha de Água Fria · consideração 26"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "PVC Ø25 (pelo forro piso)",
+      "folha": "HID 0202 R01"
+     },
+     {
+      "texto": "PVC Ø20",
+      "folha": "HID 0202 R01"
+     },
+     {
+      "texto": "PVC Ø20",
+      "folha": "HID 0302 R01"
+     },
+     {
+      "texto": "BUCHA DE REDUÇÃO Ø25x20",
+      "folha": "HID 0302 R01"
+     },
+     {
+      "texto": "PVC Ø25",
+      "folha": "HID 0302 R01"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r22-1.jpg",
+      "folha": "HID 0202 R01",
+      "legenda": "HID 0202 R01 — planta tipo, apartamento 03: em azul, a alimentação da pia da varanda, \"PVC Ø25 (pelo forro piso)\"; no detalhe B, o mesmo trecho é \"PVC Ø20\"",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r22-2.jpg",
+      "folha": "HID 0302 R01",
+      "legenda": "HID 0302 R01 — isométrico do detalhe B, banho 2: em verde, a subida do lavatório e o trecho sob a laje em \"PVC Ø20\", depois da \"BUCHA DE REDUÇÃO Ø25x20\" (âmbar)",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r22-3.jpg",
+      "folha": "HID 0302 R01",
+      "legenda": "HID 0302 R01 — vista 3 do banho 2: em azul, a mesma subida do lavatório rotulada \"PVC Ø25\", logo depois da bucha de redução Ø25x20 (âmbar), sem ampliação desenhada",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "planta",
+     "documento": "HID 0202 — planta tipo"
+    },
+    {
+     "tipo": "vista",
+     "documento": "HID 0302 — vistas 2, 3 e 4"
+    },
+    {
+     "tipo": "isometrico",
+     "documento": "HID 0302 — isométrico do detalhe B"
+    },
+    {
+     "tipo": "detalhe",
+     "documento": "HID 0303 — detalhe C"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: água fria dos apartamentos tipo (subidas e alimentação da pia da varanda)",
+    "falha": "falha de projeto: a planta tipo, as vistas e o isométrico do detalhe B dão Ø25 e Ø20 aos mesmos trechos, sem ampliação desenhada depois da bucha Ø25x20",
+    "leitura": "HID 0202 (planta tipo, trecho «pelo forro piso»); HID 0302 (vistas 2, 3 e 4 e isométrico do detalhe B); HID 0303 (detalhe C)",
+    "efeito": "material: diâmetro de cerca de 6,2 m de tubo por apartamento tipo (Ø20 × Ø25) e uma bucha de redução por subida",
+    "tipo": "divergencia"
+   },
+   "pacote": "HID",
+   "decisao": {
+    "acao": "mantem",
+    "marca": "r22",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r22: voto «manter»; aplicado: Ø25 × Ø20 no apartamento tipo: texto da R00 confere; só as fotos mudam"
+   }
+  },
+  {
+   "id": "AC-HID-11",
+   "disciplina": "HID",
+   "origens": [
+    "HTE-01"
+   ],
+   "pranchas": [
+    "HID 0202 R01",
+    "HID 0201 R02",
+    "HID 0203",
+    "HID 0205 R01",
+    "HID 0403 R02"
+   ],
+   "titulo": "Esgoto das torres: as plantas repetem o rótulo ES.09 no apartamento 03 e não têm o ES.08",
+   "texto": {
+    "constatacao": "Na planta tipo, os dois tubos de queda Ø100 dos banhos do apartamento 03 estão rotulados \"ES.09\"; nenhuma planta tem o ES.08, que o esquema vertical cita no \"VÁLIDO PARA\". Na cobertura, o mesmo acontece com as ventilações: VP.09 aparece duas vezes, e VP.08 não aparece.",
+    "onde": "HID 0202 R01 (planta tipo, apartamento 03); HID 0201 R02, HID 0203 e 0204 R01; HID 0205 R01 (cobertura); HID 0403 R02 (esquema vertical)",
+    "por_que_importa": "A obra identifica os tubos de queda e as ventilações pelo rótulo: com dois ES.09 e nenhum ES.08, uma das colunas do apartamento 03 fica sem correspondência no esquema vertical.",
+    "entrega": "Corrigir os rótulos: um dos ES.09 do apartamento 03 passa a ES.08, e um dos VP.09 da cobertura, a VP.08."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "O levantamento conta os 8 tubos de queda e as 8 ventilações de cada torre pelas plantas, e o material não muda. A falha pesa na execução: a identificação dos tubos de queda na obra.",
+    "registro": "Planilha de Hidrossanitário · consideração 12"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "03",
+      "folha": "HID 0202 R01"
+     },
+     {
+      "texto": "ES.09",
+      "folha": "HID 0202 R01"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r17-3.jpg",
+      "folha": "HID 0202 R01",
+      "legenda": "HID 0202 R01 — planta tipo, apartamento 03 (bolha \"03\" embaixo, à esquerda): em âmbar, os dois tubos de queda rotulados \"ES.09\", o do banho 1 e o do banho 2",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "planta",
+     "documento": "HID 0202 — planta tipo, apartamento 03 (dois ES.09)"
+    },
+    {
+     "tipo": "esquema",
+     "documento": "HID 0403 — esquema vertical de esgoto"
+    },
+    {
+     "tipo": "planta",
+     "documento": "HID 0205 — cobertura, VP.09"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: tubos de queda e ventilações de esgoto das torres (Hidrossanitário)",
+    "falha": "falha de projeto: as plantas repetem o rótulo ES.09 no apartamento 03 e não têm o ES.08 que o esquema vertical cita; na cobertura, VP.09 se repete e falta VP.08",
+    "leitura": "HID 0202 (planta tipo, apartamento 03: dois «ES.09»); HID 0403 (esquema vertical, «VÁLIDO PARA»); HID 0205 (cobertura, VP.09)",
+    "efeito": "execução: a identificação dos tubos de queda e das ventilações na obra, pelo rótulo do esquema vertical; o material não muda (8 tubos de queda e 8 ventilações por torre, pelas plantas)",
+    "tipo": "divergencia"
+   },
+   "pacote": "HID",
+   "decisao": {
+    "acao": "ajusta",
+    "marca": "r17",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r17: voto «tirar», nota «Manter na análise crítica a falha de numeração como observação ao projetista.»; aplicado: «tirar», mas a falha de numeração fica como observação ao projetista (nota do operador): cartão curto"
+   }
+  },
+  {
+   "id": "AC-PCI-01",
+   "disciplina": "PCI",
+   "origens": [
+    "HIM-10"
+   ],
+   "pranchas": [
+    "HID 0201 R02",
+    "HID 0111 R00",
+    "HID 0107 R01",
+    "HID 0111",
+    "HID 0201 TER R02",
+    "HID 0111 DAF R00",
+    "HID 0107 ANX R01"
+   ],
+   "titulo": "Caixa do adaptador da rede de hidrantes: térreo remete à folha 0107 e chama \"PEADxAC\"; o detalhe está na 0111 como \"PVCxAC\"",
+   "texto": {
+    "constatacao": "Planta do térreo: \"CAIXA ACESSO AO ADAPTADOR PEADxAC REDE DE HIDRANTES, VER DETALHE NA FOLHA HID.0107\". O detalhe existe na HID 0111 com o título \"CAIXA PARA ADAPTADOR PVCxAC REDE DE HIDRANTES\" e a legenda \"04- TUBULAÇÃO REDE HIDRANTES TORRE, EM PEAD Ø75\"; a folha 0107 também diz \"PVCxAºCº … VER DETALHE NA FOLHA HID.0111\".",
+    "onde": "HID 0201 TER R02; HID 0111 DAF R00; HID 0107 ANX R01",
+    "por_que_importa": "Remissão para folha errada e material trocado (PVC × PEAD) no título do detalhe.",
+    "entrega": "Corrigir a remissão do térreo para a HID 0111 e o título do detalhe para PEAD × aço (PEADxAC)."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "O levantamento segue a especificação e a legenda do detalhe (PEAD Ø75 PE-100): 8 caixas, 1 por torre, e 1 no salão de festas. O material não muda; a remissão errada leva a obra à folha que não tem o detalhe.",
+    "registro": "Planilha de Hidrantes e Gás · abas Levantamento · Implantação e Áreas Comuns"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "PEADxAC",
+      "folha": "HID 0201 R02"
+     },
+     {
+      "texto": "FOLHA HID.0107",
+      "folha": "HID 0201 R02"
+     },
+     {
+      "texto": "PVCxAC",
+      "folha": "HID 0111 R00"
+     },
+     {
+      "texto": "PVCxAºCº",
+      "folha": "HID 0107 R01"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r36-1.jpg",
+      "folha": "HID 0201 R02",
+      "legenda": "HID 0201 R02 — térreo: (1) a caixa de acesso ao adaptador da rede de hidrantes; em azul, a chamada \"PEADxAC\", com o detalhe remetido à \"FOLHA HID.0107\"",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r36-2.jpg",
+      "folha": "HID 0111 R00",
+      "legenda": "HID 0111 R00 — o detalhe da caixa: em âmbar, o título com \"PVCxAC\"; em verde, a legenda 04, rede de hidrantes da torre em PEAD Ø75",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r36-3.jpg",
+      "folha": "HID 0107 R01",
+      "legenda": "HID 0107 R01 — salão de festas: (1) a mesma caixa, chamada \"PVCxAºCº\" e remetida à HID 0111; em verde, o PEAD Ø75 que entra e o AºCº Ø65 que sai",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "planta",
+     "documento": "HID 0201 — caixa de acesso ao adaptador"
+    },
+    {
+     "tipo": "detalhe",
+     "documento": "HID 0111 — detalhe e legenda, item 04"
+    },
+    {
+     "tipo": "planta",
+     "documento": "HID 0107 — chamada da caixa no salão de festas"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: rede de hidrantes da implantação (caixa do adaptador PEAD × aço)",
+    "falha": "falha de projeto: o térreo remete o detalhe à HID 0107 e chama a caixa de «PEADxAC»; o detalhe está na HID 0111, com o título «PVCxAC», e a legenda do próprio detalhe dá PEAD Ø75",
+    "leitura": "HID 0201 (caixa de acesso ao adaptador); HID 0111 (detalhe e legenda, item 04); HID 0107 (chamada da caixa no salão de festas)",
+    "efeito": "execução: a remissão leva a obra à folha sem o detalhe, e o título do detalhe diz PVC onde a rede é PEAD; o material segue a legenda do detalhe",
+    "tipo": "divergencia"
+   },
+   "pacote": "HID",
+   "decisao": {
+    "acao": "mantem",
+    "marca": "r36",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r36: voto «manter»; aplicado: remissão e título do detalhe da caixa do adaptador"
+   }
+  },
+  {
+   "id": "AC-PCI-02",
+   "disciplina": "PCI",
+   "origens": [
+    "GAS-03"
+   ],
+   "pranchas": [
+    "4007.GAS.EX.0101.IMP R01",
+    "GAS 0102",
+    "4007.GAS.EX.0102.ISO R00"
+   ],
+   "titulo": "Chegada da rede de gás aos abrigos: a transição PEAD × cobre e o tubo de cobre só estão especificados na lista de materiais da GAS 0102, e a transição está escrita em 10 dos 21 abrigos",
+   "texto": {
+    "constatacao": "O detalhe do abrigo do regulador de 2º estágio (16x) desenha a subida até a \"VÁLVULA ESFERA Ø1.1/2\" BSP\" sem material nem diâmetro escritos, só com as bolhas 15, 19, 24 e 35; a implantação escreve \"TRANSIÇÃO PEAD X CU\" em 10 dos 21 abrigos. A especificação está na lista de materiais estimados da GAS 0102: 16 transições Ø40 mm PEAD × Ø35 mm cobre, 4 de Ø20 × Ø15 e 1 de Ø63 × Ø54, tubos de cobre Ø35, Ø42 e Ø54 classe \"E\", 16 buchas de redução de bronze 42 × 35 e 17 conectores de bronze 42 mm × 1.1/2\".",
+    "onde": "4007.GAS.EX.0101.IMP R01 (detalhe do abrigo de 2º estágio, bolhas 15, 19, 24 e 35; implantação); 4007.GAS.EX.0102.ISO R00 (lista de materiais estimados, posições 02, 13 a 15, 19, 23, 34 e 35)",
+    "por_que_importa": "Quem orça pelo detalhe e pela implantação não vê a transição em 11 abrigos nem o diâmetro e a classe do cobre, que só aparecem na lista, em tabela sem texto pesquisável.",
+    "entrega": "Escrever no detalhe do abrigo o material e o diâmetro da subida (cobre classe \"E\", Ø42 e Ø35, com a bucha de redução), indicar a transição nos 21 abrigos, como na lista de materiais da GAS 0102, e conferir na lista os itens de Ø15 dos 4 abrigos de área comum."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "O levantamento segue a lista de materiais da GAS 0102: 21 transições (16 de Ø40 × Ø35, 4 de Ø20 × Ø15 e 1 de Ø63 × Ø54) e cobre classe \"E\", com Ø42 na subida de cada abrigo de torre (0,42 m; 6,72 m na obra), Ø35 abaixo da bucha (1,125 m por abrigo; 18 m) e Ø28 nos abrigos de área comum (0,25 m por abrigo; 1,0 m), mais 32 cotovelos Ø35, 16 buchas de redução 42 × 35 e 16 conectores 42 × 1.1/2\". Nos 4 abrigos de área comum, os demais itens de Ø15 da lista não foram aplicados: as quantidades da lista não fecham com os abrigos.",
+    "registro": "Planilha de Hidrantes e Gás · consideração 9"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "; em âmbar, as bolhas que remetem à lista da GAS 0102: 15 (tubo de cobre Ø42), 19 (bucha de bronze 42 × 35), 24 (válvula) e 35 (conector de bronze 42 × 1.1/2",
+      "folha": "4007.GAS.EX.0101.IMP R01"
+     },
+     {
+      "texto": " (17) e tubos de cobre Ø42 e Ø35 classe ",
+      "folha": "4007.GAS.EX.0102.ISO R00"
+     },
+     {
+      "texto": "TRANSIÇÃO PEAD X CU",
+      "folha": "4007.GAS.EX.0101.IMP R01"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r29-1.jpg",
+      "folha": "4007.GAS.EX.0101.IMP R01",
+      "legenda": "4007.GAS.EX.0101.IMP R01 — detalhe do abrigo do regulador das torres (16x): (1) a subida de cobre até a válvula esfera Ø1.1/2\"; em âmbar, as bolhas que remetem à lista da GAS 0102: 15 (tubo de cobre Ø42), 19 (bucha de bronze 42 × 35), 24 (válvula) e 35 (conector de bronze 42 × 1.1/2\")",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r29-2.jpg",
+      "folha": "4007.GAS.EX.0102.ISO R00",
+      "legenda": "4007.GAS.EX.0102.ISO R00 — lista de materiais estimados: em verde, transição PEAD Ø40 × cobre Ø35 (16), PEAD Ø20 × cobre Ø15 (4), bucha de bronze 42 × 35 (16), conector de bronze 42 × 1.1/2\" (17) e tubos de cobre Ø42 e Ø35 classe \"E\"",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r29-3.jpg",
+      "folha": "4007.GAS.EX.0101.IMP R01",
+      "legenda": "4007.GAS.EX.0101.IMP R01 — implantação, abrigo da Torre 05: em âmbar, a chamada \"TRANSIÇÃO PEAD X CU\", escrita em 10 dos 21 abrigos",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "detalhe",
+     "documento": "GAS 0101 — detalhe do abrigo de 2º estágio, bolhas 15, 19, 24 e 35"
+    },
+    {
+     "tipo": "planta",
+     "documento": "GAS 0101 — implantação, «TRANSIÇÃO PEAD X CU» em 10 abrigos"
+    },
+    {
+     "tipo": "lista_projetista",
+     "documento": "GAS 0102 — lista de materiais estimados"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: chegada da rede de gás aos abrigos dos reguladores (transição PEAD × cobre e subida de cobre)",
+    "falha": "falha de projeto: o detalhe do abrigo e a implantação não escrevem o material nem o diâmetro da transição e do cobre (só bolhas), e a transição está indicada em 10 dos 21 abrigos; a especificação está só na lista de materiais estimados da GAS 0102",
+    "leitura": "GAS 0101 (detalhe do abrigo de 2º estágio, bolhas 15, 19, 24 e 35; implantação, «TRANSIÇÃO PEAD X CU» em 10 abrigos); GAS 0102 (lista de materiais estimados, posições 02, 13 a 15, 19, 23, 34 e 35, tabela em imagem)",
+    "efeito": "material: diâmetro e classe do cobre (Ø42 e Ø35, classe E), o tipo de transição (Ø40 × Ø35, Ø20 × Ø15, Ø63 × Ø54) e as buchas e conectores de bronze de cada abrigo",
+    "tipo": "especificacao"
+   },
+   "pacote": "GAS",
+   "decisao": {
+    "acao": "mantem",
+    "marca": "r29",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r29: voto «manter»; aplicado: a R00 errou: a lista de materiais da GAS 0102 especifica a transição e o cobre. A falha é a indicação nos desenhos. Lote 4 do coordenador: a planilha segue a lista da GAS 0102 (transições, cobre classe E, cotovelos, buchas e conectores); nos abrigos de área comum, só a classe (os itens Ø15 da lista não fecham com os 4 abrigos)."
+   }
+  },
+  {
+   "id": "AC-PCI-03",
+   "disciplina": "PCI",
+   "origens": [
+    "GAS-06"
+   ],
+   "pranchas": [
+    "4007.GAS.EX.0101.IMP R01",
+    "4007.GAS.EX.0102.ISO R00"
+   ],
+   "titulo": "Dez ramais da rede de gás enterrada não têm o diâmetro escrito na planta nem no isométrico",
+   "texto": {
+    "constatacao": "Os ramais dos abrigos leste e oeste das torres 02 e 03, do abrigo norte da torre 06, dos abrigos sul das torres 05 a 07 e dos abrigos de área comum do salão de festas e do wine bar não têm rótulo de diâmetro na implantação nem no isométrico (só comprimentos, ex.: \"5,14\", \"2,81\", \"0,63\"). Os demais ramais de torre estão rotulados \"(Ø40mm - PEAD)\" e os de área comum \"(Ø20mm - PEAD)\".",
+    "onde": "4007.GAS.EX.0101.IMP R01 (implantação, ramais dos abrigos); 4007.GAS.EX.0102.ISO R00 (isométrico e lista de materiais, posições 09, 10 e 40)",
+    "por_que_importa": "Diâmetro de compra de cerca de 41 m de PEAD e das conexões dos ramais adotado por analogia.",
+    "entrega": "Rotular o diâmetro de todos os ramais."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "O levantamento adota Ø40 nos ramais de abrigo de torre (37,1 m) e Ø20 nos ramais de área comum (3,4 m), como os ramais rotulados. Os totais da lista de materiais da GAS 0102 (216 m de PEAD Ø40 e 150 m de Ø20) são coerentes com essa bitola.",
+    "registro": "Planilha de Hidrantes e Gás · consideração 11"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "Ø63mm - PEAD",
+      "folha": "4007.GAS.EX.0101.IMP R01"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r30-1.jpg",
+      "folha": "4007.GAS.EX.0101.IMP R01",
+      "legenda": "4007.GAS.EX.0101.IMP R01 — Torre 02: (1) o ramal do abrigo leste sai da rede \"Ø63mm - PEAD\" e chega à transição sem diâmetro escrito, só com o comprimento",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r30-2.jpg",
+      "folha": "4007.GAS.EX.0102.ISO R00",
+      "legenda": "4007.GAS.EX.0102.ISO R00 — lista de materiais: em verde, os totais de PEAD do projeto, Ø63 com 410 m e Ø40 com 216 m (o Ø20 é a posição 40, com 150 m)",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "planta",
+     "documento": "GAS 0101 — implantação, ramais dos abrigos"
+    },
+    {
+     "tipo": "isometrico",
+     "documento": "GAS 0102 — isométrico"
+    },
+    {
+     "tipo": "lista_projetista",
+     "documento": "GAS 0102 — lista de materiais, posições 09, 10 e 40"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: rede de gás enterrada em PEAD até os abrigos",
+    "falha": "falha de projeto: dez ramais da rede enterrada não têm diâmetro escrito na implantação nem no isométrico",
+    "leitura": "GAS 0101 (implantação, ramais dos abrigos das Torres 02, 03 e 05 a 07 e das áreas comuns); GAS 0102 (isométrico e lista de materiais, posições 09, 10 e 40)",
+    "efeito": "material: diâmetro de cerca de 41 m de PEAD e das conexões dos ramais (Ø40 nos de torre, Ø20 nos de área comum)",
+    "tipo": "falta_no_desenho"
+   },
+   "pacote": "GAS",
+   "decisao": {
+    "acao": "mantem",
+    "marca": "r30",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r30: voto «manter»; aplicado: os totais da lista da GAS 0102 fecham com o Ø40 e o Ø20 adotados: a quantidade não deve mudar"
+   }
+  },
+  {
+   "id": "AC-PCI-04",
+   "disciplina": "PCI",
+   "origens": [
+    "GAS-07"
+   ],
+   "pranchas": [
+    "4007.GAS.EX.0101.IMP R01",
+    "4007.GAS.EX.0102.ISO R00"
+   ],
+   "titulo": "O diâmetro e o material da tubulação de gás das áreas comuns, depois do regulador, não estão escritos nos detalhes",
+   "texto": {
+    "constatacao": "Nos detalhes do wine bar, do salão de festas, da área dos funcionários e da casa de campo (escala 1:75), a tubulação de 250 mmca até o fogão não tem Ø; o abrigo de área comum mostra só \"COTOVELO ROSCA MACHO Ø3/4\\\" BSP\" na saída.",
+    "onde": "4007.GAS.EX.0101.IMP R01 (detalhes das áreas comuns e abrigo de área comum, bolha 16); 4007.GAS.EX.0102.ISO R00 (lista de materiais, posição 16)",
+    "por_que_importa": "Material e diâmetro de cerca de 17 m de tubulação e conexões indefinidos.",
+    "entrega": "Escrever o material e o diâmetro da tubulação de gás nos detalhes do wine bar, do salão de festas, da área dos funcionários e da casa de campo."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "O levantamento adota PEX Ø20, 16,93 m. A bitola vem da saída do regulador: a bolha 16 do abrigo de área comum remete à posição 16 da lista de materiais da GAS 0102, cotovelo adaptador para PEX Ø20 mm × 3/4\", 4 unidades, uma por abrigo.",
+    "registro": "Planilha de Hidrantes e Gás · consideração 12"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "COTOVELO ROSCA MACHO Ø3/4\" BSP",
+      "folha": "4007.GAS.EX.0101.IMP R01"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r31-1.jpg",
+      "folha": "4007.GAS.EX.0101.IMP R01",
+      "legenda": "4007.GAS.EX.0101.IMP R01 — detalhe do salão de festas: (1) o trecho de 250 mmca do abrigo ao ponto do fogão, com cota e sem diâmetro nem material",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r31-2.jpg",
+      "folha": "4007.GAS.EX.0101.IMP R01",
+      "legenda": "4007.GAS.EX.0101.IMP R01 — abrigo de área comum: em âmbar, a saída do regulador, «COTOVELO ROSCA MACHO Ø3/4\" BSP», com a bolha 16",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r31-3.jpg",
+      "folha": "4007.GAS.EX.0102.ISO R00",
+      "legenda": "4007.GAS.EX.0102.ISO R00 — lista de materiais: em verde, a posição 16, cotovelo adaptador para PEX Ø20 mm × 3/4\", 4 unidades, uma por abrigo de área comum",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "detalhe",
+     "documento": "GAS 0101 — detalhes das áreas comuns (1:75) e abrigo de área comum, bolha 16"
+    },
+    {
+     "tipo": "lista_projetista",
+     "documento": "GAS 0102 — lista de materiais, posição 16"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: tubulação de gás das áreas comuns, do regulador ao ponto do fogão",
+    "falha": "falha de projeto: os detalhes do wine bar, do salão de festas, da área dos funcionários e da casa de campo não dão material nem diâmetro ao trecho de 250 mmca; só a posição 16 da lista indica o PEX Ø20",
+    "leitura": "GAS 0101 (detalhes das áreas comuns, 1:75; abrigo de área comum, bolha 16); GAS 0102 (lista de materiais, posição 16, cotovelo adaptador PEX Ø20 × 3/4\")",
+    "efeito": "material: material e diâmetro de 16,93 m de tubulação e das conexões das áreas comuns",
+    "tipo": "falta_no_desenho"
+   },
+   "pacote": "GAS",
+   "decisao": {
+    "acao": "mantem",
+    "marca": "r31",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r31: voto «manter»; aplicado: a bolha 16 do abrigo de área comum dá a bitola (posição 16 da lista: cotovelo adaptador PEX Ø20 × 3/4\")"
+   }
+  },
+  {
+   "id": "AC-PCI-05",
+   "disciplina": "PCI",
+   "origens": [
+    "GAS-12",
+    "F0E-I-24"
+   ],
+   "pranchas": [
+    "4007.GAS.EX.0201.TER R00",
+    "4007.ELE.EX.0203.TIP R00",
+    "4007.ARQ.EX.0101.TIP",
+    "4007.GAS.EX.0202.TIP R00"
+   ],
+   "titulo": "As plantas de gás das torres usam a arquitetura do projeto legal, não a do executivo",
+   "texto": {
+    "constatacao": "Térreo e tipo de gás: \"DESENHOS DE REFERÊNCIA — ARQUITETURA 4007.ARQ.PL.0002.TOR-R04\" (projeto legal). As plantas de elétrica usam a arquitetura executiva \"4007.ARQ.EX.0101.TIP-R00\".",
+    "onde": "4007.GAS.EX.0201.TER R00; 4007.GAS.EX.0202.TIP R00",
+    "por_que_importa": "Posição do medidor, do ponto do fogão e das prumadas pode não coincidir com a arquitetura executiva e as outras disciplinas.",
+    "entrega": "Atualizar a base de arquitetura das folhas de gás para a revisão executiva."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "O levantamento mede as plantas de gás como estão. Se a revisão para a arquitetura executiva mover o medidor, o ponto do fogão ou as prumadas, mudam as posições na obra e os comprimentos das tubulações de gás das torres.",
+    "registro": "Planilha de Hidrantes e Gás · consideração 16"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "4007.ARQ.PL.0002.TOR-R04",
+      "folha": "4007.GAS.EX.0201.TER R00"
+     },
+     {
+      "texto": "4007.ARQ.EX.0101.TIP-R00",
+      "folha": "4007.ELE.EX.0203.TIP R00"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r32-1.jpg",
+      "folha": "4007.GAS.EX.0201.TER R00",
+      "legenda": "4007.GAS.EX.0201.TER R00 — desenhos de referência: em azul, a base de arquitetura das plantas de gás, \"4007.ARQ.PL.0002.TOR-R04\", do projeto legal",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r32-2.jpg",
+      "folha": "4007.ELE.EX.0203.TIP R00",
+      "legenda": "4007.ELE.EX.0203.TIP R00 — desenhos de referência: em verde, a base da elétrica, \"4007.ARQ.EX.0101.TIP-R00\", a arquitetura executiva",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "tabela",
+     "documento": "GAS 0201 e 0202 — tabela de desenhos de referência"
+    },
+    {
+     "tipo": "tabela",
+     "documento": "ELE.0203 — tabela de desenhos de referência"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: tubulação de gás das torres (medidores, prumadas e pontos do fogão)",
+    "falha": "falha de compatibilização: as plantas de gás das torres usam a arquitetura do projeto legal (4007.ARQ.PL.0002.TOR-R04), e a elétrica, a executiva (4007.ARQ.EX.0101.TIP-R00)",
+    "leitura": "GAS 0201 e GAS 0202 (tabela de desenhos de referência); ELE.0203 (tabela de desenhos de referência)",
+    "efeito": "execução: posição do medidor, do ponto do fogão e das prumadas de gás na arquitetura executiva; o material muda se a revisão mover esses pontos",
+    "tipo": "divergencia"
+   },
+   "pacote": "GAS",
+   "decisao": {
+    "acao": "mantem",
+    "marca": "r32",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r32: voto «manter»; aplicado: base de arquitetura do gás: o efeito é de execução (posições), e de material só se a revisão mover pontos"
+   }
+  },
+  {
+   "id": "AC-URB-01",
+   "disciplina": "URB",
+   "origens": [
+    "URB-04",
+    "F0H-I-15"
+   ],
+   "pranchas": [
+    "ELE.0101 R00",
+    "4007.URB.EX.0001.EEE R01",
+    "4007.URB.EX.0002.EEE R01"
+   ],
+   "titulo": "Gerador e composição do painel da elevatória dependem de um projeto elétrico que não está nas folhas",
+   "texto": {
+    "constatacao": "Memorial: \"O dimensionamento do gerador de energia de emergência … será apresentado em projeto de elétrica e automação específico\" e, para as bombas, \"Tipo de partida= Inversor de frequência\"; a implantação da estação elevatória desenha \"GERADOR CARENADO\" e o \"PAINEL\" no abrigo. A implantação elétrica chama a mesma estação elevatória de \"ETE\": leva até ela o alimentador do \"QF-ETE\" (4#16 1kV + #16 750V em Ø60) e remete o interior a \"PROJETO ESPECÍFICO DESENVOLVIDO POR EMPRESA ESPECIALIZADA\".",
+    "onde": "4007.URB.EX.0001.EEE R01 (folhas 01–03); 4007.URB.EX.0002.EEE R01 (memorial); ELE.0101 R00 (implantação elétrica, QF-ETE)",
+    "por_que_importa": "O gerador, a composição do painel (inversores), as ligações e a automação estão sem especificação. Com dois nomes para o mesmo painel (QF-ETE na elétrica e painel da estação elevatória na infraestrutura urbana), ele pode ser contado nas duas disciplinas ou em nenhuma.",
+    "entrega": "Entregar o projeto elétrico e de automação da estação elevatória (gerador, diagrama do painel com os inversores e ligações), com o painel identificado pelo mesmo nome nas duas disciplinas (QF-ETE na elétrica, painel da EEE na infraestrutura urbana)."
+   },
+   "efeito_levantamento": {
+    "classe": "imprecisao",
+    "texto": "O painel de comando da estação elevatória é o quadro QF-ETE da implantação elétrica: entra uma vez, como conjunto, na planilha de Telecom, Elétrica e SPDA, e a planilha de Infraestrutura Urbana o cita entre os contados em outra planilha. Sem diagrama, a composição do painel (inversores) não está definida. Do gerador, que não tem especificação, entra só a base de concreto, como informativo; as ligações dentro da estação elevatória dependem do projeto específico. As bombas especificadas entram.",
+    "registro": "Planilha de Telecom, Elétrica e SPDA · consideração 29; Planilha de Infraestrutura Urbana · consideração 12; exclusões 5 e 6"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "VER PROJETO ESPECÍFICO DESENVOLVIDO POR EMPRESA ESPECIALIZADA",
+      "folha": "ELE.0101 R00"
+     },
+     {
+      "texto": "QF-ETE",
+      "folha": "ELE.0101 R00"
+     },
+     {
+      "texto": "PAINEL",
+      "folha": "4007.URB.EX.0001.EEE R01 folha 03/06"
+     },
+     {
+      "texto": "GERADOR CARENADO",
+      "folha": "4007.URB.EX.0001.EEE R01 folha 03/06"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r43-1.jpg",
+      "folha": "ELE.0101 R00",
+      "legenda": "ELE.0101 R00 — junto da estação elevatória: (1) a nota \"VER PROJETO ESPECÍFICO DESENVOLVIDO POR EMPRESA ESPECIALIZADA\"; (2) o tronco \"QF-ETE\", que leva a alimentação até a estação",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r43-2.jpg",
+      "folha": "4007.URB.EX.0001.EEE R01 folha 03/06",
+      "legenda": "4007.URB.EX.0001.EEE R01 folha 03/06 — implantação 1:40: (3) o abrigo do \"PAINEL\" e (4) o \"GERADOR CARENADO\", só com a posição e as medidas da base",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r43-3.jpg",
+      "folha": "4007.URB.EX.0002.EEE R01",
+      "legenda": "4007.URB.EX.0002.EEE R01 — memorial, §4.2.2, p. 10: (5) partida das bombas por inversor de frequência; (6) o gerador será dimensionado em projeto de elétrica e automação específico",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "planta",
+     "documento": "ELE.0101 — tronco QF-ETE e «VER PROJETO ESPECÍFICO»"
+    },
+    {
+     "tipo": "planta",
+     "documento": "EEE folha 03/06 — abrigo do painel e gerador"
+    },
+    {
+     "tipo": "memorial",
+     "documento": "memorial da EEE, §4.2.2"
+    },
+    {
+     "tipo": "lista_mestra",
+     "documento": "Lista Mestra de Infraestrutura Urbana (só AGU e EEE)"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: painel, gerador e ligações elétricas da estação elevatória de esgoto (alimentador QF-ETE na elétrica)",
+    "falha": "falha de projeto: o projeto elétrico e de automação da estação elevatória (gerador, painel com inversores e ligações), citado no memorial e na implantação elétrica, não faz parte do conjunto",
+    "leitura": "ELE.0101 (tronco «QF-ETE» e «VER PROJETO ESPECÍFICO DESENVOLVIDO POR EMPRESA ESPECIALIZADA»); EEE folha 03/06 (abrigo do painel e gerador carenado); memorial da EEE, §4.2.2 (gerador e partida por inversor); Lista Mestra de Infraestrutura Urbana (só AGU e EEE)",
+    "efeito": "material: gerador, composição do painel (inversores) e ligações dentro da estação elevatória sem base de quantidade; o painel entra como conjunto e, do gerador, só a base de concreto",
+    "tipo": "documento_ausente",
+    "prova": "remissão na ELE.0101 e no memorial da EEE (§4.2.2) + Lista Mestra de Infraestrutura Urbana sem o projeto elétrico e de automação da estação elevatória"
+   },
+   "pacote": "URB",
+   "decisao": {
+    "acao": "mantem",
+    "marca": "r43",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r43: voto «manter»; aplicado: gerador e painel da EEE: documento ausente (projeto elétrico e de automação específico, fora da Lista Mestra). Não é mais bloqueio (o 1.1 só cita o ELE-IMPL-01); o gerador segue na linha NL própria."
+   }
+  },
+  {
+   "id": "AC-URB-02",
+   "disciplina": "URB",
+   "origens": [
+    "URB-05"
+   ],
+   "pranchas": [
+    "4007.URB.EX.0001.EEE R01",
+    "EEE",
+    "4007.URB.EX.0002.EEE R01"
+   ],
+   "titulo": "Estação elevatória: as bolhas do barrilete não fecham com a relação de materiais da folha 02, e a bomba do poceto não tem especificação",
+   "texto": {
+    "constatacao": "O detalhe do barrilete (folha 03/06) identifica os componentes por bolhas e remete à relação de materiais: \"OBS: LISTA DE MATERIAIS - VER FOLHA 02\". A folha 02/06 tem a \"Relação de materiais – EEE – Estação elevatória de esgoto\", com 12 itens, DN e quantidade, entre eles 1 registro de gaveta DN150, 2 retenções DN100 e 2 registros de gaveta DN100; as válvulas guilhotina vêm no conjunto moto-bomba, e o memorial fala em \"gavetas individuais por bomba\". Na folha 03/06 há 6 volantes de registro: o da bolha 02 (gaveta DN150 da entrada), 4 das guilhotinas, dos quais só 2 têm a bolha 04, e 1 com a bolha 06 (gaveta DN100), quando a relação dá 2. A planta 1:25 diz: \"BOMBA DO POCETO DEVERÁ SER FORNECIDA PELO FABRICANTE DA EEE-INLINE\", sem especificação.",
+    "onde": "4007.URB.EX.0001.EEE R01, folha 03/06 (detalhe do barrilete e planta 1:25) e folha 02/06 (relação de materiais); 4007.URB.EX.0002.EEE R01 (memorial)",
+    "por_que_importa": "Quem conta pelo desenho do barrilete chega a 6 registros DN100, 4 curvas flangeadas e 2,65 m de tubo flangeado; a relação dá 2 registros DN100 e 1 DN150, 3 curvas e 1,90 m. A bomba do poceto fica sem modelo, vazão e altura manométrica para a compra.",
+    "entrega": "Acertar as bolhas do barrilete com a relação de materiais da folha 02 (bolha 04 nos 4 volantes das guilhotinas e bolha 06 nos 2 registros DN100) e especificar a bomba do poceto, ou confirmar que ela vem com o conjunto da estação elevatória."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "O levantamento segue a relação de materiais da folha 02: 2 registros de gaveta DN100, um por bomba, e 1 DN150 na entrada; 2 retenções DN100; 3 curvas 90° flangeadas DN100; 1,90 m de tubo flangeado DN100 (itens 08 e 09); 1 curva 90° JGS DN100 na saída do barrilete (item 11); 1 tubo flange e ponta DN100 de 0,30 m (item 10) e 1 tubo flange e bolsa DN150 de 1,00 m (item 01). As guilhotinas vêm com o conjunto moto-bomba. A bomba do poceto fica com o fabricante da estação elevatória, como diz a nota, e está listada à parte.",
+    "registro": "Planilha de Infraestrutura Urbana · consideração 13"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "Relação de materiais – EEE – Estação elevatória de esgoto",
+      "folha": "4007.URB.EX.0001.EEE R01 folha 02/06"
+     },
+     {
+      "texto": "DEVERÁ SER FORNECIDA PELO FABRICANTE DA EEE-INLINE",
+      "folha": "4007.URB.EX.0001.EEE R01 folha 03/06"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r45-1.jpg",
+      "folha": "4007.URB.EX.0001.EEE R01 folha 03/06",
+      "legenda": "4007.URB.EX.0001.EEE R01 folha 03/06 — detalhe do barrilete: (1) os componentes só têm bolhas, e a observação remete à lista de materiais da folha 02",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r45-2.jpg",
+      "folha": "4007.URB.EX.0001.EEE R01 folha 02/06",
+      "legenda": "4007.URB.EX.0001.EEE R01 folha 02/06 — (2) a \"Relação de materiais – EEE – Estação elevatória de esgoto\", com os 12 itens, DN e quantidade",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r45-3.jpg",
+      "folha": "4007.URB.EX.0001.EEE R01 folha 03/06",
+      "legenda": "4007.URB.EX.0001.EEE R01 folha 03/06 — planta 1:25: (3) a bomba do poceto \"DEVERÁ SER FORNECIDA PELO FABRICANTE DA EEE-INLINE\", sem especificação",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "detalhe",
+     "documento": "EEE folha 03/06 — detalhe do barrilete e remissão à folha 02"
+    },
+    {
+     "tipo": "planta",
+     "documento": "EEE folha 03/06 — planta 1:25 e nota da bomba do poceto"
+    },
+    {
+     "tipo": "lista_projetista",
+     "documento": "EEE folha 02/06 — relação de materiais"
+    },
+    {
+     "tipo": "memorial",
+     "documento": "memorial da EEE"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: barrilete e bombas da estação elevatória de esgoto (Infraestrutura Urbana)",
+    "falha": "falha de projeto: o desenho do barrilete não fecha com a relação de materiais da folha 02 (2 volantes de guilhotina sem bolha, uma só bolha 06 para 2 registros DN100, 4 curvas e 2,65 m de tubo contra 3 curvas e 1,90 m), e a bomba do poceto não tem especificação",
+    "leitura": "EEE folha 03/06 (detalhe do barrilete, «OBS: LISTA DE MATERIAIS - VER FOLHA 02»; planta 1:25 e nota da bomba do poceto); EEE folha 02/06 (relação de materiais, 12 itens); memorial da EEE",
+    "efeito": "material: registros de gaveta (2 DN100 e 1 DN150, e não 6 DN100), curvas (3, e não 4) e tubo flangeado (1,90 m, e não 2,65 m) do barrilete, e a bomba do poceto",
+    "tipo": "divergencia"
+   },
+   "pacote": "URB",
+   "decisao": {
+    "acao": "mantem",
+    "marca": "r45",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r45: voto «manter»; aplicado: a R00 errou: a relação de materiais existe na folha 02. A falha é a bolha do desenho × a relação (s32) e a bomba do poceto."
+   }
+  },
+  {
+   "id": "AC-URB-03",
+   "disciplina": "URB",
+   "origens": [
+    "URB-02"
+   ],
+   "pranchas": [
+    "4007.URB.EX.0003.AGU R01",
+    "4007.URB.EX.0001.AGU R01"
+   ],
+   "titulo": "Subadutora: a lista de materiais descreve a ventosa pelo diâmetro da rede (DN 150) e a curva como 11°; o detalhe e o perfil dão ventosa DN50, com tê 150 × 50 e registro DN50, e curva de 11°15'",
+   "texto": {
+    "constatacao": "A lista da AGU 0003 traz \"VENTOSA PARA REDES DN 150mm (VER DETALHE)\", 1 conjunto, e \"CURVA 11° JE BB - DN 150mm\". O detalhe de poço de ventosa (AGU 0001, folha 03/04) define o conjunto: \"Tê de ferro dúctil com bolsas JE e flange, PN 10, DN 150mm x dn 50mm\", \"Registro de gaveta com flanges … DN 50mm\" e \"Ventosa combinada … DN 50mm\". O perfil (folha 02/04) dá a curva como \"CURVA 11°15'\". O tê 150 × 150 PN16 com flange da lista é outro componente, o da interligação.",
+    "onde": "4007.URB.EX.0003.AGU R01 (lista, itens 01, 08 e 11); 4007.URB.EX.0001.AGU R01, folha 03/04 (detalhe de poço de ventosa) e folha 02/04 (perfil)",
+    "por_que_importa": "Quem compra pela lista pode pedir a ventosa no diâmetro da rede (DN150) e deixar de fora o tê 150 × 50 e o registro DN50 do poço; a curva comercial é a de 11°15', como no perfil.",
+    "entrega": "Corrigir a lista de materiais da subadutora pelo detalhe e pelo perfil: ventosa DN50 com o tê 150 × 50 e o registro DN50, e curva de 11°15'."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "O levantamento segue o detalhe e o perfil: ventosa combinada DN50 com o tê 150 × 50 e o registro DN50 do poço, e curva de 11°15'. O tê 150 × 150 PN16 da interligação está contado como item próprio.",
+    "registro": "Planilha de Infraestrutura Urbana · consideração 10"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "CURVA 11°",
+      "folha": "4007.URB.EX.0003.AGU R01"
+     },
+     {
+      "texto": "PARA REDES DN 150mm",
+      "folha": "4007.URB.EX.0003.AGU R01"
+     },
+     {
+      "texto": "CURVA 11°15'",
+      "folha": "4007.URB.EX.0001.AGU R01 folha 02/04"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r47-1.jpg",
+      "folha": "4007.URB.EX.0003.AGU R01",
+      "legenda": "4007.URB.EX.0003.AGU R01 — lista da subadutora: (1) o tê 150×150 PN16 com flange, da interligação; (2) \"CURVA 11°\"; (3) a ventosa \"PARA REDES DN 150mm\", 1 conjunto, com remissão ao detalhe",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r47-2.jpg",
+      "folha": "4007.URB.EX.0001.AGU R01 folha 03/04",
+      "legenda": "4007.URB.EX.0001.AGU R01 folha 03/04 — legenda do detalhe de poço de ventosa: (4) tê 150 × 50 PN10; (5) registro de gaveta DN50; (6) ventosa combinada DN50",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-r47-3.jpg",
+      "folha": "4007.URB.EX.0001.AGU R01 folha 02/04",
+      "legenda": "4007.URB.EX.0001.AGU R01 folha 02/04 — perfil da subadutora: (7) \"CURVA 11°15'\"; (8) a ventosa no ponto alto, entre os nós 01 e 02",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "lista_projetista",
+     "documento": "AGU 0003 — lista, itens 01, 08 e 11"
+    },
+    {
+     "tipo": "detalhe",
+     "documento": "AGU 0001 folha 03/04 — detalhe do poço de ventosa e legenda"
+    },
+    {
+     "tipo": "perfil",
+     "documento": "AGU 0001 folha 02/04 — perfil, «CURVA 11°15'»"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: subadutora de água (ventosa, poço de ventosa e curvas)",
+    "falha": "falha de projeto: a lista da subadutora descreve a ventosa pelo diâmetro da rede («DN 150mm»), sem o tê 150 × 50 e o registro DN50 do poço, e a curva como «11°»; o detalhe e o perfil dão ventosa DN50 e curva de 11°15'",
+    "leitura": "AGU 0003 (lista, itens 01, 08 e 11); AGU 0001 folha 03/04 (detalhe de poço de ventosa e legenda); AGU 0001 folha 02/04 (perfil, «CURVA 11°15'»)",
+    "efeito": "material: diâmetro da ventosa comprada (DN50 × DN150), o tê 150 × 50 e o registro DN50 do poço, e o ângulo da curva",
+    "tipo": "divergencia"
+   },
+   "pacote": "URB",
+   "decisao": {
+    "acao": "mantem",
+    "marca": "r47",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r47: voto «manter»; aplicado: sem divergência de pressão (o tê 150 × 150 PN16 é o da interligação); a falha é a descrição da ventosa e da curva na lista"
+   }
+  },
+  {
+   "id": "AC-GER-01",
+   "disciplina": "GER",
+   "origens": [
+    "HTA-01",
+    "ELE-APTO-08",
+    "HTE-09",
+    "CLI-06",
+    "CLI-05",
+    "F0E-I-01",
+    "F0E-I-17",
+    "F0E-I-19",
+    "F0H-I-03",
+    "F0H-I-01"
+   ],
+   "pranchas": [
+    "4007.CLI.EX.0102.PCD R00",
+    "ELE.0205 R00",
+    "ELE.0204 R00",
+    "HID 0204 R01",
+    "CLI.0102 R00",
+    "CLI.0101 R00",
+    "HID 0203 R01",
+    "HID 0303 R01"
+   ],
+   "titulo": "14º pavimento: elétrica e hidráulica têm os títulos das folhas trocados em relação à nota de unidades adaptadas da climatização, e a climatização não tem planta da Torre 08",
+   "texto": {
+    "constatacao": "A climatização traz a nota \"UNIDADES ADAPTADAS / Apto 1 e 3 PCD - No Pav. 14 das Torres 01 a 07 / Apto 1 PCD - No Pav. 14 da Torre 08 / Total (15 Unidades) - 3% de 480 Unidades Totais\". As folhas do 14º da elétrica e da hidráulica dizem o contrário no título. A ELE.0205, de título \"PLANTA 14º PAVIMENTO - TORRE 08\", desenha o apto 03 com a arquitetura do apartamento adaptado (portas de 0,88 m e banho ampliado, com botão \"MC\", avisador \"AV\" e caixa \"09\" de controladora), além do apto 01; a ELE.0204, de título \"TORRES 01 a 07\", desenha o apto 03 comum (portas de 0,68 e 0,78 m) e o banho PCD só no apto 01. A hidráulica repete a troca: a HID 0204 (\"TORRE 08\") tem os aptos 01 e 03 com a rede do apartamento PCD (\"TUBULAÇÃO PELO DRYWALL\"), sem chamada para a folha 0303; a HID 0203 (\"TORRES 01 a 07\"), só o apto 01, com a chamada \"C / FL.0303\". A identificação da base de arquitetura no arquivo do desenho confirma a troca: a ELE.0204 usa a \"PLANTA BAIXA 14º PAV - TORRE 8\" e a ELE.0205, a \"PLANTA BAIXA 14º PAV_ - TORRES 1 A 7\". Climatização: a planta do 14º vale só para as Torres 01 a 07, desenha os quatro apartamentos com as linhas do apartamento adaptado (nos aptos 02 e 04, a evaporadora da suíte fica no dormitório 1 e a suíte fica sem evaporadora) e repete as etiquetas do tipo (\"-TIP\") com as letras trocadas.",
+    "onde": "CLI.0102 R00 (nota \"UNIDADES ADAPTADAS\") e CLI.0101 R00; ELE.0204 R00 e ELE.0205 R00 (apto 03); HID 0203 R01, HID 0204 R01 e HID 0303 R01",
+    "por_que_importa": "Pela nota da climatização e pelo conteúdo das folhas, as Torres 01 a 07 têm dois apartamentos PCD no 14º (01 e 03) e a Torre 08 tem um (01); os títulos da elétrica e da hidráulica indicam o contrário. Quem executar pelo título leva o banho adaptado, a rede e os acessórios do apartamento PCD para a torre errada. A evaporadora no dormitório 1 muda o ambiente climatizado em 17 apartamentos e os pontos de força e de dreno das outras disciplinas.",
+    "entrega": "Confirmar com a arquitetura quais apartamentos do 14º são PCD em cada torre; corrigir os títulos (ou as bases) das folhas ELE.0204/0205 e HID 0203/0204 e incluir a chamada do detalhe C em todos os apartamentos PCD; na climatização, emitir a planta do 14º da Torre 08 (ou declarar que vale a mesma), confirmar a posição das evaporadoras dos apartamentos sem adaptação e etiquetar o 14º com sufixo próprio."
+   },
+   "efeito_levantamento": {
+    "classe": "imprecisao",
+    "texto": "O levantamento aplica o conteúdo de cada folha às torres que a nota da climatização indica (as mesmas da base de arquitetura da folha): ELE.0205 e HID 0204 (PCD nos aptos 01 e 03) às Torres 01 a 07; ELE.0204 e HID 0203 (PCD no apto 01) à Torre 08. Resultado: 15 banhos PCD na obra (30 botões MC, 30 avisadores AV e 15 caixas de controladora), o total da nota da climatização, contra 9 pelos títulos; detalhe C da hidráulica em 2 apartamentos por torre nas Torres 01 a 07 e em 1 na Torre 08, detalhe B nos demais. A climatização do 14º da Torre 08 segue a planta das Torres 01 a 07, com a evaporadora como desenhada; levá-la à suíte, como no tipo, soma cerca de 5,2 m de cada diâmetro por apartamento (cerca de 89 m na obra).",
+    "registro": "Planilha de Telecom, Elétrica e SPDA · consideração 15; Planilha de Água Fria · consideração 15; Planilha de Hidrossanitário · consideração 19; Planilha de Climatização · considerações 13 e 14"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "UNIDADES ADAPTADAS",
+      "folha": "4007.CLI.EX.0102.PCD R00"
+     },
+     {
+      "texto": "TORRE 08",
+      "folha": "ELE.0205 R00, título \"TORRE 08\""
+     },
+     {
+      "texto": "TORRES 01 a 07",
+      "folha": "ELE.0204 R00, título \"TORRES 01 a 07\""
+     },
+     {
+      "texto": "TORRE 08",
+      "folha": "HID 0204 R01, título \"TORRE 08\""
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/GER-PCD-1-CLI0102.jpg",
+      "folha": "4007.CLI.EX.0102.PCD R00",
+      "legenda": "4007.CLI.EX.0102.PCD R00 — nota \"UNIDADES ADAPTADAS\": aptos 1 e 3 PCD no 14º das Torres 01 a 07, apto 1 na Torre 08, 15 unidades",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/GER-PCD-2-ELE0205.jpg",
+      "folha": "ELE.0205 R00, título \"TORRE 08\"",
+      "legenda": "ELE.0205 R00, título \"TORRE 08\" — apto 03 com a arquitetura do apartamento adaptado: portas de 0,88 m (arcos maiores), banho ampliado com MC, AV e caixa 09",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/GER-PCD-3-ELE0204.jpg",
+      "folha": "ELE.0204 R00, título \"TORRES 01 a 07\"",
+      "legenda": "ELE.0204 R00, título \"TORRES 01 a 07\" — o mesmo recorte do apto 03: apartamento comum, portas de 0,68 e 0,78 m, banho sem adaptação",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/levantamento-obra-p2/r00/hid-torre-agua/figuras/HTA-01-2-0204.jpg",
+      "folha": "HID 0204 R01, título \"TORRE 08\"",
+      "legenda": "HID 0204 R01, título \"TORRE 08\" — apto 03 com a rede do apartamento PCD, sem chamada da folha 0303",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/levantamento-obra-p2/r00/cli/figuras/CLI-05-1-0102.jpg",
+      "folha": "4007.CLI.EX.0102.PCD R00",
+      "legenda": "4007.CLI.EX.0102.PCD R00 — 14º, apto 04: EV-04A no dormitório 1; suíte sem evaporadora",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "nota",
+     "documento": "CLI.0101 e CLI.0102 — nota «UNIDADES ADAPTADAS»"
+    },
+    {
+     "tipo": "planta",
+     "documento": "ELE.0204 e 0205 — apartamento 03"
+    },
+    {
+     "tipo": "planta",
+     "documento": "HID 0203, 0204 e 0303"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: elétrica, hidráulica e climatização do 14º pavimento",
+    "falha": "falha de projeto: títulos das folhas do 14º trocados em relação à nota de unidades adaptadas",
+    "leitura": "CLI.0101 e CLI.0102 (nota «UNIDADES ADAPTADAS»); ELE.0204 e 0205; HID 0203, 0204 e 0303",
+    "efeito": "material: 15 × 9 banhos PCD dependem de qual folha vale para cada torre",
+    "tipo": "divergencia"
+   },
+   "pacote": "GER",
+   "decisao": {
+    "acao": "mantem",
+    "marca": null,
+    "anotacao": "mantido sem marcação do operador na revisão da R00 (23–24/11); listado em «mantidos sem marcação sua» do RESPOSTA-R01.md"
+   }
+  },
+  {
+   "id": "AC-GER-02",
+   "disciplina": "GER",
+   "origens": [
+    "HTA-16",
+    "HIM-02",
+    "ELE-BASE-09",
+    "HTA-15",
+    "NOVO-07"
+   ],
+   "pranchas": [
+    "HID 0111 R00",
+    "HID 0402 R01",
+    "ELE.0101 R00",
+    "HID 0205 R01",
+    "ELE.0206 R00"
+   ],
+   "titulo": "Bombas: hidráulica e elétrica dão potências diferentes às bombas de recalque, de incêndio e de pressurização, e o alimentador desenhado junto aos reservatórios só comporta as bombas de recalque de 5 cv",
+   "texto": {
+    "constatacao": "Recalque: a legenda traz \"MODELO CM 10-4 A-R-A-E-AQQE FABRICANTE: GRUNDFOS POT.= 5,5KW\" e, na mesma legenda, \"MODELO ME-AL/BR 2350 … FABRICANTE: SCHNEIDER POT.= 5cv\", para \"Q = 9,60m³/h HM = 68,0mca\" (16 bombas, 2 por torre). Na implantação elétrica, o \"QDC-C.D'ÁGUA\" fica junto dos reservatórios inferiores, com a chamada \"RESERV. VER FOLHA ELE-106\", folha que não está no conjunto (AC-ELE-01); o seu alimentador, no trecho 19, é \"4#35 1kV\" com \"#16 750V\". Incêndio: a hidráulica especifica \"GRUNDFOS: Modelo: CM 15-2… Pot: 4kW\" ou \"MARK: Modelo: BDS-7X… Pot: 4cv\"; a elétrica, \"M.1 - CONJUNTO MOTO-BOMBA PARA COMBATE A INCÊNDIO. POT. 5,0CV … (VER ESPECIFICAÇÃO NO PROJETO ESPECÍFICO DE HIDRÁULICA)\", sem o ponto de força do M.1 na planta (só o \"QF-B.INC\"). Pressurização: a hidráulica especifica \"GRUNDFOS CMB TWIN 10-24\", \"POTÊNCIA NOMINAL=3,0cv\", para os pavimentos do 14º ao 12º; a elétrica, \"M.2 - CONJUNTO MOTO-BOMBA PARA PRESSURIZAÇÃO. POT. 1,50kW\" e o ponto \"PREV. 1,50kW… (CADA)\". O barrilete não tem corte com as alturas de instalação.",
+    "onde": "HID 0111 R00 (legenda das bombas de recalque); HID 0402 R01 e HID 0205 R01; ELE.0206 R00 (tabela dos conjuntos moto-bomba e barrilete); ELE.0101 R00 (QDC-C.D'ÁGUA e trecho 19)",
+    "por_que_importa": "5,5 kW (cerca de 7,5 cv) contra 5 cv no recalque, 4 kW contra 5,0 cv no incêndio e 3,0 cv contra 1,50 kW na pressurização: mudam o equipamento, a proteção, o cabo e a partida das bombas; o quadro do incêndio pode vir com o conjunto moto-bomba ou com a elétrica. Se o QDC-C.D'ÁGUA alimenta as bombas de recalque, as 8 bombas em operação (a outra de cada torre é reserva) podem partir juntas, por exemplo na volta da energia: cerca de 103 A com as de 5 cv e cerca de 149 A com as de 5,5 kW. O cabo de 35 mm² enterrado conduz cerca de 103 A (NBR 5410, método D, 3 condutores carregados): comporta as bombas de 5 cv e não as de 5,5 kW, que pedem 70 mm² ou mais.",
+    "entrega": "Definir modelo e potência das bombas de recalque, de incêndio e de pressurização e compatibilizar a elétrica (pontos de força, proteção e cabos, inclusive o alimentador do QDC-C.D'ÁGUA, hoje 4#35, se for ele que alimenta as bombas de recalque); definir quem fornece o QF-B.INC e emitir o corte do barrilete com as alturas de instalação."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "A quantidade de bombas não muda. O levantamento adota a primeira referência do recalque (Grundfos CM 10-4, 5,5 kW) para as 16 bombas, 1 bomba de incêndio e 1 conjunto pressurizador por torre como especificados na hidráulica, o QF-B.INC como conjunto na elétrica, 1 ponto de força do M.1 estimado junto ao QF-B.INC e a altura de 2,78 m para os eletrodutos aparentes do barrilete. O cabo das botoeiras da bomba de incêndio (\"BOT. #2,5 750V Ø25 AºCº\", 4 condutores) desce do QF-B.INC pela prumada AI.1 até o térreo, estimado em 4 × 43,20 m por torre. O alimentador do QDC-C.D'ÁGUA entra como desenhado (4#35 + #16, 31,4 m por condutor), e não fecha com as bombas de 5,5 kW: mantidas elas, passa a 70 mm² ou mais (cerca de 126 m de cabo), com a proteção correspondente; com as de 5 cv, fica como está.",
+    "registro": "Planilha de Telecom, Elétrica e SPDA · consideração 26; Planilha de Água Fria · considerações 11, 24 e 25; Planilha de Cabos Elétricos · aba Cabos não desenhados (botoeiras da bomba de incêndio) e aba Levantamento (alimentador do QDC-C.D'ÁGUA, 35 mm²)"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "M.1… POT. 5,0CV",
+      "folha": "ELE 0206 R00"
+     },
+     {
+      "texto": "M.2… POT. 1,50kW",
+      "folha": "ELE 0206 R00"
+     },
+     {
+      "texto": "QDC-C.D'ÁGUA",
+      "folha": "ELE.0101 R00"
+     },
+     {
+      "texto": "RESERV. VER FOLHA ELE-106",
+      "folha": "ELE.0101 R00"
+     },
+     {
+      "texto": "4#35 1kV",
+      "folha": "ELE.0101 R00"
+     },
+     {
+      "texto": "#16 750V",
+      "folha": "ELE.0101 R00"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/levantamento-obra-p2/r00/hid-impl/figuras/HIM-02-1-0111.jpg",
+      "folha": "HID 0111 R00",
+      "legenda": "HID 0111 R00 — legenda das bombas de recalque com as duas referências",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/levantamento-obra-p2/r00/hid-torre-agua/figuras/HTA-16-2-0402.jpg",
+      "folha": "HID 0402 R01",
+      "legenda": "HID 0402 R01 — especificação da bomba para hidrantes (4 kW / 4 cv)",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/levantamento-obra-p2/r00/hid-torre-agua/figuras/HTA-16-1-ELE0206.jpg",
+      "folha": "ELE 0206 R00",
+      "legenda": "ELE 0206 R00 — \"M.1… POT. 5,0CV\" e \"M.2… POT. 1,50kW\"",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/GER-BOM-4-ELE0101-qdc.jpg",
+      "folha": "ELE.0101 R00",
+      "legenda": "ELE.0101 R00 — implantação: \"QDC-C.D'ÁGUA\" junto dos reservatórios, com a chamada \"RESERV. VER FOLHA ELE-106\"",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/GER-BOM-5-ELE0101-trecho19.jpg",
+      "folha": "ELE.0101 R00",
+      "legenda": "ELE.0101 R00 — trecho 19: alimentador do \"QDC-C.D'ÁGUA\" em \"4#35 1kV\" com \"#16 750V\"",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "legenda",
+     "documento": "HID 0111 — legenda das bombas de recalque"
+    },
+    {
+     "tipo": "planta",
+     "documento": "HID 0402 e 0205"
+    },
+    {
+     "tipo": "tabela",
+     "documento": "ELE.0206 — tabela dos conjuntos moto-bomba"
+    },
+    {
+     "tipo": "planta",
+     "documento": "ELE.0101 — QDC-C.D'ÁGUA e trecho 19"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: bombas e seus alimentadores",
+    "falha": "falha de compatibilização: hidráulica e elétrica dão potências diferentes às mesmas bombas",
+    "leitura": "HID 0111 (legenda das bombas), HID 0402 e 0205; ELE.0206 (tabela dos conjuntos moto-bomba); ELE.0101",
+    "efeito": "material: alimentador e proteção das bombas",
+    "tipo": "divergencia"
+   },
+   "pacote": "GER",
+   "decisao": {
+    "acao": "mantem",
+    "marca": null,
+    "anotacao": "mantido sem marcação do operador na revisão da R00 (23–24/11); listado em «mantidos sem marcação sua» do RESPOSTA-R01.md"
+   }
+  },
+  {
+   "id": "AC-GER-03",
+   "disciplina": "GER",
+   "origens": [
+    "ELE-BASE-13",
+    "HTE-07",
+    "NOVO-06"
+   ],
+   "pranchas": [
+    "ELE.0206 R00",
+    "HID 0202 TIP R01",
+    "HID 0202 R01",
+    "HID 0203",
+    "HID 0302 R01"
+   ],
+   "titulo": "Selagem corta-fogo dos shafts: 90 min na elétrica e 120 min na hidráulica, sem área nem detalhe no projeto; a IT 08 do Corpo de Bombeiros indica 120 min",
+   "texto": {
+    "constatacao": "A nota 08 da elétrica manda vedar as aberturas das lajes, depois das tubulações de eletricidade e comunicações, \"COM SELO CORTA-FOGO COM TEMPO DE RESISTÊNCIA AO FOGO DE 90 MINUTOS\"; a nota 02 da hidráulica traz o mesmo texto para as tubulações de hidráulica, com \"TEMPO DE RESISTÊNCIA AO FOGO DE 120 MINUTOS\" e \"AS TUBULAÇÕES COM DIÂMETRO SUPERIOR A 40mm DEVEM RECEBER PROTEÇÃO ATRAVÉS DE SELO CORTA-FOGO\"; a planta do tipo marca \"PAREDES COM RESISTÊNCIA AO FOGO DE 120 MINUTOS (MÍNIMO)\". O shaft hidráulico do hall (colunas AF.01, AFP.01, REC e DRN.01 e ralo GF10) tem porta veneziana para o hall e mede 1,49 × 1,86 m por dentro das paredes; nenhuma folha indica a área nem o detalhe da selagem. A IT 08 do Corpo de Bombeiros do Estado de São Paulo dá, na Tabela A, 120 min para a ocupação residencial (A-1 a A-3) com altura entre 30 e 80 m (classe P5), a deste edifício (piso do 14º pavimento a 40,32 m), e o item 5.7.2 pede para as selagens dos shafts, no mínimo, o mesmo tempo da estrutura principal.",
+    "onde": "ELE.0206 R00 nota 08; HID 0202 R01 (nota 02 e shaft do hall); HID 0203 e 0204 R01; HID 0302 R01; IT 08 do Corpo de Bombeiros do Estado de São Paulo (Tabela A e item 5.7.2)",
+    "por_que_importa": "As lajes são as mesmas: o tempo exigido da vedação deve ser um só para o edifício, e produtos de 90 e de 120 min têm preço e ensaio diferentes. Pela IT 08, os 90 min da nota 08 da elétrica ficam abaixo do exigido, salvo se o projeto de segurança contra incêndio tiver reduzido o tempo da estrutura pelo método do tempo equivalente. Sem o detalhe, a selagem tende a ser feita só em volta dos tubos, sem fechar o vão do shaft.",
+    "entrega": "Definir um só tempo de resistência ao fogo para as vedações de shaft do edifício, pelo tempo da estrutura no projeto de segurança contra incêndio (120 min pela Tabela A da IT 08, ou o tempo reduzido, se adotado o método do tempo equivalente), e detalhar a selagem (sistema, espessura e área por laje), indicando se as passagens nos shafts fechados também recebem selo."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "O levantamento considera a selagem por m² de shaft visitável, com a especificação de cada folha, em itens separados: shaft elétrico e de telecom com 90 min (0,447 m² por laje × 15 lajes = 6,705 m² por torre) e shaft hidráulico do hall com 120 min (2,77 m² por laje × 15 lajes = 41,56 m² por torre; 332,5 m² nas 8 torres). As passagens de tubo nos shafts fechados não entram por este critério. Valendo os 120 min da IT 08, o selo do shaft elétrico passa a 120 min; reduzido o tempo da estrutura a 90 min, o do shaft hidráulico passa a 90 min. Em qualquer caso, muda o produto, não a área.",
+    "registro": "Planilha de Telecom, Elétrica e SPDA · consideração 28; Planilha de Hidrossanitário · consideração 17"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "COM TEMPO DE RESISTÊNCIA AO FOGO DE 90 MINUTOS",
+      "folha": "ELE.0206 R00"
+     },
+     {
+      "texto": "COM TEMPO DE RESISTÊNCIA AO FOGO DE 120 MINUTOS",
+      "folha": "HID.0202 R01"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/levantamento-obra-p2/r00/ele-base/figuras/ELE-BASE-13-1-0206.jpg",
+      "folha": "ELE.0206 R00",
+      "legenda": "ELE.0206 R00 — nota 08: selo corta-fogo \"COM TEMPO DE RESISTÊNCIA AO FOGO DE 90 MINUTOS\"",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/levantamento-obra-p2/r00/ele-base/figuras/ELE-BASE-13-2-HID0202.jpg",
+      "folha": "HID.0202 R01",
+      "legenda": "HID.0202 R01 — nota 02: selo corta-fogo \"COM TEMPO DE RESISTÊNCIA AO FOGO DE 120 MINUTOS\"",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/levantamento-obra-p2/r00/hid-torre-esgoto/figuras/HTE-07-2-0202.jpg",
+      "folha": "HID 0202 TIP R01",
+      "legenda": "HID 0202 TIP R01 — shaft hidráulico do hall: colunas, ralo GF10 e porta para o hall",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/GER-SEL-3-IT08-tabelaA.jpg",
+      "folha": "IT 08 do Corpo de Bombeiros do Estado de São Paulo, Tabela A (trecho): grupo A, residencial, divisões A-1 a A-3; classe P5 (30 m < h <= 80 m) = 120 min",
+      "legenda": "IT 08 do Corpo de Bombeiros do Estado de São Paulo, Tabela A (trecho): grupo A, residencial, divisões A-1 a A-3; classe P5 (30 m < h <= 80 m) = 120 min",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "nota",
+     "documento": "ELE.0206 — nota 08"
+    },
+    {
+     "tipo": "nota",
+     "documento": "HID 0202 — nota 02 e shaft do hall"
+    },
+    {
+     "tipo": "planta",
+     "documento": "HID 0203, 0204 e 0302"
+    },
+    {
+     "tipo": "norma",
+     "documento": "IT 08 do Corpo de Bombeiros, Tabela A e item 5.7.2"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: selagem corta-fogo dos shafts",
+    "falha": "falha de projeto: 90 min na elétrica e 120 min na hidráulica, sem área nem detalhe",
+    "leitura": "ELE.0206 nota 08; HID 0202 nota 02 e shaft do hall; HID 0203, 0204 e 0302; IT 08",
+    "efeito": "material: o produto de selagem (classe de resistência)",
+    "tipo": "divergencia"
+   },
+   "pacote": "GER",
+   "decisao": {
+    "acao": "mantem",
+    "marca": null,
+    "anotacao": "mantido sem marcação do operador na revisão da R00 (23–24/11); listado em «mantidos sem marcação sua» do RESPOSTA-R01.md"
+   }
+  },
+  {
+   "id": "AC-GER-04",
+   "disciplina": "GER",
+   "origens": [
+    "HTA-11",
+    "ELE-BASE-10"
+   ],
+   "pranchas": [
+    "ELE.0206 R00",
+    "HID 0205 R01",
+    "HID 0401 R01"
+   ],
+   "titulo": "Reservatório superior: a elétrica desenha 12 chaves-boia (3 por célula, em paralelo), a hidráulica pede 4 por caixa, e a legenda pede torneira de boia em cada uma das 4 células",
+   "texto": {
+    "constatacao": "Elétrica: 12 chaves-boia (CB.2A a CB.6D, 3 por célula) e as chamadas de todas as ramificações iguais, \"CB.2 CMDO CB.5 CB.6 Ø32 #2.5\", com a descrição \"CB.2 COMANDA RECALQUE … CB.5 SINALIZA A FALTA D'ÁGUA … CB.6 SINALIZA A EXTRAVASÃO … NO QUADRO DE COMANDO E SINALIZAÇÃO INSTALADO NA GUARITA\". Hidráulica: o corte esquemático do reservatório tem \"08- CHAVE BÓIA - ALARME DE EXTRAVASÃO\", \"09- … NÍVEL ALTO\", \"10- … NÍVEL MÉDIO\" e \"11- … NÍVEL BAIXO\"; a legenda pede, nos dois tipos de célula (1 e 1A), \"INSPEÇÃO (ALÇAPÃO) JUNTO À TORNEIRA DE BÓIA\", o recalque (02) chega às 4 células de cada torre, e o esquema vertical indica \"BOIA Ø2\" na entrada.",
+    "onde": "ELE.0206 R00 (células 01 a 04); HID 0205 R01 (legenda das caixas e corte do reservatório) e HID 0401 R01",
+    "por_que_importa": "As duas disciplinas não dão o mesmo número nem a mesma função às chaves-boia; com as células em paralelo, a guarita não sabe qual célula falhou, e quatro CB.2 em paralelo comandam o mesmo recalque. Com o recalque comandado por chave-boia, a torneira de boia pode travar o enchimento.",
+    "entrega": "Compatibilizar elétrica e hidráulica: número e função das chaves-boia por célula, lógica do comando e da sinalização (em paralelo ou por célula, com o número de condutores da prumada) e as torneiras de boia na entrada do recalque, uma por célula, se o comando por chave-boia as mantiver."
+   },
+   "efeito_levantamento": {
+    "classe": "confirmacao",
+    "texto": "As chaves-boia são contadas uma vez, na planilha de Telecom, Elétrica e SPDA: as 12 desenhadas por torre (96 na obra), com 5 condutores #2,5 em toda a rede do barrilete (13,27 m de Ø32) e na prumada. A planilha de Água Fria lista, como referência e sem somá-las, as 8 da hidráulica por torre, e leva 4 torneiras de boia de 2\" por torre, uma por célula (32 na obra). Se valer a hidráulica (4 níveis por caixa: extravasão, alto, médio e baixo), as chaves-boia passam a 8 por torre (64 na obra).",
+    "registro": "Planilha de Telecom, Elétrica e SPDA · considerações 9 e 27; Planilha de Água Fria · considerações 8 e 20; exclusão 6"
+   },
+   "prova": {
+    "citacoes": [
+     {
+      "texto": "CB.2 CMDO CB.5 CB.6 Ø32",
+      "folha": "ELE.0206 R00"
+     },
+     {
+      "texto": "INSPEÇÃO (ALÇAPÃO) JUNTO À TORNEIRA DE BÓIA",
+      "folha": "HID 0205 R01"
+     }
+    ],
+    "recortes": [
+     {
+      "caminho": "data/projects/construtora-i-obra-p/levantamento-obra-p2/r00/ele-base/figuras/ELE-BASE-10-1-0206.jpg",
+      "folha": "ELE.0206 R00",
+      "legenda": "ELE.0206 R00 — células 01/02 (C/D): chaves-boia e chamadas iguais \"CB.2 CMDO CB.5 CB.6 Ø32\"",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/levantamento-obra-p2/r00/hid-torre-agua/figuras/HTA-11-1-0205.jpg",
+      "folha": "HID 0205 R01",
+      "legenda": "HID 0205 R01 — legenda da caixa e corte esquemático do reservatório",
+      "largo": false,
+      "regiao": null
+     },
+     {
+      "caminho": "data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/R01-p08-1.jpg",
+      "folha": "HID 0205 R01",
+      "legenda": "HID 0205 R01 — legenda das caixas: (1) e (2) os dois tipos de célula (1 e 1A) pedem \"INSPEÇÃO (ALÇAPÃO) JUNTO À TORNEIRA DE BÓIA\"; (3) o recalque (02), que chega a cada célula",
+      "largo": false,
+      "regiao": null
+     }
+    ]
+   },
+   "fontes": [
+    {
+     "tipo": "planta",
+     "documento": "ELE.0206 — células 01 a 04"
+    },
+    {
+     "tipo": "legenda",
+     "documento": "HID 0205 — legenda das caixas"
+    },
+    {
+     "tipo": "corte",
+     "documento": "HID 0205 — corte do reservatório, itens 08 a 11"
+    },
+    {
+     "tipo": "esquema",
+     "documento": "HID 0401 — esquema vertical, «BOIA Ø2»"
+    }
+   ],
+   "crivo": {
+    "escopo": "sim: automação e alimentação do reservatório superior (chaves-boia, cabos de comando e torneiras de boia)",
+    "falha": "falha de compatibilização: a elétrica desenha 12 chaves-boia, a hidráulica pede 4 por caixa, e a legenda das caixas pede torneira de boia em cada célula, que as duas disciplinas não conciliam com o comando por chave-boia",
+    "leitura": "ELE.0206 (células 01 a 04); HID 0205 (legenda das caixas, células 1 e 1A: «INSPEÇÃO (ALÇAPÃO) JUNTO À TORNEIRA DE BÓIA»; recalque 02 em cada célula; corte do reservatório, itens 08 a 11); HID 0401 (esquema vertical, «BOIA Ø2»)",
+    "efeito": "material: quantidade de chaves-boia e de cabos de comando, e as torneiras de boia de 2\" (4 por torre, 32 na obra)",
+    "tipo": "divergencia"
+   },
+   "pacote": "GER",
+   "decisao": {
+    "acao": "ajusta",
+    "marca": "p08",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), p08: voto «quatro», nota «Escrever isso na consideração e levantar esse problema na análise crítica»; aplicado: 4 torneiras de boia por torre, uma por célula (era 2): integrado ao cartão das chaves-boia (AC-GER-04)"
+   }
+  },
+  {
+   "id": "ELE-IMPL-02",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-IMPL-02",
+    "F0E-I-08"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A01/A56",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A01 (tirar): rede, postes e transformador são da concessionária; NL-03 também sai (A56)"
+   },
+   "motivo": "A01 (tirar): rede, postes e transformador são da concessionária; NL-03 também sai (A56)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "ELE-IMPL-02"
+   }
+  },
+  {
+   "id": "ELE-BASE-05",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-BASE-05",
+    "P-04",
+    "F0E-I-12"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A54",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): critério, consequência do A54 (NL-02 tirado): elevadores são outra disciplina; o caminho do alimentador é premissa da consideração"
+   },
+   "motivo": "critério, consequência do A54 (NL-02 tirado): elevadores são outra disciplina; o caminho do alimentador é premissa da consideração",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "ELE-BASE-05"
+   }
+  },
+  {
+   "id": "ELE-APTO-09",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-APTO-09"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A02/A57",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A02 (tirar): levantamos infraestrutura seca e dispositivos; cabos e central não são falha de projeto; NL-04 sai (A57)"
+   },
+   "motivo": "A02 (tirar): levantamos infraestrutura seca e dispositivos; cabos e central não são falha de projeto; NL-04 sai (A57)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "ELE-APTO-09"
+   }
+  },
+  {
+   "id": "ELE-IMPL-12",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-IMPL-12"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A03/A04/A58",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A03/A04 (tirar): cabeamento de telecom não é escopo; NL-05 sai (A58)"
+   },
+   "motivo": "A03/A04 (tirar): cabeamento de telecom não é escopo; NL-05 sai (A58)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "ELE-IMPL-12"
+   }
+  },
+  {
+   "id": "ELE-IMPL-03",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-IMPL-03"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "r02",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r02: voto «tirar»; motivo: critério: premissa (descida de 6,0 m no padrão de entrada da concessionária), registrada na consideração"
+   },
+   "motivo": "critério: premissa (descida de 6,0 m no padrão de entrada da concessionária), registrada na consideração",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "ELE-IMPL-03"
+   }
+  },
+  {
+   "id": "ELE-BASE-04",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-BASE-04"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "r03",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r03: voto «tirar»; motivo: critério: premissa de pequeno efeito (origem no QDC-TORRE), registrada na consideração"
+   },
+   "motivo": "critério: premissa de pequeno efeito (origem no QDC-TORRE), registrada na consideração",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "ELE-BASE-04"
+   }
+  },
+  {
+   "id": "ELE-BASE-07",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-BASE-07"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A05",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A05 (tirar): a bandeja está desenhada; o levantamento passou a medir o desenho"
+   },
+   "motivo": "A05 (tirar): a bandeja está desenhada; o levantamento passou a medir o desenho",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "ELE-BASE-07"
+   }
+  },
+  {
+   "id": "ELE-APTO-11",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-APTO-11"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A06",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A06 (tirar): sem pendência"
+   },
+   "motivo": "A06 (tirar): sem pendência",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "ELE-APTO-11"
+   }
+  },
+  {
+   "id": "ELE-APTO-13",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-APTO-13"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "r05",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r05: voto «tirar»; motivo: critério: a linha NL do ponto de interfone (mantida) já registra o item; o cartão não traz outra pendência"
+   },
+   "motivo": "critério: a linha NL do ponto de interfone (mantida) já registra o item; o cartão não traz outra pendência",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "ELE-APTO-13"
+   }
+  },
+  {
+   "id": "ELE-APTO-12",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-APTO-12"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "r06",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r06: voto «tirar»; motivo: critério: o levantamento segue o traço da planta"
+   },
+   "motivo": "critério: o levantamento segue o traço da planta",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "ELE-APTO-12"
+   }
+  },
+  {
+   "id": "ELE-APTO-06",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-APTO-06"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A07/A08",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A07/A08 (tirar): são circuitos diferentes"
+   },
+   "motivo": "A07/A08 (tirar): são circuitos diferentes"
+  },
+  {
+   "id": "ELE-APTO-07",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-APTO-07",
+    "F0E-I-13"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A60",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A60 (NL-08 incluir e estimar): o cabo do 13º e do 14º entrou estimado; a premissa fica na consideração"
+   },
+   "motivo": "A60 (NL-08 incluir e estimar): o cabo do 13º e do 14º entrou estimado; a premissa fica na consideração",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "ELE-APTO-07"
+   }
+  },
+  {
+   "id": "ELE-IMPL-07",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-IMPL-07"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "r07",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r07: voto «tirar», nota «Como não temos os projetos elétricos dos anexos, não dá para saber de fato.»; motivo: critério: quadro de comando é equipamento sem especificação (p.13); a linha NL (mantida) registra o item"
+   },
+   "motivo": "critério: quadro de comando é equipamento sem especificação (p.13); a linha NL (mantida) registra o item",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "ELE-IMPL-07"
+   }
+  },
+  {
+   "id": "ELE-IMPL-13",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-IMPL-13"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A09",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A09: o projetor faz parte do conjunto poste + cruzeta (consideração 40 apagada pelo operador); a linha NL das luminárias sem símbolo fica"
+   },
+   "motivo": "A09: o projetor faz parte do conjunto poste + cruzeta (consideração 40 apagada pelo operador); a linha NL das luminárias sem símbolo fica"
+  },
+  {
+   "id": "ELE-IMPL-11",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-IMPL-11"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A10/A11",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A10/A11 (tirar); a linha NL das botoeiras e da iluminação da piscina infantil fica"
+   },
+   "motivo": "A10/A11 (tirar); a linha NL das botoeiras e da iluminação da piscina infantil fica",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "ELE-IMPL-11"
+   }
+  },
+  {
+   "id": "ELE-IMPL-09",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-IMPL-09",
+    "F0E-I-11"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "r08",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r08: voto «tirar»; motivo: critério: o projeto prevê só tubulação seca de CFTV; o levantamento conta o que está marcado"
+   },
+   "motivo": "critério: o projeto prevê só tubulação seca de CFTV; o levantamento conta o que está marcado",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "ELE-IMPL-09"
+   }
+  },
+  {
+   "id": "ELE-IMPL-15",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-IMPL-15"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A12",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A12 (tirar)"
+   },
+   "motivo": "A12 (tirar)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "ELE-IMPL-15"
+   }
+  },
+  {
+   "id": "ELE-IMPL-04",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-IMPL-04"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A13",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A13: PEAD corrugado passa a ser consideração do levantamento; os 8,4 km foram conferidos"
+   },
+   "motivo": "A13: PEAD corrugado passa a ser consideração do levantamento; os 8,4 km foram conferidos",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "ELE-IMPL-04"
+   }
+  },
+  {
+   "id": "ELE-BASE-02",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-BASE-02"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A14",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A14 (tirar)"
+   },
+   "motivo": "A14 (tirar)"
+  },
+  {
+   "id": "ELE-BASE-08",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-BASE-08",
+    "ELE-BASE-12",
+    "ELE-IMPL-16",
+    "F0E-I-05"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A15/A59",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A15 (tirar): a chamada Ø32 é de outro eletroduto; NL-07 sai (A59)"
+   },
+   "motivo": "A15 (tirar): a chamada Ø32 é de outro eletroduto; NL-07 sai (A59)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "ELE-IMPL-16"
+   }
+  },
+  {
+   "id": "ELE-APTO-10",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-APTO-10"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A16",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A16 (tirar): é premissa, não dúvida"
+   },
+   "motivo": "A16 (tirar): é premissa, não dúvida",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "ELE-APTO-10"
+   }
+  },
+  {
+   "id": "ELE-IMPL-06",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-IMPL-06"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A17",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A17 (tirar): o terra é compartilhado e derivado no quadro"
+   },
+   "motivo": "A17 (tirar): o terra é compartilhado e derivado no quadro"
+  },
+  {
+   "id": "ELE-BASE-11",
+   "disciplina": "ELE",
+   "origens": [
+    "ELE-BASE-11"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A18",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A18 (tirar): prevalece a planta e fiação de 1,5 mm²"
+   },
+   "motivo": "A18 (tirar): prevalece a planta e fiação de 1,5 mm²"
+  },
+  {
+   "id": "P-02",
+   "disciplina": "HID",
+   "origens": [
+    "P-02"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A61",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A61: o castelo d'água tem a hidráulica (HID 0102 e 0111, levantada); falta só a elétrica (ELE.0106), no cartão das folhas elétricas ausentes"
+   },
+   "motivo": "A61: o castelo d'água tem a hidráulica (HID 0102 e 0111, levantada); falta só a elétrica (ELE.0106), no cartão das folhas elétricas ausentes"
+  },
+  {
+   "id": "P-03",
+   "disciplina": "HID",
+   "origens": [
+    "P-03",
+    "HIM-14",
+    "HIM-12",
+    "F0H-I-19"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "s20",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), s20: voto «concordo»; motivo: s20 (validação R01): exclusão 1: a drenagem é outra disciplina e não tem projeto executivo; a linha NL da drenagem fica"
+   },
+   "motivo": "s20 (validação R01): exclusão 1: a drenagem é outra disciplina e não tem projeto executivo; a linha NL da drenagem fica",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "HIM-14"
+   }
+  },
+  {
+   "id": "HTE-04",
+   "disciplina": "HID",
+   "origens": [
+    "HTE-04",
+    "HIM-16",
+    "F0H-I-08"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A19/A62",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A19 (tirar): calhas; NL-14 sai (A62)"
+   },
+   "motivo": "A19 (tirar): calhas; NL-14 sai (A62)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "HTE-04"
+   }
+  },
+  {
+   "id": "HIM-01",
+   "disciplina": "HID",
+   "origens": [
+    "HIM-01",
+    "F0H-I-18"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A20",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A20: hidrômetro geral pelos documentos do SAAE"
+   },
+   "motivo": "A20: hidrômetro geral pelos documentos do SAAE",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "HIM-01"
+   }
+  },
+  {
+   "id": "HIM-11",
+   "disciplina": "HID",
+   "origens": [
+    "HIM-11",
+    "HTE-05",
+    "F0H-I-05"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "r15",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r15: voto «tirar»; motivo: critério: o levantamento conta pela planta do térreo (resolvido na leitura)"
+   },
+   "motivo": "critério: o levantamento conta pela planta do térreo (resolvido na leitura)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "HIM-11"
+   }
+  },
+  {
+   "id": "HIM-13",
+   "disciplina": "HID",
+   "origens": [
+    "HIM-13"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "r16",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r16: voto «tirar»; motivo: critério: premissa (trecho na via pública no total), na consideração"
+   },
+   "motivo": "critério: premissa (trecho na via pública no total), na consideração",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "HIM-13"
+   }
+  },
+  {
+   "id": "HIM-09",
+   "disciplina": "HID",
+   "origens": [
+    "HIM-09"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A21",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A21 (tirar): definir conexões é escopo do levantamento"
+   },
+   "motivo": "A21 (tirar): definir conexões é escopo do levantamento",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "HIM-09"
+   }
+  },
+  {
+   "id": "HIM-18",
+   "disciplina": "HID",
+   "origens": [
+    "HIM-18"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A22",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A22 (tirar): abrigo é da arquitetura"
+   },
+   "motivo": "A22 (tirar): abrigo é da arquitetura",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "HIM-18"
+   }
+  },
+  {
+   "id": "HTA-13",
+   "disciplina": "HID",
+   "origens": [
+    "HTA-13"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A23",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A23 (tirar): peças dos detalhes conferidas no levantamento"
+   },
+   "motivo": "A23 (tirar): peças dos detalhes conferidas no levantamento",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "HTA-13"
+   }
+  },
+  {
+   "id": "HTE-08",
+   "disciplina": "HID",
+   "origens": [
+    "HTE-08"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A24",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A24 (tirar)"
+   },
+   "motivo": "A24 (tirar)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "HTE-08"
+   }
+  },
+  {
+   "id": "HIM-08",
+   "disciplina": "HID",
+   "origens": [
+    "HIM-08"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A25/A26",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A25/A26 (tirar)"
+   },
+   "motivo": "A25/A26 (tirar)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "HIM-08"
+   }
+  },
+  {
+   "id": "HIM-06",
+   "disciplina": "HID",
+   "origens": [
+    "HIM-06"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "r18",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r18: voto «tirar»; motivo: critério: numeração divergente; a contagem segue a legenda"
+   },
+   "motivo": "critério: numeração divergente; a contagem segue a legenda"
+  },
+  {
+   "id": "HTA-04",
+   "disciplina": "HID",
+   "origens": [
+    "HTA-04"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A27",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A27 (tirar)"
+   },
+   "motivo": "A27 (tirar)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "HTA-04"
+   }
+  },
+  {
+   "id": "HTA-10",
+   "disciplina": "HID",
+   "origens": [
+    "HTA-10"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A28",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A28: especificação do projeto aplicada aos hidrômetros"
+   },
+   "motivo": "A28: especificação do projeto aplicada aos hidrômetros",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "HTA-10"
+   }
+  },
+  {
+   "id": "HTA-12",
+   "disciplina": "HID",
+   "origens": [
+    "HTA-12"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "r21",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r21: voto «tirar»; motivo: critério: sem efeito na água fria"
+   },
+   "motivo": "critério: sem efeito na água fria",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "HTA-12"
+   }
+  },
+  {
+   "id": "HTA-14",
+   "disciplina": "HID",
+   "origens": [
+    "HTA-14",
+    "F0H-I-11"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A29",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A29 (tirar)"
+   },
+   "motivo": "A29 (tirar)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "HTA-14"
+   }
+  },
+  {
+   "id": "HTE-03",
+   "disciplina": "HID",
+   "origens": [
+    "HTE-03"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "r23",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r23: voto «tirar»; motivo: critério: resolvido pela legenda (série reforçada)"
+   },
+   "motivo": "critério: resolvido pela legenda (série reforçada)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "HTE-03"
+   }
+  },
+  {
+   "id": "HTE-06",
+   "disciplina": "HID",
+   "origens": [
+    "HTE-06"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A30",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A30 (tirar)"
+   },
+   "motivo": "A30 (tirar)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "HTE-06"
+   }
+  },
+  {
+   "id": "HIM-03",
+   "disciplina": "HID",
+   "origens": [
+    "HIM-03"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A31",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A31 (tirar)"
+   },
+   "motivo": "A31 (tirar)"
+  },
+  {
+   "id": "HIM-04",
+   "disciplina": "HID",
+   "origens": [
+    "HIM-04"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A32",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A32 (tirar)"
+   },
+   "motivo": "A32 (tirar)"
+  },
+  {
+   "id": "HIM-07",
+   "disciplina": "HID",
+   "origens": [
+    "HIM-07"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "r25",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r25: voto «tirar»; motivo: critério: sem efeito"
+   },
+   "motivo": "critério: sem efeito"
+  },
+  {
+   "id": "HTA-09",
+   "disciplina": "HID",
+   "origens": [
+    "HTA-09",
+    "F0H-I-02"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "r27",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r27: voto «tirar»; motivo: critério: sem efeito"
+   },
+   "motivo": "critério: sem efeito"
+  },
+  {
+   "id": "NOVO-01",
+   "disciplina": "PCI",
+   "origens": [
+    "NOVO-01"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A33/A63",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A33/A63: os extintores estão nas plantas da hidráulica (hall) e foram contados; NL-17 sai"
+   },
+   "motivo": "A33/A63: os extintores estão nas plantas da hidráulica (hall) e foram contados; NL-17 sai"
+  },
+  {
+   "id": "HTA-05",
+   "disciplina": "PCI",
+   "origens": [
+    "HTA-05"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "r28",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r28: voto «tirar»; motivo: critério: premissa (tabela de hidrantes), na consideração"
+   },
+   "motivo": "critério: premissa (tabela de hidrantes), na consideração",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "HTA-05"
+   }
+  },
+  {
+   "id": "HTA-07",
+   "disciplina": "PCI",
+   "origens": [
+    "HTA-07"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A34",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A34: a rede está desenhada (traço preto) e foi medida"
+   },
+   "motivo": "A34: a rede está desenhada (traço preto) e foi medida"
+  },
+  {
+   "id": "GAS-01",
+   "disciplina": "PCI",
+   "origens": [
+    "GAS-01",
+    "F0E-I-21"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A35",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A35 (tirar)"
+   },
+   "motivo": "A35 (tirar)"
+  },
+  {
+   "id": "GAS-10",
+   "disciplina": "PCI",
+   "origens": [
+    "GAS-10"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A36",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A36 (tirar)"
+   },
+   "motivo": "A36 (tirar)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "GAS-10"
+   }
+  },
+  {
+   "id": "HTA-06",
+   "disciplina": "PCI",
+   "origens": [
+    "HTA-06"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "r33",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r33: voto «tirar»; motivo: critério + texto do operador na consideração 8: premissa do sistema ranhurado"
+   },
+   "motivo": "critério + texto do operador na consideração 8: premissa do sistema ranhurado",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "HTA-06"
+   }
+  },
+  {
+   "id": "GAS-04",
+   "disciplina": "PCI",
+   "origens": [
+    "GAS-04"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A37",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A37 (tirar)"
+   },
+   "motivo": "A37 (tirar)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "GAS-04"
+   }
+  },
+  {
+   "id": "GAS-13",
+   "disciplina": "PCI",
+   "origens": [
+    "GAS-13"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "r34",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r34: voto «tirar»; motivo: critério: especificação do tubo definida pelo levantamento, na consideração"
+   },
+   "motivo": "critério: especificação do tubo definida pelo levantamento, na consideração",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "GAS-13"
+   }
+  },
+  {
+   "id": "GAS-08",
+   "disciplina": "PCI",
+   "origens": [
+    "GAS-08",
+    "F0E-I-26"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "r35",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r35: voto «tirar»; motivo: critério: premissa de fornecimento (medidor futuro), na consideração e na exclusão"
+   },
+   "motivo": "critério: premissa de fornecimento (medidor futuro), na consideração e na exclusão",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "GAS-08"
+   }
+  },
+  {
+   "id": "GAS-14",
+   "disciplina": "PCI",
+   "origens": [
+    "GAS-14"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A38",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A38 (tirar)"
+   },
+   "motivo": "A38 (tirar)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "GAS-14"
+   }
+  },
+  {
+   "id": "GAS-09",
+   "disciplina": "PCI",
+   "origens": [
+    "GAS-09"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A39",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A39 (tirar)"
+   },
+   "motivo": "A39 (tirar)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "GAS-09"
+   }
+  },
+  {
+   "id": "GAS-02",
+   "disciplina": "PCI",
+   "origens": [
+    "GAS-02",
+    "F0E-I-22"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A40",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A40 (tirar): o nome está correto"
+   },
+   "motivo": "A40 (tirar): o nome está correto"
+  },
+  {
+   "id": "GAS-05",
+   "disciplina": "PCI",
+   "origens": [
+    "GAS-05"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A41",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A41 (tirar)"
+   },
+   "motivo": "A41 (tirar)"
+  },
+  {
+   "id": "GAS-11",
+   "disciplina": "PCI",
+   "origens": [
+    "GAS-11"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A42",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A42 (tirar)"
+   },
+   "motivo": "A42 (tirar)"
+  },
+  {
+   "id": "CLI-03",
+   "disciplina": "CLI",
+   "origens": [
+    "CLI-03",
+    "F0E-I-18"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "r37",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r37: voto «tirar»; motivo: critério: as reduções são acessório da condensadora (conexões são escopo do levantamento)"
+   },
+   "motivo": "critério: as reduções são acessório da condensadora (conexões são escopo do levantamento)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "CLI-03"
+   }
+  },
+  {
+   "id": "CLI-13",
+   "disciplina": "CLI",
+   "origens": [
+    "CLI-13"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "r38",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r38: voto «tirar»; motivo: critério: premissa (detalhe 01 e altura da laje), na consideração"
+   },
+   "motivo": "critério: premissa (detalhe 01 e altura da laje), na consideração",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "CLI-13"
+   }
+  },
+  {
+   "id": "CLI-12",
+   "disciplina": "CLI",
+   "origens": [
+    "CLI-12"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "r39",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r39: voto «tirar»; motivo: critério: premissa (cortes dos outros anexos), na consideração"
+   },
+   "motivo": "critério: premissa (cortes dos outros anexos), na consideração",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "CLI-12"
+   }
+  },
+  {
+   "id": "CLI-14",
+   "disciplina": "CLI",
+   "origens": [
+    "CLI-14"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A43",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A43 (tirar)"
+   },
+   "motivo": "A43 (tirar)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "CLI-14"
+   }
+  },
+  {
+   "id": "CLI-07",
+   "disciplina": "CLI",
+   "origens": [
+    "CLI-07",
+    "NOVO-04"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A44",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A44 (tirar)"
+   },
+   "motivo": "A44 (tirar)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "CLI-07"
+   }
+  },
+  {
+   "id": "CLI-09",
+   "disciplina": "CLI",
+   "origens": [
+    "CLI-09"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A45",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A45 (tirar)"
+   },
+   "motivo": "A45 (tirar)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "CLI-09"
+   }
+  },
+  {
+   "id": "CLI-08",
+   "disciplina": "CLI",
+   "origens": [
+    "CLI-08",
+    "F0E-I-16"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A46",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A46 (tirar): o levantamento segue a planta"
+   },
+   "motivo": "A46 (tirar): o levantamento segue a planta"
+  },
+  {
+   "id": "CLI-10",
+   "disciplina": "CLI",
+   "origens": [
+    "CLI-10",
+    "F0E-I-15"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A47",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A47 (tirar)"
+   },
+   "motivo": "A47 (tirar)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "CLI-10"
+   }
+  },
+  {
+   "id": "CLI-15",
+   "disciplina": "CLI",
+   "origens": [
+    "CLI-15"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A48",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A48 (tirar)"
+   },
+   "motivo": "A48 (tirar)"
+  },
+  {
+   "id": "CLI-02",
+   "disciplina": "CLI",
+   "origens": [
+    "CLI-02"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "s24",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), s24: voto «concordo»; motivo: s24 (validação R01): premissa, na consideração da planilha de Climatização (split quente/frio, como nas tabelas; a nota 15 restringe ao frio sem dreno)"
+   },
+   "motivo": "s24 (validação R01): premissa, na consideração da planilha de Climatização (split quente/frio, como nas tabelas; a nota 15 restringe ao frio sem dreno)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "CLI-02"
+   }
+  },
+  {
+   "id": "CLI-04",
+   "disciplina": "CLI",
+   "origens": [
+    "CLI-04",
+    "F0E-I-14"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "s18",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), s18: voto «concordo»; motivo: s18 (validação R01): premissa, na consideração da planilha de Climatização (marca Daikin das tabelas; a nota 11 cita Fujitsu)"
+   },
+   "motivo": "s18 (validação R01): premissa, na consideração da planilha de Climatização (marca Daikin das tabelas; a nota 11 cita Fujitsu)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "CLI-04"
+   }
+  },
+  {
+   "id": "CLI-11",
+   "disciplina": "CLI",
+   "origens": [
+    "CLI-11",
+    "F0E-I-20"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "s17",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), s17: voto «concordo»; motivo: s17 (validação R01): premissa, na consideração da planilha de Climatização (fluido R-32)"
+   },
+   "motivo": "s17 (validação R01): premissa, na consideração da planilha de Climatização (fluido R-32)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "CLI-11"
+   }
+  },
+  {
+   "id": "CLI-16",
+   "disciplina": "CLI",
+   "origens": [
+    "CLI-16"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A49",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A49 (tirar)"
+   },
+   "motivo": "A49 (tirar)"
+  },
+  {
+   "id": "URB-03",
+   "disciplina": "URB",
+   "origens": [
+    "URB-03"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": null,
+    "anotacao": "PENDENTE: retirado pela squad com sem voto do operador (r44); não há marca do operador para tirar. Motivo: critério: divergência pequena; premissa do memorial, na consideração"
+   },
+   "motivo": "critério: divergência pequena; premissa do memorial, na consideração",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "URB-03"
+   }
+  },
+  {
+   "id": "URB-08",
+   "disciplina": "URB",
+   "origens": [
+    "URB-08"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A50",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A50 (tirar)"
+   },
+   "motivo": "A50 (tirar)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "URB-08"
+   }
+  },
+  {
+   "id": "URB-01",
+   "disciplina": "URB",
+   "origens": [
+    "URB-01",
+    "F0H-I-13"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "r46",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r46: voto «tirar»; motivo: critério: a medida da planta confere com o perfil"
+   },
+   "motivo": "critério: a medida da planta confere com o perfil",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "URB-01"
+   }
+  },
+  {
+   "id": "URB-07",
+   "disciplina": "URB",
+   "origens": [
+    "URB-07"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A51",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A51 (tirar)"
+   },
+   "motivo": "A51 (tirar)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "URB-07"
+   }
+  },
+  {
+   "id": "URB-06",
+   "disciplina": "URB",
+   "origens": [
+    "URB-06"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": null,
+    "anotacao": "PENDENTE: retirado pela squad com voto do operador «manter» em r48; não há marca do operador para tirar. Motivo: r48 (validação R01: o operador marcou «manter», mas a leitura das folhas não sustenta falha do projeto): a lista da folha 05/06 remete ao detalhe («VER DETALHE»), e a folha 06/06 traz o detalhe da ventosa (50 mm, rede DN100) e o da descarga, com listas de 7 e 10 itens; a constatação da R00 estava errada. Fica fora; o coordenador registra a pergunta ao operador"
+   },
+   "motivo": "r48 (validação R01: o operador marcou «manter», mas a leitura das folhas não sustenta falha do projeto): a lista da folha 05/06 remete ao detalhe («VER DETALHE»), e a folha 06/06 traz o detalhe da ventosa (50 mm, rede DN100) e o da descarga, com listas de 7 e 10 itens; a constatação da R00 estava errada. Fica fora; o coordenador registra a pergunta ao operador",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "URB-06"
+   }
+  },
+  {
+   "id": "URB-09",
+   "disciplina": "URB",
+   "origens": [
+    "URB-09",
+    "F0H-I-14"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "s25",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), s25: voto «concordo»; motivo: s25 (validação R01): premissa, na consideração da planilha de Infraestrutura Urbana (motores 220 V, 60 Hz; a variação de rotação fica com o inversor)"
+   },
+   "motivo": "s25 (validação R01): premissa, na consideração da planilha de Infraestrutura Urbana (motores 220 V, 60 Hz; a variação de rotação fica com o inversor)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "URB-09"
+   }
+  },
+  {
+   "id": "CLI-01",
+   "disciplina": "GER",
+   "origens": [
+    "CLI-01",
+    "HTE-02",
+    "F0E-I-28"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "A52",
+    "anotacao": "revisão do operador da R00 (23–24/11, REVISAO-OPERADOR-R00.md): A52 (tirar)"
+   },
+   "motivo": "A52 (tirar)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "HTE-02"
+   }
+  },
+  {
+   "id": "P-01",
+   "disciplina": "GER",
+   "origens": [
+    "P-01"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "r50",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), r50: voto «tirar»; motivo: critério: premissa (revisão vigente de cada prancha, inclusive as com status «Bloqueado»), na consideração 1 de cada planilha (chave P-01) e nas premissas"
+   },
+   "motivo": "critério: premissa (revisão vigente de cada prancha, inclusive as com status «Bloqueado»), na consideração 1 de cada planilha (chave P-01) e nas premissas",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "P-01"
+   }
+  },
+  {
+   "id": "NOVO-05",
+   "disciplina": "GER",
+   "origens": [
+    "NOVO-05"
+   ],
+   "decisao": {
+    "acao": "retira",
+    "marca": "s19",
+    "anotacao": "validação do operador da R01 (28/11, DECISOES-OPERADOR-R01.json), s19: voto «concordo»; motivo: s19 (validação R01): premissa, na consideração das planilhas de Infraestrutura Urbana e de Telecom, Elétrica e SPDA (vala por rede e afastamentos usuais)"
+   },
+   "motivo": "s19 (validação R01): premissa, na consideração das planilhas de Infraestrutura Urbana e de Telecom, Elétrica e SPDA (vala por rede e afastamentos usuais)",
+   "registro_retirada": {
+    "tipo": "consideracao",
+    "chave": "NOVO-05"
+   }
+  }
+ ]
+}

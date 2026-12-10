@@ -1,0 +1,118 @@
+{
+  "obra": "Reforma Apto 2703 · endereço omitido · endereço omitido, Cidade Exemplo/SP",
+  "cliente": "Cliente A",
+  "base": "Arquitetura Arquiteta B, executivo R04",
+  "responsavel": "Responsável Técnico (exemplo)",
+  "data": "06/11/2026",
+  "revisao": "R07",
+  "calibracao": {
+    "mm_por_pt": 21.1667,
+    "origem_pt": [
+      145.0,
+      570.0
+    ],
+    "folha_base": "folha 9 (1:60)",
+    "cotas": 5,
+    "erro_max_pct": 0.35
+  },
+  "quadro_existente": "WEG QDW02-36-BE (36 módulos, 3 trilhos de 12)",
+  "cadcraft": "$CADCRAFT_CLI",
+  "memorial": {
+    "titulo": "Memorial descritivo e de cálculo — instalações elétricas",
+    "arquivo": "F8-memorial-R07"
+  },
+  "planilha": {
+    "arquivo": "F8-material-R05.xlsx"
+  },
+  "pdf_unico": "Projeto-eletrico-2703-R07.pdf",
+  "empresa": "Tecnnika",
+  "registro": "CREA-SP 5070833518",
+  "art": "a preencher",
+  "logo": "/mnt/c/Users/operador Brandão/Downloads/Tecnnika Logo Horizontal Cor .png",
+  "conferencias_projeto": {
+    "folha_pontos": {
+      "cmd": "python confere_r04_f9.py",
+      "json": "revisao-{rev}/conferencia-folha9-{rev}.json"
+    },
+    "geoloc": {
+      "cmd": "python confere_geoloc.py",
+      "json": "F7-desenho/{rev}/confere_geoloc.json"
+    }
+  },
+  "equipamentos": [
+    {
+      "item": "condensadora multi-split 36k",
+      "modelo": "Z5UW36GFB1",
+      "fonte": "pedido de venda LG ACKVKK (03/11/2026)"
+    },
+    {
+      "item": "evaporadora hi wall 9k (2×)",
+      "modelo": "AMNW09GSAA1",
+      "fonte": "idem"
+    },
+    {
+      "item": "evaporadora cassete 12k",
+      "modelo": "AMNW12GTUC0",
+      "fonte": "idem"
+    },
+    {
+      "item": "evaporadora cassete 24k",
+      "modelo": "AMNW24GTTC0",
+      "fonte": "idem"
+    }
+  ],
+  "nao_usar": [
+    "Midea",
+    "38MBMMA36M5"
+  ],
+  "metas": {
+    "g1_nas_regras_min_pct": 60
+  },
+  "pipeline": [
+    [
+      "F7-desenho",
+      "python extrai_base.py {pdf_arquitetura}"
+    ],
+    [
+      ".",
+      "python3 f2_carga.py"
+    ],
+    [
+      ".",
+      "python3 f3_circuitos.py"
+    ],
+    [
+      ".",
+      "python3 f4_dimensionamento.py"
+    ],
+    [
+      ".",
+      "python3 f6_quadro.py"
+    ],
+    [
+      ".",
+      "python geoloc_f9.py"
+    ],
+    [
+      ".",
+      "python3 f5_infra.py"
+    ],
+    [
+      ".",
+      "@numerar_trechos"
+    ],
+    [
+      ".",
+      "python3 f8_material.py"
+    ],
+    [
+      "F7-desenho",
+      "python3 desenhar.py {rev}"
+    ],
+    [
+      ".",
+      "python3 f8_entrega.py F7-desenho/{rev} ."
+    ]
+  ],
+  "pdf_arquitetura": "$MVC_BIBLIOTECA/projetos/gran-alpha-2703-2603-climatizacao/src/clientea_r04.pdf"
+}

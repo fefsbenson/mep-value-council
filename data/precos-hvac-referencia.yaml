@@ -1,0 +1,340 @@
+# =============================================================================
+# BASE DE PREÇOS: HVAC (climatização, ventilação, exaustão) — material, equipamento e mão de obra
+# Squad MEP Value Council (Tecnnika). Base PERMANENTE, reaproveitável entre projetos.
+# Valores em R$, com impostos, sem frete, sem BDI. Cada família traz fonte, data, n e confiança.
+# =============================================================================
+meta:
+  data_base: "2026-10"            # coleta em 20/10/2026
+  pracas: ["São Paulo (SP)", "Santa Catarina (Florianópolis)"]
+  confianca: >
+    A = tabela oficial com código (SINAPI/SIURB) ou mediana de n ≥ 5 ofertas em ≥ 3 lojas;
+    B = n = 3–4, ou ≥ 2 lojas, ou compra pública (preço real, escopo heterogêneo);
+    C = n ≤ 2, interpolação, cálculo próprio. "sem_preco" = não houve amostra: cotar, nunca estimar calado.
+  fontes_oficiais:
+    sinapi: "09/2026 (SINAPI_Referência_2026_09.xlsx, emissão 09/10/2026; o 10/2026 não saíra em 20/10). Colunas SP = São Paulo, SC = Florianópolis; insumo de material igual com e sem desoneração"
+    siurb: "Prefeitura de SP, jul/2026, sem desoneração e sem BDI (capítulo 9101xxx = ar-condicionado)"
+    compras_publicas: "Compras.gov.br, módulo Pesquisa de Preço, abr/2025–out/2026 (CATSER 2020 instalação, 2771 manutenção/PMOC, 2054 chiller, 2038 ventilação)"
+  ecommerce: "WebContinental, Friopeças, Climario, Poloar, Telhanorte, Obramax, Dimensional, Copafer, Andra (VTEX); Frigelar (Oracle Commerce); Dufrio (Magento). Preço 'por' no cartão; online é nacional (nenhuma loja diferencia SC)"
+  diferencial_sc: "Pelo SINAPI: equipamento +18,6 % sobre SP; cobre +1,7 %; PVC −23 %. Mão-francesa, elastomérico e PE não têm coleta em SC (a composição SC usa preço de SP). Frete para SC não coletado"
+  regra_hierarquia: "R31.31: preço do operador na mesma praça → EAP/propostas ×INCC → SINAPI da praça → mediana de distribuidores → fabricante (C, sob cotação). Fonte e confiança só na memória interna (R31.22)"
+  como_atualizar: >
+    SINAPI: baixar https://www.caixa.gov.br/Downloads/sinapi-relatorios-mensais/SINAPI-{AAAA}-{MM}-formato-xlsx.zip
+    (exige cookie: curl -c cj -b cj -L), abas ISD/CSD. VTEX: GET https://www.{loja}.com.br/api/catalog_system/pub/products/search?ft={termo}&_from=0&_to=49
+    (preço em items[].sellers[0].commertialOffer.Price; estoque em AvailableQuantity). Frigelar: GET
+    https://www.frigelar.com.br/ccstoreui/v1/search?Ntt={termo}&Nrpp=100&No={offset} (sku.activePrice). Dufrio: busca HTML
+    /catalogsearch/result/index/?q={termo}. Compras públicas: GET https://dadosabertos.compras.gov.br/modulo-pesquisa-preco/3_consultarServico?codigoItemCatalogo={CATSER}&estado={UF}
+    (conferir se o "unitário" não é total de lote). Revisão manual obrigatória: cabo "cobreado" (CCA), serviço de instalação
+    misturado ao equipamento, metro avulso, par × unidade. Periodicidade: SINAPI a cada publicação; cobre quando LME × PTAX
+    variar > 10 %; equipamento por trimestre e na virada de verão (out–jan), quando o split sobe.
+  reajuste_cobre:
+    lme_usd_t: 14496            # cash settlement 19/10/2026 (Westmetall)
+    ptax: 5.0564                # 19/10/2026 (BCB)
+    cobre_bruto_r_kg: 73.30
+    formula: "P1 = P0 × [(1 − s) + s × (LME1 × PTAX1) / (LME0 × PTAX0)]; s ≈ 0,35–0,45 para tubo de cobre (inferência), 0,60–0,75 para cabo"
+
+# =============================================================================
+# 1. TUBO DE COBRE PARA REFRIGERAÇÃO (NBR 7541)
+# =============================================================================
+massa_tubo_kg_m:                  # m = π·(D − e)·e·ρ, ρ = 8,94 g/cm³ — converte R$/kg ↔ R$/m
+  criterio: "Teórica; confere com a Dufrio (7/8 × 1/32 = 0,473 kg/m; 1 1/8 × 1/16 = 1,200 kg/m)"
+  e_0_79: {"1/4": 0.123, "3/8": 0.194, "1/2": 0.264, "5/8": 0.335, "3/4": 0.405, "7/8": 0.475, "1 1/8": 0.617, "1 3/8": 0.757}
+  e_1_00: {"1/4": 0.150, "3/8": 0.239, "1/2": 0.329, "5/8": 0.418, "3/4": 0.507, "7/8": 0.596, "1 1/8": 0.775, "1 3/8": 0.953}
+  e_1_27: {"1/4": 0.181, "3/8": 0.294, "1/2": 0.408, "5/8": 0.521, "3/4": 0.634, "7/8": 0.747, "1 1/8": 0.974, "1 3/8": 1.200}
+  e_1_59: {"1/4": 0.213, "3/8": 0.354, "1/2": 0.496, "5/8": 0.638, "3/4": 0.780, "7/8": 0.921, "1 1/8": 1.205, "1 3/8": 1.488}
+
+tubo_cobre_flexivel_0_79mm:       # R$/m, recozido em rolo ("panqueca")
+  rolo_15m_frigelar: {"1/4": 17.27, "5/16": 22.37, "3/8": 26.85, "1/2": 36.69, "5/8": 45.64, "3/4": 57.63, "7/8": 64.88}
+  mediana_ecommerce: {"1/4": 23.09, "3/8": 41.93, "1/2": 47.06, "5/8": 55.55, "3/4": 66.66}
+  sinapi_sp: {"1/4": 28.23, "5/16": 34.71, "3/8": 43.42, "1/2": 58.89, "5/8": 73.25, "3/4": 88.59}
+  sinapi_sc: {"1/4": 28.72, "5/16": 35.32, "3/8": 44.18, "1/2": 59.92, "5/8": 74.53, "3/4": 90.14}
+  sinapi_codigos: {"1/4": 39662, "5/16": 39663, "3/8": 39664, "1/2": 39660, "5/8": 39665, "3/4": 39666}
+  confianca: "B (e-commerce n = 3–4); A (SINAPI)"
+  criterio: >
+    Para obra com volume, o rolo de 15 m é o preço realista (35–39 % abaixo do SINAPI, mesmo preço em Cobresul,
+    Termomecânica e Eluma — não verificado se é tabela estável). Usar SINAPI quando o contrato exigir. Metro cortado avulso
+    custa ~2× o rolo: não usar em quantidade de obra. 7/8" sem código SINAPI (n = 2: 64,88–92,98).
+
+tubo_cobre_rigido_barra:          # ACR, para VRF e troncos ≥ 3/4" (1/2H)
+  r_kg_dufrio: 166.56             # cartão; PIX 158,23; 3 SKUs, 1 loja, 20/10/2026
+  r_m_calculado: {"7/8 x 0,79": 79.20, "1 1/8 x 0,79": 102.70, "1 1/8 x 1,00": 129.00, "1 1/8 x 1,59": 200.75, "1 3/8 x 1,27": 200.00}
+  confianca: "C"
+  criterio: "Nenhuma das 9 lojas vende barra rígida ACR 1 1/8\"–1 3/8\". Para VRF, cotar com Dufrio, Frigelar, Leveros, Eluma ou Termomecânica; o R$/kg serve para conferir a cotação"
+  armadilha: "Tubo hidráulico classe A/E (DN 22/28 mm) NÃO é frigorígeno: diâmetro externo diferente (28 ≠ 28,58 mm), conexões não casam"
+
+# =============================================================================
+# 2. ISOLAMENTO TÉRMICO DE LINHA
+# =============================================================================
+linha_frigorigena_instalada_sinapi:   # R$/m POR TUBO, fornecido e instalado, com isolamento elastomérico EMBUTIDO (AF_07/2025)
+  sp: {"1/4 + iso 9 mm (97327)": 36.08, "3/8 + iso 19 mm (97328)": 57.97, "1/2 + iso 19 mm (97329)": 75.44, "5/8 + iso 19 mm (97330)": 92.86, "3/4 + iso 32 mm (106034)": 147.90}
+  sc: {"1/4 (97327)": 36.55, "3/8 (97328)": 58.72, "1/2 (97329)": 76.46, "5/8 (97330)": 94.13, "3/4 (106034)": 149.44}
+  par_por_split_sp: {"1/4 + 3/8": 94.05, "1/4 + 1/2": 111.52, "3/8 + 5/8": 150.83}
+  sem_custo: "7/8\" (106035) e rígidos 1 1/8\" / 1 5/8\" (106036/106037): tubo reto sem preço"
+  coeficiente: "1,022727 m de tubo e de isolamento por metro executado"
+  confianca: A
+  alertas: >
+    Uma composição por TUBO (o split leva duas). O isolamento vem embutido: 9 mm no 1/4\", 19 mm no 3/8\"–5/8\" e 32 mm no
+    3/4\" (espessura de água gelada) — conferir contra o projeto e recompor quando divergir. Não inclui cabo PP, dreno, suporte
+    de tubulação nem carga de gás. "Refinete em cobre — instalação" do SINAPI é só MO e soldagem (R$ 77,00 em 1 1/8\", R$ 102,40
+    em 1 5/8\"; código a conferir): a peça entra à parte. Par 1/4+3/8 + carga (MO) ≈ R$ 99,73/m; com PP e dreno instalado ≈ R$ 134/m (C)
+
+isolamento_elastomerico_barra_2m:  # R$ por BARRA de 2 m (dividir por 2 para R$/m); Armaflex/Armacell, Vix C0, Epex
+  e_9mm:  {"1/4": 8.17, "3/8": 8.63, "1/2": 11.82, "5/8": 14.61, "3/4": 12.02, "7/8": 11.87, "1 1/8": 12.56, "1 5/8": 20.20}
+  e_13mm: {"1/4": 16.13, "3/8": 14.78, "1/2": 13.62, "5/8": 18.43, "3/4": 29.52, "7/8": 17.47, "1 1/8": 23.53, "1 5/8": 28.93}
+  e_19mm: {"1/4": 25.96, "3/8": 29.78, "1/2": 37.04, "5/8": 34.28, "3/4": 32.24, "7/8": 44.91, "1 1/8": 40.39, "1 3/8": 54.52}
+  e_25mm: {"5/8": 67.37, "3/4": 75.43, "7/8": 110.70, "1 1/8": 124.01, "1 3/8": 110.15, "1 5/8": 121.83}
+  confianca: "B onde n ≥ 3 (19 mm na maioria); C nos demais (9 e 25 mm com n = 1; anomalias na Frigelar)"
+  fontes: "Frigelar e Friopeças, 20/10/2026; barra de 2 m confirmada (comprimento real 205 cm)"
+
+isolamento_elastomerico_sinapi_sp_r_m:   # λ = 0,036 W/m·K; sem preço em SC
+  {"1/4 x 9": 3.65, "3/8 x 19": 9.18, "1/2 x 19": 10.09, "5/8 x 19": 12.06, "3/4 x 32": 49.84, "7/8 x 32": 40.06,
+   "1 x 32": 51.90, "1 1/8 x 32": 55.44, "1 3/8 x 32": 65.76, "1 5/8 x 32": 75.05, "2 1/8 x 32": 89.82}
+isolamento_elastomerico_sinapi_codigos:
+  {"1/4 x 9": 39738, "3/8 x 19": 39741, "1/2 x 19": 39737, "5/8 x 19": 39853, "3/4 x 32": 39740, "7/8 x 32": 39742,
+   "1 x 32": 39739, "1 1/8 x 32": 39735, "1 3/8 x 32": 39734, "1 5/8 x 32": 39736, "2 1/8 x 32": 39733}
+isolamento_elastomerico_nota: "SINAPI 19 mm fica 30–46 % abaixo do e-commerce. Os códigos de 32 mm são de ÁGUA GELADA: usar numa linha de split infla ~3×"
+
+isolamento_polietileno_10mm:
+  ecommerce_r_barra: {"1/4": 2.39, "3/8": 2.35, "1/2": 3.23, "5/8": 4.12, "3/4": 3.91, "7/8": 4.78, "1 1/8": 5.23}
+  sinapi_sp_r_m: {"1/4": 1.30, "3/8": 1.61, "1/2": 1.65, "3/4": 2.13, "7/8": 2.75, "1 1/8": 3.02}
+  sinapi_codigos: {"1/4": 39713, "3/8": 39716, "1/2": 39712, "3/4": 39715, "7/8": 39718, "1 1/8": 39710}
+  confianca: "e-commerce C (unidade 'barra de 2 m' NÃO confirmada: se for metro, dobra); SINAPI A"
+  alerta: "Trocar elastomérico por PE é reengenharia (H-AC14), não ajuste de levantamento: exige PE com resistência ≥ 120 °C na linha de gás"
+
+fitas_e_cola:
+  fita_pvc_acabamento_10cm_10m: {preco: 6.96, unid: rolo, n: 7, confianca: A}
+  fita_pvc_aluminizada_10cm_10m: {preco: "9,90–29,90", unid: rolo, n: 2, confianca: C}
+  fita_aluminio_foil_48_50mm: {preco: 1.36, unid: m, n: 5, confianca: A}
+  cola_elastomerico: {preco_sp: 150.18, preco_sc: 104.62, unid: L, sinapi: 44327, confianca: A, obs: "Armaflex 520 0,9 L: R$ 121,77–140,45"}
+  manta_pebd_antichama_8mm: {preco_sp: 10.79, preco_sc: 9.49, unid: m², sinapi: 38544, confianca: A}
+
+# =============================================================================
+# 3. CABOS DE INTERLIGAÇÃO E COMUNICAÇÃO (R$/m)
+# =============================================================================
+cabos:
+  pp_4x1_5_300_500V: {preco: 9.50, n: 12, faixa: "7,43–17,30", sinapi_sp: 9.22, sinapi_cod: 34624, confianca: A}
+  pp_4x2_5_300_500V: {preco: 12.61, n: 12, faixa: "11,13–16,89", confianca: A}
+  pp_4x1_5_hepr_0_6_1kV: {preco: 8.16, n: 4, confianca: B}
+  pp_4x2_5_hepr_0_6_1kV: {preco: 13.32, n: 5, confianca: A}
+  cabo_4x4_pvc_750V: {sinapi_sp: 22.23, sinapi_cod: 34627, confianca: A}
+  comunicacao_blindado_vrf: {preco: 8.82, n: 4, faixa: "4,93–12,99", confianca: B, obs: "ordem de grandeza; usar a especificação do manual (bitola, blindagem, polaridade)"}
+  excluir: "Cabo PP 'cobreado' (CCA, alumínio revestido) — não conforme"
+
+# =============================================================================
+# 4. DRENO
+# =============================================================================
+dreno:
+  pvc_soldavel_20mm: {sp: 4.76, sc: 3.68, unid: m, sinapi: 9867, confianca: A}
+  pvc_soldavel_25mm: {sp: 5.37, sc: 4.15, unid: m, sinapi: 9868, confianca: A}
+  pvc_soldavel_32mm: {sp: 11.59, sc: 8.95, unid: m, sinapi: 9869, confianca: A}
+  pvc_soldavel_40mm: {sp: 18.20, sc: 14.06, unid: m, sinapi: 9874, confianca: A}
+  pvc_esgoto_dn40: {sp: 8.59, sc: 7.79, unid: m, sinapi: 9835, confianca: A}
+  mangueira_cristal_1_2: {preco: 6.18, n: 5, lojas: 2, sinapi_sp: 5.36, sinapi_sc: 5.14, sinapi: 37458, unid: m, confianca: B, obs: "mediana só de ofertas de loja (conferente: a mediana 5,90 misturava o SINAPI); 4 das 5 ofertas são o mesmo anúncio em embalagens diferentes"}
+  mangueira_corrugada_1_2: {preco: "2,89–3,78", unid: m, confianca: C}
+  mini_bomba_condensado: {preco: 424.90, n: 23, faixa: "217–786", unid: un, confianca: A, obs: "mini ≤ 24–30 kBTU/h (10–16 L/h): 306–699; maxi/tank ≤ 45–60 kBTU/h: 245–786"}
+  dreno_pvc20_fornecido_instalado: {preco: "40–65", unid: m, fonte: "Compras.gov.br RS mar/2026", confianca: B}
+  dreno_instalado_sinapi:           # fornecido e instalado (AF_08/2022), SP / SC
+    tubo_r_m: {"DN 20 (104315)": "23,27 / 20,48", "DN 25 (89865)": "24,88 / 21,84", "DN 32 (104316)": "32,76 / 28,12"}
+    joelho_90: {"DN 20": "9,52 / 8,78", "DN 25": "10,32 / 9,60", "DN 32": "13,46 / 12,25"}
+    joelho_45: {"DN 20": "10,21 / 9,32", "DN 25": "11,32 / 10,37", "DN 32": "15,69 / 13,97"}
+    luva: {"DN 20": "7,11 / 6,58", "DN 25": "7,67 / 7,15", "DN 32": "9,95 / 9,14"}
+    te: {"DN 20": "13,17 / 12,18", "DN 25": "14,25 / 13,22", "DN 32": "18,91 / 17,19"}
+    caixa_passagem_ac_104325: "sem custo (insumo 44830 sem preço); MO 0,4898 h encanador + auxiliar = R$ 36,82 SP — somar a caixa pela tabela de caixas"
+    confianca: A
+
+# =============================================================================
+# 5. SUPORTE, BASE E CAIXA DE ESPERA
+# =============================================================================
+suportes:
+  mao_francesa_30cm_60kg: {sp: 16.86, sinapi: 37590, unid: un, confianca: A}
+  mao_francesa_40cm_70kg: {sp: 20.27, sinapi: 37591, unid: un, confianca: A, obs: "2 un por condensadora nas composições SINAPI"}
+  suporte_400mm_7_12k: {preco: 53.40, n: 10, faixa: "25,12–88,99", confianca: A}
+  suporte_450_500mm_18_30k: {preco: 77.41, n: 7, faixa: "45,55–99,90", confianca: A}
+  suporte_600_850mm_36_80k: {preco: "159,90–250,48", n: 3, confianca: B}
+  coxim_vibra_stop: {preco: 72.90, unid: un, n: 1, confianca: C}
+  base_piso_condensadora: sem_preco
+  alerta: "A maioria dos anúncios não diz se é PAR ou UNIDADE: conferir na ficha antes de multiplicar"
+
+caixa_espera_split:               # caixa de passagem/dreno embutida (Polar, Burdog, Dalsochio, Joinsul, AC&A)
+  pequena_29_30cm: {preco: 12.38, n: 12, faixa: "7,72–27,94", confianca: A}
+  grande_33_40cm: {preco: 16.28, n: 9, faixa: "13,54–35,48", confianca: A}
+  tampa_frontal: {preco: 14.38, n: 4, confianca: B}
+  polar_62x16_vrf: {preco: 50.22, n: 1, confianca: C}
+  criterio: "O modelo depende da vedação (alvenaria, bloco estrutural, gesso acartonado). Contar 1 por evaporadora e conferir se há caixa também no lado da condensadora"
+
+# =============================================================================
+# 6. EQUIPAMENTOS (R$ por conjunto evaporadora + condensadora, inverter)
+# =============================================================================
+split_hiwall_inverter:
+  so_frio_mediana: {9000: 2165, 12000: 2455, 18000: 3586, 22000: 4617, 24000: 4546, 30000: 5567, 36000: 7011}
+  quente_frio_mediana: {9000: 2477, 12000: 2799, 18000: 4077, 22000: 5443, 24000: 5028, 30000: 6988, 36000: 7854}
+  n_so_frio: {9000: 198, 12000: 204, 18000: 172, 22000: 20, 24000: 110, 30000: 55, 36000: 14}
+  sinapi_sp_so_frio: {9000: 1942.58, 12000: 2175.13, 18000: 3229.05, 24000: 4462.85}
+  sinapi_sc_so_frio: {9000: 2304.30, 12000: 2580.15, 18000: 3830.32, 24000: 5293.87}
+  sinapi_codigos: {9000: 42424, 12000: 42425, 18000: 42422, 24000: 43184}
+  siurb_jul26: {9000: 2507.44, 12000: 2738.96, 18000: 4407.66, 24000: 4543.88, 36000: 8228.53}
+  por_faixa_de_marca:             # mediana inverter (frio e Q/F juntos)
+    premium_daikin_fujitsu: {9000: 3278, 12000: 3624, 18000: 4931, 24000: 5956}
+    a_lg_samsung_hitachi_trane: {9000: 2693, 12000: 2999, 18000: 4298, 24000: 5251}
+    b_midea_springer_carrier_gree_elgin_electrolux: {9000: 2190, 12000: 2516, 18000: 3676, 24000: 4797}
+    c_tcl_philco_agratto_eos_hiobrap2_britania_vix: {9000: 2070, 12000: 2328, 18000: 3296, 24000: 4114}
+  confianca: "A"
+  criterio: "Mediana de WebContinental, Frigelar, Friopeças, Poloar e Climario (20/10/2026); a mediana por loja varia 10–20 %. Quente/frio custa +11 a +26 %; premium +45 a 58 % sobre a faixa C. R-32 no nome: −6 a +5 % (sem efeito). On/off quase sumiu do varejo"
+
+cassete_inverter:
+  so_frio_mediana: {12000: 5138, 18000: 6417, 24000: 7648, 36000: 11000, 48000: 13469, 55000: 14612, 60000: 13037}
+  quente_frio_mediana: {12000: 5618, 18000: 8340, 24000: 9613, 36000: 14038, 48000: 15645, 55000: 18128}
+  sinapi_sp_on_off_4vias: {18000: 5133.15, 24000: 6361.80, 36000: 9453.49, 48000: 9799.90, 60000: 11246.09}
+  siurb_inverter: {18000: 7575.02, 24000: 8491.89, 36000: 10857.61, 48000: 12302.10}
+  confianca: "A"
+
+piso_teto_inverter:
+  so_frio_mediana: {24000: 5618, 30000: 8492, 36000: 8165, 48000: 10389, 55000: 9821, 60000: 11300}
+  quente_frio_mediana: {24000: 6007, 30000: 9041, 36000: 10433, 48000: 11724}
+  sinapi_sp_inverter: {24000: 9388.20, 36000: 10606.67, 48000: 14578.08}
+  confianca: "A (36k/48k); B (24k/30k)"
+  sinapi_sp_quente_frio: {24000: 5077.67, codigo: 39826, sc: 6023.17}
+  alerta: "SINAPI de piso-teto inverter CICLO FRIO (42416–42421) fica 30–80 % ACIMA do varejo; o quente/frio 24k (39826) fica 15 % ABAIXO; hi-wall SINAPI fica abaixo — quem adota SINAPI cego erra nos dois sentidos"
+
+dutado_built_in: {confianca: C, obs: "n ≤ 3 por capacidade: Daikin inverter Q/F 31k R$ 16.177, 35k R$ 20.463, 46k R$ 23.509; Carrier on/off 48k R$ 9.610. Cotar"}
+
+multi_split_condensadora_com_kit:  # condensadora + evaporadoras hi-wall do anúncio, inverter Q/F
+  mediana: {18000: 8229, 24000: 13664, 30000: 15784, 36000: 15958, 42000: 18005, 48000: 23908}
+  confianca: "A"
+  criterio: "Preço depende da quantidade e do tipo de evaporadora do kit (Daikin com cassete chega a R$ 24–60 mil): comparar kit com kit"
+
+multi_split_reforma_residencial_sp:   # Obra G 2703/2603, Cidade Exemplo-SP, 21/10/2026 (tasks/cotar-climatizacao.md)
+  kit_lg_r32_48k_5_internas: {preco: "25.000–35.000", unid: kit, confianca: B, fonte: "pesquisa R1 §5 (varejo)", obs: "varia com o tipo das internas (cassete encarece); multi quase nunca é vendido avulso"}
+  evaporadora_hiwall_7_9k_de_multi: {preco: "1.000–1.500", unid: un, confianca: A, fonte: "operador, mesma praça (topo da hierarquia R31.31)", obs: "só a unidade INTERNA. A mediana de split_hiwall_inverter inclui a condensadora e NÃO serve para item adicional numa multi"}
+  instalacao_evaporadora_adicional_na_multi: {preco: "1.500–3.000", unid: un, confianca: A, fonte: "operador", escopo: "≈ 15 m de rede, dreno, caixa de passagem, painel de temperatura e testes, executados junto com o resto da obra"}
+  split_avulso_9k_r32_qf: {preco: "2.556–4.063", unid: "conjunto", confianca: B, obs: "Samsung AR60H09C1AW 2.556–3.332; Daikin FTHC09T5VL/RHC09T5VL 3.382–4.063 (pesquisa R4 §11)"}
+  armadilha: "Na 1ª emissão do estudo da adega a opção 'evaporadora a mais na multi' saiu R$ 3,5–7,5 mil (equipamento 1,5–2,5 + instalação 2–5); o operador corrigiu para R$ 2,5–4,5 mil. Item ADICIONAL a um sistema que já será instalado não se precifica como sistema isolado (R35.14)"
+
+climatizador_adega_dedicado:          # kit split de adega, sem instalação, 21/10/2026
+  duca_v_temperatura: {preco: "6.554–10.050", faixa: "600–1.750 kcal/h", unid: kit, confianca: B, obs: "Pix. Fluido não declarado no texto (a URL diz R22, a foto R-134a): confirmar por escrito"}
+  duca_v_temperatura_umidade: {preco: "9.176–12.672", unid: kit, confianca: B}
+  tectermica: {preco: "14.009 (4 m³) · 15.290 (8 m³) · 20.358 (8 m³ com umidade)", unid: kit, confianca: B}
+  instalacao: {preco: sem_preco, obs: "nenhuma loja publica. Rede frigorífica com brasagem, vácuo e carga (Tectermica: até 8 m, sem desnível), 2 pontos de força, dreno, adega isolada e vidro insulado"}
+  painel: {mt512e_temperatura: 119.90, mt530e_temperatura_umidade: "879,90–1.076,40", fabricante: "Full Gauge", confianca: B}
+  dimensionamento: "pelo VOLUME e pelo isolamento da adega fechada (nicho de 2–8 m³ pede ≈ 190–880 W úteis); split de conforto de 7k fica 3 a 10 vezes superdimensionado e não desce abaixo de 16–18 °C"
+
+vrf:
+  fornecido_instalado_r_hp: {mediana: 4206, p25: 3898, p75: 5128, faixa: "3.214–6.726", confianca: B, fonte: "1 pregão de retrofit (TJPA, jul/2025, 20 sistemas de 12/24/36 HP); escopo não verificado"}
+  instalacao_evaporadora_7_5_24k: {preco: 976.67, unid: un, confianca: B, fonte: "PR jun/2026, credenciada LG; inclui dreno, infra elétrica e acabamento"}
+  instalacao_evaporadora_36_54k: {preco: 1300.00, unid: un, confianca: B}
+  derivador_refnet: {preco: 224.80, unid: un, confianca: C, obs: "Midea/JCM, sem estoque"}
+  condensadora_r_hp_equipamento: sem_preco
+  evaporadora_por_tipo: sem_preco
+  alerta: "HP de VRF é nominal de cada fabricante (não é 1 TR): converter pela capacidade em kW da tabela. Para orçamento, só cotação de fabricante ou distribuidor"
+
+chiller_e_splitao:
+  chiller_fornecido_instalado_r_tr: {faixa: "4.928–5.905", n: 2, confianca: C, fonte: "Compras públicas SP ago/2025 (2 × 40 TR) e RJ nov/2025 (120 + 100 TR)"}
+  splitao_equipamento_sp: {10: 22019, 15: 28416, 20: 41343, unid: "R$ por TR nominal 10/15/20", sinapi: [39577, 39578, 39579], confianca: A}
+  splitao_fornecido_instalado_sp: {10: 23039.73, 15: 29439.81, 20: 42388.76, sinapi: [103277, 103278, 107237], confianca: A}
+  sistema_agua_gelada_completo: sem_preco
+
+exaustores_ventiladores:
+  exaustor_banheiro_axial_100_150mm: {preco: 264.48, n: 17, faixa: "132,99–462,43", confianca: A, obs: "Ventokit, Ventisol EXB, Tramontina BA, Venti Delta, Liege"}
+  exaustor_banheiro_premium: {preco: "560,90–635,99", n: 3, confianca: B, obs: "Ventokit C280, High Class M160, Mini 125 com sensor"}
+  exaustor_inline: sem_preco
+  axial_monofasico_25_50cm: {preco: "210–540", confianca: A, obs: "ex.: Ventisol 440 30 cm 768 m³/h R$ 481,83"}
+  axial_trifasico_40_60cm: {preco: "1.292–2.436", n: 6, confianca: B}
+  ventilador_garagem_por_vazao: sem_preco
+
+# =============================================================================
+# 7. DUTOS E DIFUSÃO DE AR
+# =============================================================================
+chapa_galvanizada_r_kg:           # SINAPI 09/2026; só matéria-prima
+  sp: {"#26 (0,50 mm; 4,00 kg/m²)": 12.08, "#24 (0,64; 5,12)": 11.58, "#22 (0,80; 6,40)": 11.51, "#20 (0,95; 7,60)": 10.63, "#18 (1,25; 10,0)": 11.04, "#16 (1,55; 12,4)": 11.53}
+  sc: {"#26": 12.88, "#24": 12.34, "#22": 12.27, "#20": 11.33, "#18": 11.77, "#16": 12.29}
+  sinapi_codigos: {"#26": 11051, "#24": 43106, "#22": 11049, "#20": 43668, "#18": 11046, "#16": 11027}
+  so_chapa_r_m2_duto: {"#26": 48, "#24": 59, "#22": 74, "#20": 81, "#18": 110}   # cálculo, C — sem perda, reforço, flange, vedação, suporte, MO
+  duto_fabricado_instalado_parcial_sinapi_sp_r_m2:   # PISO, não teto: soma do que tem preço (chapa com perda, MO de fabricação e instalação, suporte 96560 R$ 39,86/m², parafuso, fita); faltam canto TDC #18, silicone e máquinas
+    sem_isolamento: {"#26": 228.03, "#24": 199.18, "#22": 202.29}
+    sem_isolamento_sc: {"#26": 230.83, "#24": 203.97, "#22": 208.92}
+    com_manta_colada_pe_5mm: {"#26": 371.64, "#24": 332.13, "#22": 325.86}
+    confianca: C
+    obs: "As composições SINAPI de duto AF_03/2024 existem mas estão 'sem custo'. Para orçamento real, cotar com fabricante de dutos"
+  duto_pir_pur: sem_preco
+  confianca: "A (chapa); C (R$/m² de chapa)"
+
+dutos_flexiveis_e_isolamento:
+  flexivel_aluminio_sem_isolamento: {100: "18,90–23,46", 150: 27.90, 200: "39,29–39,90", unid: "R$/m por Ø mm", confianca: C, obs: "exaustão/renovação"}
+  flexivel_isolado_insuflamento: sem_preco
+  la_vidro_aluminizada_38mm: {preco: 27.60, unid: m², n: 1, confianca: C, obs: "Isover Isoflex 4+, rolo 1,20 × 25 m"}
+  painel_la_vidro_sinapi: {"PSI 20 25 mm": {sp: 27.18, sc: 22.96}, "PSI 20 50 mm": {sp: 61.18, sc: 51.69}, "PSI 40 25 mm": {sp: 47.50, sc: 40.13}, "PSI 40 50 mm": {sp: 100.26, sc: 84.71}, unid: m², sinapi: [3412, 3413, 39744, 39745], confianca: A}
+
+grelhas_difusores_trox:           # Frigelar, 20/10/2026, n = 1 por tamanho → confiança C
+  grelha_aletas_fixas: {"165x165": 78.11, "225x225": 99.04, "325x325": 191.38}
+  grelha_aletas_moveis_com_registro: {"225": 185.39, "325": 285.93}
+  grelha_indevassavel: {"225": 185.24, "325": 278.65}
+  difusor_multivias_249x249_t3: {sem_registro: 168.78, com_registro: 303.33}
+  veneziana_com_tela: {"147x147": 71.21, "197x197": 91.52}
+  damper_corta_fogo: sem_preco
+  damper_regulagem: {sem_preco_material: true, mo_sinapi_sp: 202.52, composicao: 103285}
+  armadilha: "Nos demais e-commerces 'grelha' é de ralo e 'veneziana' é de esquadria: não confundir"
+
+# =============================================================================
+# 8. FLUIDO REFRIGERANTE E NITROGÊNIO (R$/kg)
+# =============================================================================
+fluidos:
+  r410a_cilindro_11_3kg: {preco: 90.63, n: 8, faixa: "71,68–148,75", confianca: A}
+  r410a_lata_650_750g: {preco: 129.00, n: 6, confianca: A}
+  r32_cilindro_3kg: {preco: 119.44, n: 4, faixa: "99,63–139,97", confianca: B}
+  r32_lata_650_700g: {preco: "154–177", n: 2, confianca: C}
+  r32_cilindro_7_9kg: sem_preco
+  nitrogenio: sem_preco
+  criterio: "R-32 sai mais caro por kg porque só é vendido em embalagem pequena. Carga adicional = g/m do manual × metros além do trecho pré-carregado"
+
+# =============================================================================
+# 9. MÃO DE OBRA E SERVIÇOS
+# =============================================================================
+mao_de_obra_sinapi:               # 09/2026; dupla mecânico + ajudante: SP R$ 78,39/h, SC R$ 77,80/h
+  mecanico_refrigeracao_h: {sp: 44.82, sc: 48.23, sinapi: 100308}
+  ajudante_especializado_h: {sp: 33.57, sc: 29.57, sinapi: 88243}
+  composicoes_mo_sp:
+    hiwall_9_12k: {h_dupla: 2.5324, sp: 198.52, sc: 197.02, cod: "103244/103247"}
+    hiwall_18k: {h_dupla: 2.6625, sp: 208.71, cod: 103250}
+    hiwall_24k: {h_dupla: 2.7104, sp: 212.47, cod: 103253}
+    split_duto_18k: {h_dupla: 2.6886, sp: 210.76, cod: 103279}
+    piso_teto_18_36_48k: {sp: "306,00 / 334,18 / 342,43", cod: "103256/103261/103263–65", obs: "guindaste a partir de 48k"}
+    cassete_18_36_60k: {sp: "304,45 / 367,26 / 373,76", cod: "103268/103272/103276"}
+    vacuo_linha: {h_dupla: 2.179, sp: 170.80, cod: 107239}
+    teste_estanqueidade_n2: {h_dupla: 1.5762, sp: 123.56, cod: 107238, obs: "+ 0,5 cilindro de N2 sem preço"}
+    limpeza_linha: {h_dupla: 2.9053, sp: 227.75, cod: 107240}
+    carga_fluido_ate_24k: {sp: 5.68, unid: "R$/m", cod: 107241, obs: "SÓ MO por metro; o gás não está incluído"}
+  alerta: >
+    Nenhuma composição SINAPI de split inclui linha frigorígena, isolamento, dreno, cabo PP ou ponto elétrico: a 103247
+    "fornecimento e instalação" é equipamento + fixação + 2,5 h de dupla. Somar as composições de linha (97327–97330, uma por
+    tubo), de dreno (89865 e conexões), de caixa de passagem e de elétrica — ou o material das seções 1 a 5 + MO.
+
+instalacao_split_referencias:     # R$/un
+  siurb_jul26_com_rede_e_dreno_ate_5m: {"9-12k": 679.39, "18-36k": 763.69, "cassete 18-24k": 1002.84, "cassete 36-48k": 1125.21, "piso-teto 18-24k": 1178.06, "piso-teto 36-48k": 1173.75, confianca: A}
+  varejo_b2c_ate_3m: {"9-12k": "1.115–1.199", "18-24k": "1.347–1.399", "30-36k": "1.449–1.487", confianca: B, obs: "WebInstala e Agyx: incluem cobre, PP e mangueira até 3 m; excluem ponto elétrico, dreno e embutimento"}
+  compras_publicas_sp_mediana: {9000: 849, 12000: 756, 18000: 640, 24000: 785, 30000: 860, 36000: 940, confianca: B, obs: "escopo misto"}
+  compras_publicas_sc_mediana: {9000: 329, 12000: 356, 18000: 315, 24000: 426, confianca: B, obs: "maioria só MO"}
+  instalacao_em_infra_existente: {preco: "300–550", unid: ponto, confianca: C}
+  infra_civil_por_ponto: {preco: "350–750", unid: ponto, confianca: C, obs: "elétrica + dreno embutidos, antes de gesso e pintura"}
+  metro_adicional_de_rede: {"≤ 9k": "100–105", "10-12k": 110, "13-18k": 120, "19-24k": "80–150", "25-36k": "80–180", "37-48k": "213–220", "> 48k": "220–250", unid: "R$/m", confianca: B, fonte: "UFSM/RS mar/2026 (outra praça)"}
+  armadilha: "Pacote B2C 'até 3 m' já traz cobre, PP e mangueira: em prédio com infra seca pronta, cobrar só instalação em infra existente — somar os dois conta o material duas vezes"
+
+material_ponto_espera_12k_5m:     # cálculo, C — medianas desta base
+  itens: {cobre_1_4: 115.45, cobre_3_8: 209.65, isolamento_19mm: 139.35, pp_4x1_5_6m: 57.00, pvc25_5m: 26.85, caixa_espera: 12.38, fita_pvc: 6.96}
+  total_material: 568
+  nao_inclui: "conexões de dreno, suportação, eletroduto e mão de obra"
+
+manutencao_pmoc:
+  preventiva_trimestral_pmoc_por_split: {preco: 250, unid: visita, n: 21, faixa: "130–275", confianca: B, fonte: "Florianópolis fev/2026", equivale: "≈ R$ 83/mês por equipamento"}
+  preventiva_por_faixa_salto_sp: {"9-12k": 180.00, "18-24k": 196.67, "30-36k": 229.67, unid: execucao, confianca: B}
+  elaboracao_pmoc: {preco: "566–1.260", confianca: C, obs: "unidade de cobrança ambígua"}
+  pmoc_por_tr: sem_preco
+  tab_teste_ajuste_balanceamento: sem_preco
+
+# =============================================================================
+# 10. ÍNDICES GLOBAIS — ORDEM DE GRANDEZA (nunca usar como orçamento)
+# =============================================================================
+indices_globais:
+  split_hiwall_equipamento_r_tr: "2.230–2.890 (cálculo, C)"
+  split_equipamento_mais_instalacao_ate_5m_r_tr: "≈ 2.600–3.800 (12k ≈ 3.200/TR) (cálculo, C)"
+  vrf_fornecido_instalado_r_hp: "3.900–5.100 (p25–p75, compras públicas PA 2025; B/C)"
+  chiller_central_r_tr: "4.900–5.900 (n = 2, C)"
+  r_m2_climatizado: "sem fonte — montar como R$/TR × densidade de carga do projeto; BTU/m² é regra de bolso, não norma"

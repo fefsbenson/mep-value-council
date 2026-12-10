@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatorio de Engenharia de Valor - {{project_name}}</title>
+  <style>
+    /* ================================================================
+       MEP VALUE COUNCIL - CORPORATE DESIGN SYSTEM
+       Based on: Tecnnika Design System (elevated to corporate level)
+       ================================================================ */
+
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    :root {
+      /* Primary */
+      --navy: #1E3A5F;
+      --steel-blue: #3E6B9E;
+      --sky: #5B9BD5;
+      /* Accent */
+      --gold: #C8982A;
+      --gold-light: #E8C85A;
+      /* Neutral */
+      --white: #FFFFFF;
+      --gray-50: #F8FAFC;
+      --gray-100: #F1F5F9;
+      --gray-200: #E2E8F0;
+      --gray-300: #CBD5E1;
+      --gray-400: #94A3B8;
+      --gray-500: #64748B;
+      --gray-700: #334155;
+      --gray-800: #1E293B;
+      --gray-900: #0F172A;
+      /* Semantic */
+      --success: #16A34A;
+      --success-bg: #F0FDF4;
+      --warning: #CA8A04;
+      --warning-bg: #FEFCE8;
+      --error: #DC2626;
+      --error-bg: #FEF2F2;
+      --info: #2563EB;
+      --info-bg: #EFF6FF;
+      /* Discipline Colors */
+      --electrical: #F59E0B;
+      --spda: #8B5CF6;
+      --hydraulic: #3B82F6;
+      --hydrosanitary: #06B6D4;
+      --fire: #EF4444;
+      --special: #10B981;
+      --ev-mobility: #D97706;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--gray-800);
+      background: var(--white);
+    }
+
+    /* COVER / HERO */
+    .report-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--steel-blue) 50%, var(--sky) 100%);
+      color: var(--white);
+      padding: 4rem 3rem;
+      text-align: center;
+      page-break-after: always;
+    }
+    .report-hero h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+    .report-hero .subtitle {
+      font-size: 1.25rem;
+      font-weight: 300;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+    }
+    .report-hero .project-name {
+      font-size: 1.75rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .report-hero .project-meta {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    .report-hero .date-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      padding: 0.5rem 1.5rem;
+      border-radius: 2rem;
+      margin-top: 2rem;
+      font-weight: 500;
+    }
+
+    /* CONTAINER */
+    .container { max-width: 1000px; margin: 0 auto; padding: 2rem 3rem; }
+
+    /* SECTION HEADERS */
+    .section-header {
+      background: linear-gradient(90deg, var(--navy) 0%, var(--steel-blue) 100%);
+      color: var(--white);
+      padding: 1rem 1.5rem;
+      border-radius: 0.5rem;
+      margin: 2.5rem 0 1.5rem 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    /* EXECUTIVE SUMMARY DASHBOARD */
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .dashboard-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(30,58,95,0.06);
+    }
+    .dashboard-card .metric {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .dashboard-card .metric.positive { color: var(--success); }
+    .dashboard-card .metric.attention { color: var(--warning); }
+    .dashboard-card .label {
+      font-size: 0.8rem;
+      color: var(--gray-500);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 0.25rem;
+    }
+
+    /* DISCIPLINE BADGE */
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 0.25rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .badge-electrical { background: #FEF3C7; color: #92400E; border: 1px solid var(--electrical); }
+    .badge-spda { background: #EDE9FE; color: #5B21B6; border: 1px solid var(--spda); }
+    .badge-hydraulic { background: #DBEAFE; color: #1E40AF; border: 1px solid var(--hydraulic); }
+    .badge-hydrosanitary { background: #CFFAFE; color: #155E75; border: 1px solid var(--hydrosanitary); }
+    .badge-fire { background: #FEE2E2; color: #991B1B; border: 1px solid var(--fire); }
+    .badge-special { background: #D1FAE5; color: #065F46; border: 1px solid var(--special); }
+    .badge-ev-mobility { background: #FEF3C7; color: #78350F; border: 1px solid #D97706; }
+
+    /* PRIORITY */
+    .priority-alta { color: var(--error); font-weight: 700; }
+    .priority-media { color: var(--warning); font-weight: 600; }
+    .priority-baixa { color: var(--info); font-weight: 500; }
+
+    /* REENGINEERING CARD */
+    .re-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 0.75rem;
+      margin: 1.5rem 0;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(30,58,95,0.06);
+      page-break-inside: avoid;
+    }
+    .re-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--gray-200);
+      background: var(--gray-50);
+    }
+    .re-card-header h3 { font-size: 1rem; color: var(--navy); }
+    .re-card-body { padding: 1.5rem; }
+    .re-card-body h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gray-500);
+      margin: 1.25rem 0 0.5rem 0;
+    }
+    .re-card-body h4:first-child { margin-top: 0; }
+
+    /* TABLES */
+    table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; }
+    thead th {
+      background: var(--navy);
+      color: var(--white);
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    tbody td {
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid var(--gray-200);
+      font-size: 0.875rem;
+    }
+    tbody tr:nth-child(even) { background: var(--gray-50); }
+    .text-right { text-align: right; }
+    .total-row { font-weight: 700; background: var(--gray-100) !important; }
+
+    /* REDUCTION INDICATOR */
+    .reduction {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 0.25rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .reduction.positive { background: var(--success-bg); color: var(--success); }
+    .reduction.neutral { background: var(--warning-bg); color: var(--warning); }
+
+    /* ATTENTION/BLINDSPOT BOXES */
+    .attention-box {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--warning);
+      padding: 0.75rem 1rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 0.5rem 0;
+      font-size: 0.875rem;
+    }
+    .blindspot-box {
+      background: var(--error-bg);
+      border-left: 4px solid var(--error);
+      padding: 0.75rem 1rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 0.5rem 0;
+      font-size: 0.875rem;
+    }
+    .insight-box {
+      background: var(--info-bg);
+      border-left: 4px solid var(--info);
+      padding: 0.75rem 1rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 0.5rem 0;
+      font-size: 0.875rem;
+    }
+
+    /* FOOTER */
+    .report-footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--gray-400);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--gray-200);
+      margin-top: 3rem;
+    }
+
+    /* PRINT */
+    @media print {
+      body { font-size: 10pt; }
+      .report-hero { padding: 2cm 1.5cm; }
+      .container { padding: 1cm 1.5cm; }
+      .no-print { display: none; }
+      .re-card { break-inside: avoid; }
+      .section-header { break-after: avoid; }
+      @page {
+        size: A4;
+        margin: 15mm 20mm;
+        @bottom-left { content: "MEP Value Engineering Council"; font-size: 8pt; }
+        @bottom-center { content: "CONFIDENCIAL"; font-size: 8pt; }
+        @bottom-right { content: "Pagina " counter(page) " de " counter(pages); font-size: 8pt; }
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       SECTION 1: COVER
+       ============================================================ -->
+  <div class="report-hero">
+    <h1>Relatorio de Engenharia de Valor</h1>
+    <p class="subtitle">Analise Critica de Projetos de Instalacoes Prediais</p>
+    <p class="project-name">{{project_name}}</p>
+    <p class="project-meta">{{client}} | {{location}}</p>
+    <div class="date-badge">{{date}}</div>
+  </div>
+
+  <div class="container">
+
+    <!-- ============================================================
+         SECTION 2: EXECUTIVE SUMMARY
+         ============================================================ -->
+    <div class="section-header">Sumario Executivo</div>
+
+    <div class="dashboard">
+      <div class="dashboard-card">
+        <div class="metric">{{reengineering_count}}</div>
+        <div class="label">Total Reengenharias</div>
+      </div>
+      <div class="dashboard-card">
+        <div class="metric positive">R$ {{total_reduction}}</div>
+        <div class="label">Reducao Estimada Total</div>
+      </div>
+      <div class="dashboard-card">
+        <div class="metric positive">{{reduction_percentage}}%</div>
+        <div class="label">Reducao sobre Orcamento</div>
+      </div>
+      <div class="dashboard-card">
+        <div class="metric">{{disciplines_count}}/7</div>
+        <div class="label">Disciplinas Analisadas</div>
+      </div>
+      <div class="dashboard-card">
+        <div class="metric attention">{{attention_count}}</div>
+        <div class="label">Pontos de Atencao</div>
+      </div>
+      <div class="dashboard-card">
+        <div class="metric attention">{{blindspot_count}}</div>
+        <div class="label">Blindspots Detectados</div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         SECTION 3: PROJECT DATA
+         ============================================================ -->
+    <div class="section-header">Dados do Projeto</div>
+
+    <!-- {{project_data_table}} -->
+
+    <!-- ============================================================
+         SECTION 4: MASTER PROJECT LIST
+         ============================================================ -->
+    <div class="section-header">Lista Mestra de Projetos Analisados</div>
+
+    <!-- {{master_project_list_table}} -->
+
+    <!-- ============================================================
+         SECTION 5: REENGINEERING ITEMS (per discipline)
+         ============================================================ -->
+    <div class="section-header">Propostas de Reengenharia</div>
+
+    <!-- {{#each disciplines}} -->
+    <!-- <h3 style="margin: 1.5rem 0 0.75rem;"><span class="badge badge-{{id}}">{{name}}</span></h3> -->
+
+    <!-- {{#each reengineerings}} -->
+    <div class="re-card">
+      <div class="re-card-header">
+        <h3>RE-{{id}}: {{title}}</h3>
+        <div>
+          <span class="badge badge-{{discipline}}">{{discipline_name}}</span>
+          <span class="priority-{{priority_lower}}">{{priority}}</span>
+        </div>
+      </div>
+      <div class="re-card-body">
+        <h4>Estado Atual</h4>
+        <p>{{current_state}}</p>
+
+        <h4>Proposta de Valor</h4>
+        <p>{{proposal}}</p>
+
+        <h4>Embasamento Normativo</h4>
+        <p>{{normative_basis}}</p>
+
+        <h4>Impacto Financeiro</h4>
+        <!-- {{financial_table}} -->
+        <p><span class="reduction positive">Reducao: R$ {{reduction}} ({{reduction_pct}}%)</span></p>
+
+        <h4>Pontos de Atencao</h4>
+        <!-- {{#each attention_points}} -->
+        <div class="attention-box">{{this}}</div>
+        <!-- {{/each}} -->
+
+        <h4>Blindspots</h4>
+        <!-- {{#each blindspots}} -->
+        <div class="blindspot-box">{{this}}</div>
+        <!-- {{/each}} -->
+      </div>
+    </div>
+    <!-- {{/each}} -->
+    <!-- {{/each}} -->
+
+    <!-- ============================================================
+         SECTION 6: FINANCIAL CONSOLIDATION
+         ============================================================ -->
+    <div class="section-header">Consolidacao Financeira</div>
+
+    <!-- {{financial_consolidation_table}} -->
+
+    <!-- ============================================================
+         SECTION 7: NORMS AUDIT SUMMARY
+         ============================================================ -->
+    <div class="section-header">Auditoria Normativa</div>
+
+    <!-- {{norms_audit_summary_table}} -->
+
+    <!-- ============================================================
+         SECTION 8: INSIGHTS & OBSERVATIONS
+         ============================================================ -->
+    <div class="section-header">Insights e Observacoes</div>
+
+    <!-- {{#each insights}} -->
+    <div class="insight-box">{{this}}</div>
+    <!-- {{/each}} -->
+
+    <!-- ============================================================
+         SECTION 9: NEXT STEPS
+         ============================================================ -->
+    <div class="section-header">Proximos Passos Recomendados</div>
+
+    <!-- {{next_steps_list}} -->
+
+    <!-- ============================================================
+         SECTION 10: COUNCIL SIGNATURE
+         ============================================================ -->
+    <div class="report-footer">
+      <p><strong>MEP Value Engineering Council</strong></p>
+      <p>Conselho de Especialistas em Instalacoes Prediais</p>
+      <p>Engenharia de Valor | Analise Critica | Reengenharia</p>
+      <p style="margin-top: 1rem;">Documento gerado em {{date}} | Versao {{report_version}}</p>
+      <p>CONFIDENCIAL - Uso restrito ao destinatario</p>
+    </div>
+
+  </div>
+
+</body>
+</html>

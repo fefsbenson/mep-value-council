@@ -1,0 +1,609 @@
+# Configuração do Obra P2 R01 para o gerador único da análise crítica (scripts/motor/cartoes/gerar.py).
+# Extraída da implementação da obra (reports/analise-unica-r00: meta.py, textos.py, fontes/listas.py e o contrato.html
+# da R01) pelo extrator da prova da fase D (30/11/2026). Marcadores na prosa: {plural:VAR:um:varios}, {secao:Título},
+# {classes}; VAR = n_itens, n_nl, n_pr, n_bloqueia. Caminhos relativos à raiz da squad.
+obra: Obra P2
+documento:
+  codigo: TNK-202611-096
+  revisao: R01
+  emissao: 26/11/2026
+  nome_pdf: TNK-202611-096 - Obra P2 - Análise Crítica de Projeto e do Levantamento - Documento Único - R01
+  titulo_html: Análise Crítica de Projeto e do Levantamento
+  meta:
+    code: TNK-202611-096
+    subtitle_running: Análise Crítica de Projeto e do Levantamento · Obra P2
+    out_name: TNK-202611-096 - Obra P2 - Análise Crítica de Projeto e do Levantamento - Documento Único - R01
+    cover:
+      badges:
+      - RELATÓRIO TÉCNICO
+      - DOCUMENTO ÚNICO DE PENDÊNCIAS
+      title:
+      - Análise Crítica de Projeto
+      - e do Levantamento
+      subtitle: >-
+        Pendências de projeto, divergências, premissas e estimativas do levantamento de quantitativos, cada uma com a evidência do projeto,
+        o efeito nas quantidades e a entrega que a encerra
+      empreendimento: Obra P2 — Indaiatuba/SP
+      emp_lines:
+      - Estrada Municipal (Estr. do Mirim) e Rua C. Seleguim — Indaiatuba/SP
+      - Incorporação Construtora Z2 / RDZ · Gerenciamento de projetos Construtora I
+      - 8 torres · 480 apartamentos · áreas comuns e infraestrutura urbana
+      kv:
+      - - RELATÓRIO
+        - TNK-202611-096
+      - - EMISSÃO
+        - 26/11/2026
+      - - REVISÃO
+        - R01
+      - - ELABORADO POR
+        - operador S. Rosa
+      sobre_titulo: Sobre este Relatório
+      sobre: >-
+        Documento único que reúne a análise crítica dos projetos de instalações do Obra P2 e a análise do levantamento de
+        quantitativos. Cada pendência aparece uma só vez, com a evidência na prancha, o efeito nas quantidades e o que deve ser entregue
+        para encerrá-la.
+    signatures:
+    - papel: Responsável técnico
+      nome: Responsável Técnico (exemplo)
+      cargo: Eng. Eletricista — CREA-SP 5070833518
+    sig_footer:
+    - Análise Crítica de Projeto e do Levantamento — Documento Único de Pendências
+    - Obra P2 — Indaiatuba/SP
+    - 26 de novembro de 2026
+    logo_tk_src: skill:ASSETS/tecnnika_logo_branco.png
+    logo_rm_src: __none__
+    assets_dir: skill:ASSETS
+  metadados_pdf:
+    author: Tecnnika Sistemas Prediais
+    subject: Análise Crítica de Projeto e do Levantamento
+fotos_pdf:
+  largura_max: 1500
+  largura_grade: 1100
+  qualidade: 62
+  proporcao_larga: 1.45
+enxugar:
+  dpi: 170
+  qualidade: 66
+classes:
+  bloqueia:
+    rotulo: Bloqueia
+    coluna: Bloqueia
+    metrica: Bloqueiam
+    um: bloqueia o levantamento do trecho
+    varios: bloqueiam o levantamento do trecho
+  imprecisao:
+    rotulo: Imprecisão
+    coluna: Imprecisão
+    metrica: Imprecisão
+    um: deixa a quantidade sujeita a revisão
+    varios: deixam a quantidade sujeita a revisão
+  confirmacao:
+    rotulo: Confirmação
+    coluna: Confirmação
+    metrica: Confirmação
+    um: depende de confirmação
+    varios: dependem de confirmação
+  sem_efeito:
+    rotulo: Sem efeito na quantidade
+    coluna: Sem efeito
+    metrica: Sem efeito
+    um: não muda as quantidades, mas deve ser corrigido no projeto
+    varios: não mudam as quantidades, mas devem ser corrigidos no projeto
+secoes:
+- chave: ELE
+  titulo: Elétrica, Telecom e SPDA
+  disciplina: Elétrica, Telecom e SPDA
+  introducao: >-
+    Folhas ausentes das áreas comuns, quadros sem diagrama, prumadas e barramento blindado, cabo do shaft aberto e descidas do SPDA.
+- chave: HID
+  titulo: Hidráulica
+  disciplina: Hidráulica
+  introducao: 'Água fria: classe de pressão da rede de recalque enterrada.'
+- chave: PCI
+  titulo: Hidrantes e Gás
+  disciplina: Hidrantes e Gás
+  introducao: >-
+    Rede de hidrantes das torres e da implantação e rede de gás natural, dos abrigos às esperas dos medidores e aos pontos de consumo.
+- chave: CLI
+  titulo: Climatização
+  disciplina: Climatização
+  introducao: Linhas frigorígenas, isolamento e equipamentos dos apartamentos e das áreas comuns e exaustão dos banhos.
+- chave: URB
+  titulo: Infraestrutura Urbana
+  disciplina: Infraestrutura Urbana
+  introducao: Subadutora de água, ramal predial, estação elevatória de esgoto e linha de recalque.
+- chave: GER
+  titulo: Compatibilização e Documentação
+  disciplina: Compatibilização
+  introducao: Assuntos que envolvem mais de uma disciplina e a situação dos documentos do projeto executivo.
+estrutura:
+- tipo: resumo
+  titulo: Resumo Executivo
+  pergunta: >-
+    O que falta definir nos projetos de instalações do Obra P2, o que o levantamento adotou no lugar e quanto isso pode mudar
+    as quantidades?
+  paragrafos:
+  - >-
+    <p>Este documento reúne, num só lugar, a análise crítica dos projetos de instalações do Obra P2 e o que o <strong>levantamento
+    de quantitativos</strong> encontrou ao medir e contar, prancha a prancha, os projetos executivos recebidos: elétrica, telecomunicações
+    e SPDA, hidráulica (água fria, esgoto, pluvial e piscinas), hidrantes e gás, climatização e infraestrutura urbana. Os conjuntos
+    de projetos analisados estão na tabela abaixo.</p>
+  - >-
+    <p>São <strong>{plural:n_itens:item:itens}</strong>: só o que é falha ou lacuna do projeto, com efeito no material ou na execução,
+    e que pede resposta do projetista; o que o levantamento resolveu lendo planta, legenda e detalhes, ou adotando uma premissa, está
+    nas considerações de cada planilha. Os assuntos que apareciam em mais de uma disciplina foram reunidos num só item, citando todas
+    as pranchas. Cada item diz o efeito sobre as quantidades: {classes}. O documento traz ainda {plural:n_nl:item não levantado:itens
+    não levantados} por falta de informação (seção {secao:Itens Não Levantados por Falta de Informação}) e {plural:n_pr:premissa adotada:premissas
+    adotadas} que dependem de confirmação (seção {secao:Premissas Adotadas no Levantamento}).</p>
+  projetos:
+    cabecalho:
+    - Disciplina
+    - Projetista (carimbo)
+    - Documentos
+    - Revisões
+    larguras: 0.27,0.35,0.12,0.26
+    linhas:
+    - - Hidrossanitário e incêndio
+      - Kit Projeto e Coordenação Ltda. (Engª Alice S. Kitauchi)
+      - '27'
+      - R00 a R02
+    - - Elétrica, telecomunicações e SPDA
+      - Kit Projeto e Coordenação Ltda. (Engº Alvaro Aiorfe)
+      - '9'
+      - R00
+    - - Climatização
+      - L21 Engenharia Ltda. (Leander M. Romão)
+      - '9'
+      - R00 e R01
+    - - Gás
+      - HVM Projetos Industriais (Engº Hissamu Namikawa)
+      - '4'
+      - R00 e R01
+    - - Infraestrutura urbana (subadutora e estação elevatória)
+      - EProjetista H (exemplo)
+      - '6'
+      - R00 e R01, com memorial e ART
+    - - Drenagem e Elevadores
+      - Sem projeto executivo
+      - —
+      - 'Drenagem: só o projeto legal da caixa de retenção; elevadores: só o cálculo de tráfego'
+  destrava:
+    titulo: 1.1 O que destrava a maior parte
+    bloqueios: >-
+      <p>{plural:n_bloqueia:item bloqueia:itens bloqueiam} o levantamento de um trecho, porque sem a informação não há base de medição:
+      as plantas elétricas internas dos anexos, das áreas de lazer e do castelo d'água (AC-ELE-01), citadas na implantação e fora do
+      conjunto recebido. É a maior parte da instalação elétrica das áreas comuns.</p>
+    estimados: >-
+      <p>Outros trechos sem projeto completo foram estimados e incluídos no total, com a premissa registrada: barramento, medição por
+      pavimento e prumadas (AC-ELE-02), apartamentos PCD do 14º pavimento (AC-GER-01) e descidas do SPDA (AC-ELE-05). Eles aparecem
+      como imprecisão: há quantidade, mas ela muda quando o projeto chegar. Os demais itens dependem de confirmação do projetista: a
+      quantidade medida fica, e a resposta pode mudar a especificação de compra ou a quantidade indicada em cada item.</p>
+  metodo: >-
+    <div class="info-box"><strong>Método.</strong> A Tecnnika fez o próprio levantamento, prancha a prancha: as quantidades foram medidas
+    e contadas no desenho de cada prancha vigente e multiplicadas pelo número de repetições da prancha (pavimentos e torres). Onde o
+    desenho não trazia a informação, o levantamento adotou uma premissa (seção {secao:Premissas Adotadas no Levantamento}); o que não
+    pôde ser estimado está na seção {secao:Itens Não Levantados por Falta de Informação}. As planilhas trazem quantidades de material;
+    mão de obra, serviços e obra civil ficam fora, salvo o que está listado como informativo.</div>
+- tipo: livre
+  titulo: Como Ler Este Documento
+  html:
+  - >-
+    <p>Cada pendência aparece uma única vez, num cartão como o do exemplo abaixo. Os números mostram cada parte do cartão e o que ela
+    informa.</p>
+  - >-
+    <div class="photo" data-src="como-ler-cartao.png" data-caption="Exemplo: um item do documento, com cada parte do cartão explicada"
+    data-maxw="165"></div>
+  - <p>O código identifica a seção e o item, e o selo diz, de imediato, quanto o item pesa nas quantidades.</p>
+  - >-
+    <div class="photo" data-src="como-ler-codigo-selos.png" data-caption="O código do item e os quatro selos de classificação" data-maxw="165"></div>
+  - >-
+    <div class="phase-timeline"><div class="phase" data-num="1" data-title="Comece pelo selo" data-desc="Em cada seção, os itens que
+    bloqueiam vêm primeiro; depois, os de imprecisão"></div><div class="phase" data-num="2" data-title="Leia o efeito" data-desc="O
+    campo Efeito no levantamento diz o que foi adotado e onde está registrado"></div><div class="phase" data-num="3" data-title="Encaminhe
+    a entrega" data-desc="A Entrega solicitada é o que o projetista devolve para encerrar o item"></div></div>
+  - >-
+    <ul><li>O que ficou fora das quantidades por falta de informação está na seção {secao:Itens Não Levantados por Falta de Informação};
+    quando vem de um item da análise, a linha traz o código do cartão.</li><li>As premissas que dependem de confirmação estão reunidas
+    na seção {secao:Premissas Adotadas no Levantamento}, e as entregas, por projetista, na seção {secao:Plano de Entrega aos Projetistas}.</li><li>O
+    registro aponta a planilha do levantamento e o número da consideração ou da exclusão em que a premissa está escrita.</li><li>Os
+    recortes reproduzem as pranchas como emitidas pelos projetistas; tarjas e destaques estão identificados na legenda.</li><li>Nos
+    textos, “torre” é cada um dos 8 edifícios; as Torres 01 a 07 são iguais, e a Torre 08 tem 14º pavimento próprio.</li></ul>
+- tipo: cartoes
+- tipo: nao_levantados
+  titulo: Itens Não Levantados por Falta de Informação
+  introducao:
+  - >-
+    <p>Itens que ficaram fora das quantidades por falta de informação de projeto. Não inclui as exclusões usuais de escopo (mão de obra,
+    serviços, obra civil, metais e louças) nem os itens listados à parte por definição de fornecimento, registrados nas premissas e
+    nas exclusões de cada planilha.</p>
+- tipo: premissas
+  titulo: Premissas Adotadas no Levantamento
+  introducao:
+  - >-
+    <p>Onde o projeto não define a informação, o levantamento adotou o valor abaixo e o registrou nas considerações da planilha. Cada
+    premissa deve ser confirmada ou corrigida pelo projetista ou pela incorporação; a correção muda a quantidade no sentido indicado
+    na coluna da direita.</p>
+- tipo: pacotes
+  titulo: Plano de Entrega aos Projetistas
+  introducao:
+  - >-
+    <p>As entregas estão agrupadas por projetista, identificado pelo carimbo das pranchas, na ordem em que reduzem o risco de mudança
+    de quantidade (primeiro os pacotes com itens que bloqueiam, depois o peso das demais pendências). A coluna Encerra inclui os itens
+    não levantados (NL) de cada pacote. Cada pacote pode ser encaminhado de forma independente; os itens de compatibilização passam
+    pela coordenação de projetos, que os distribui às disciplinas.</p>
+  depois: >-
+    <div class="success-box"><strong>Nas entregas.</strong> Recomenda-se que cada nova emissão venha com a lista mestra atualizada e
+    a descrição das alterações no carimbo. As quantidades que dependem das premissas deste documento são estimativas para fins de compra
+    até a entrega correspondente.</div>
+- tipo: rastreabilidade
+  titulo: Rastreabilidade
+  introducao:
+  - >-
+    <p>Correspondência entre cada item e o registro no levantamento: a planilha e a consideração ou a exclusão em que a premissa está
+    escrita. As planilhas são as de Telecom, Elétrica e SPDA; Água Fria; Hidrossanitário; Hidrantes e Gás; Climatização; Infraestrutura
+    Urbana; e Cabos Elétricos.</p>
+- tipo: normas
+  titulo: Referências Normativas
+  linhas:
+  - - ABNT NBR 5410
+    - Instalações elétricas de baixa tensão
+    - Quadros, proteção, condutor de proteção, circuitos, capacidade dos cabos e linhas enterradas
+  - - ABNT NBR 5419-3 e 5419-4
+    - Proteção contra descargas atmosféricas — danos físicos e sistemas internos
+    - SPDA, descidas, aterramento e equipotencialização
+  - - ABNT NBR 9050
+    - Acessibilidade a edificações, mobiliário, espaços e equipamentos urbanos
+    - Apartamentos PCD do 14º pavimento
+  - - ABNT NBR 5626
+    - Sistemas prediais de água fria e água quente
+    - Água fria, reservação, pressurização e hidrômetros
+  - - ABNT NBR 8160
+    - Sistemas prediais de esgoto sanitário
+    - Esgoto, ventilação e caixas
+  - - ABNT NBR 10844
+    - Instalações prediais de águas pluviais
+    - Calhas, condutores e pluvial
+  - - ABNT NBR 15561
+    - Tubos de polietileno PE 80 e PE 100 para água sob pressão
+    - Classe de pressão do PEAD do recalque
+  - - ABNT NBR 13714
+    - Sistemas de hidrantes e de mangotinhos para combate a incêndio
+    - Hidrantes e mangueiras
+  - - ABNT NBR 15526
+    - Redes de distribuição interna para gases combustíveis
+    - Rede de gás natural
+  - - ABNT NBR 16401
+    - Instalações de ar-condicionado — sistemas centrais e unitários
+    - Climatização
+  - - Instruções Técnicas do Corpo de Bombeiros do Estado de São Paulo
+    - Segurança contra incêndio nas edificações
+    - IT 08 (tempo de resistência ao fogo e selagem corta-fogo), hidrantes, extintores e alarme
+  - - Padrões do SAAE de Indaiatuba, da CPFL e da Comgás
+    - Ligações de água, energia e gás
+    - Hidrômetros, entrada de energia e gás
+  fecho: >-
+    <div class="info-box">As referências situam o contexto técnico das solicitações. Os recortes reproduzem as pranchas como emitidas
+    pelos projetistas; os destaques estão identificados na legenda.</div>
+pacotes:
+  ELE:
+    projetista: Kit Projeto e Coordenação Ltda. (Engº Alvaro Aiorfe)
+    nome: Elétrica, telecom e SPDA
+    conteudo: >-
+      Folhas ELE.0102 a ELE.0106 (anexos, áreas de lazer e castelo d'água); lote 0500 (unifilares e quadros de cargas); esquema de prumadas
+      com barramento e medição por pavimento; especificação do barramento (K de queda de tensão); cabo livre de halogênio no shaft aberto;
+      material e elevação das descidas do SPDA; ponto de interfone, quadro da guarita, ligação das botoeiras e iluminação da piscina
+      infantil e luminárias do paisagismo sem símbolo.
+  HID:
+    projetista: Kit Projeto e Coordenação Ltda. (Engª Alice S. Kitauchi)
+    nome: Hidráulica e hidrantes
+    conteudo: >-
+      Classe de pressão do PEAD do recalque; projeto de cascata e automação das piscinas; hidrômetro das áreas de uso comum e pescoço
+      de ganso da entrada de água, pedidos na certidão de diretrizes do SAAE.
+  GAS:
+    projetista: HVM Projetos Industriais (Engº Hissamu Namikawa)
+    nome: Gás
+    conteudo: ''
+  CLI:
+    projetista: L21 Engenharia Ltda. (Leander M. Romão)
+    nome: Climatização
+    conteudo: ''
+  URB:
+    projetista: EProjetista H (exemplo)
+    nome: Infraestrutura urbana
+    conteudo: Projeto elétrico e de automação da estação elevatória (gerador e composição do QF-ETE).
+  GER:
+    projetista: Coordenação de projetos (Construtora I), com a incorporação e a arquitetura
+    nome: Projetos ausentes e compatibilização
+    conteudo: >-
+      Projeto executivo de drenagem; títulos das folhas do 14º pavimento (apartamentos PCD); compatibilização das bombas (com o alimentador
+      do QDC-C.D'ÁGUA), da selagem corta-fogo (IT 08) e das chaves-boia do reservatório superior.
+nao_levantados:
+- item: >-
+    Instalações elétricas internas dos anexos, das áreas de lazer e do castelo d'água (pontos, eletrodutos e cabos)
+  motivo: >-
+    As folhas ELE.0102 a ELE.0106, citadas na implantação (inclusive a ELE.0106 dos reservatórios), não fazem parte do conjunto
+  destrava: Envio das folhas ELE.0102 a ELE.0106
+  cartoes:
+  - AC-ELE-01
+- item: Ponto de interfone dos apartamentos
+  motivo: >-
+    Não há ponto desenhado nem posição definida; a prumada I.1 e a caixa de derivação de telefone e interfone existem
+  destrava: Confirmação de que o interfone usa o ponto de telefone, ou desenho do ponto
+  cartoes: []
+  pacote: ELE
+- item: Quadro de comando e sinalização da guarita
+  motivo: Citado nas notas, sem desenho nem especificação
+  destrava: Diagrama de comando da iluminação externa e especificação do quadro
+  cartoes: []
+  pacote: ELE
+- item: Ligação das botoeiras das piscinas ao QF-FILTRO e iluminação da piscina infantil
+  motivo: Sem eletroduto e cabo das botoeiras; nenhuma luminária desenhada na piscina infantil
+  destrava: Desenho da ligação das botoeiras e da iluminação da piscina infantil
+  cartoes: []
+  pacote: ELE
+- item: Luminárias da legenda do paisagismo sem símbolo na planta (CI 401)
+  motivo: >-
+    Constam da legenda, sem posição na planta; a lista do projeto luminotécnico não foi recebida. As 5 luminárias embutidas no solo
+    ligadas à CP.1, com símbolo do paisagismo sem a marca da legenda, entraram como CI 810
+  destrava: Projeto luminotécnico com a lista de luminárias por circuito
+  cartoes: []
+  pacote: ELE
+- item: >-
+    Tubo de esgotamento das retenções, vala drenante e manta da drenagem sob piso e demais elementos do projeto de drenagem
+  motivo: >-
+    Drenagem sem projeto executivo; as folhas da hidráulica remetem ao projeto de drenagem aprovado na prefeitura e ao fornecedor das
+    aduelas
+  destrava: Projeto executivo de drenagem, projeto do fornecedor das aduelas e detalhe da drenagem sob piso
+  cartoes: []
+  pacote: GER
+- item: Cascata e automação das piscinas
+  motivo: O projeto hidráulico contempla só a filtragem e remete a um projeto específico ausente
+  destrava: Projeto específico de cascata e automação
+  cartoes:
+  - AC-HID-03
+- item: Pescoço de ganso da entrada de água
+  motivo: >-
+    A certidão de diretrizes do SAAE pede cavalete, pescoço de ganso e macromedidor; a nota da HID 0401 dispensa o pescoço de ganso
+    (torneira de boia dos reservatórios inferiores 4,50 m acima do hidrômetro geral)
+  destrava: Confirmação do SAAE de que o pescoço de ganso é dispensado, ou detalhe dele com a altura
+  cartoes: []
+  pacote: HID
+- item: >-
+    Gerador, composição do painel de comando (QF-ETE: inversores de frequência) e ligações elétricas dentro da estação elevatória
+  motivo: >-
+    O painel entra como conjunto, sem diagrama; gerador, inversores e ligações remetem a um projeto de elétrica e automação que não
+    faz parte do conjunto
+  destrava: Projeto elétrico e de automação da estação elevatória
+  cartoes:
+  - AC-URB-01
+premissas:
+- premissa: Levantamento sobre a revisão vigente de cada prancha, inclusive as com status “Bloqueado” no Autodoc
+  base: Lista mestra de cada planilha
+  efeito: A prancha que mudar na liberação muda as quantidades das folhas afetadas
+  cartoes: []
+- premissa: >-
+    14º pavimento pelo conteúdo de cada folha, como na nota de unidades adaptadas da climatização: 2 apartamentos PCD nas Torres 01
+    a 07 e 1 na Torre 08 (15 banhos PCD)
+  base: Nota de unidades adaptadas da climatização e conteúdo das folhas
+  efeito: >-
+    Pelos títulos das folhas: 9 banhos PCD e 8 trocas de detalhe (o C sai de 7 apartamentos das Torres 01 a 07 e entra em 1 da Torre
+    08; saldo de 6)
+  cartoes:
+  - AC-GER-01
+- premissa: Quadros como conjunto montado, pelo nome e pelo local, sem composição interna
+  base: Prática do levantamento; o projeto não tem unifilar
+  efeito: O unifilar define composição e proteção, não o número de quadros
+  cartoes:
+  - AC-ELE-06
+- premissa: Barramento, medição por pavimento e prumadas de telecom e alarme pelos níveis (2,88 m por pavimento)
+  base: Corte de níveis da legenda
+  efeito: 'Medição centralizada no térreo: cerca de 1.400 m de 3#25 + #16 a mais por torre'
+  cartoes:
+  - AC-ELE-02
+- premissa: Descidas do SPDA em barra Ø8 dedicada, do anel à captação
+  base: Legenda geral da elétrica
+  efeito: 'Pela armadura do pilar: 2.905,6 m de barra e 256 emendas a menos'
+  cartoes:
+  - AC-ELE-05
+- premissa: >-
+    Perfilado 19x38 do shaft estimado em 1 linha vertical por pavimento (43,20 m por torre); a bandeja 100x50 do térreo é medida no
+    desenho, e a 400x75 da legenda, sem desenho, não entra
+  base: Legenda das folhas da torre (item 05) e desenho do teto do hall do térreo
+  efeito: Com o perfilado e uma bandeja 400x75 vertical desenhados no shaft, entram até 43,20 m por torre de cada um
+  cartoes: []
+- premissa: >-
+    Circuito de tomadas da circulação do 13º e do 14º estimado na prumada E.2 como os dos demais pavimentos (#2,5, 86,40 m por torre)
+  base: TABELA 2 da circulação (circuitos 10, 11 e 12) e prumada E.2
+  efeito: O circuito definido pelo projetista muda o trecho vertical e o quadro de origem
+  cartoes: []
+- premissa: Alimentadores da cobertura com origem no QDC-TORRE, pela menor distância até o shaft
+  base: Único quadro de serviço da torre
+  efeito: Outra origem muda o trecho do térreo (6,24 m por alimentador)
+  cartoes: []
+- premissa: >-
+    Eletrodutos aparentes do barrilete a 2,78 m e cabo das botoeiras da bomba de incêndio com 4 × 43,20 m por torre
+  base: Altura de teto da elétrica; chamada "BOT." do barrilete e prumada AI.1
+  efeito: O corte do barrilete e o esquema de prumadas mudam as descidas e o número de condutores
+  cartoes:
+  - AC-GER-02
+- premissa: Caminho dos alimentadores dos elevadores na cobertura pela menor distância ortogonal (26,97 m por torre)
+  base: Chamada do shaft e posição dos poços
+  efeito: Com os QF-ELEVADORES desenhados, muda o trecho final
+  cartoes: []
+- premissa: Descida de 6,0 m em cada um dos 29 postes de entrada
+  base: Padrão usual de entrada subterrânea
+  efeito: Cada metro de diferença muda 29 m de eletroduto e de cabo
+  cartoes: []
+- premissa: >-
+    Eletroduto enterrado em PEAD corrugado flexível de alta densidade, diretamente enterrado, com os metros medidos por diâmetro na
+    implantação
+  base: 'Legenda da implantação (admite PEAD corrugado ou PVC rígido envelopado em concreto): escolha do levantamento'
+  efeito: 'PVC rígido envelopado: os mesmos metros, outro preço, mais concreto e fôrma (obra civil)'
+  cartoes: []
+- premissa: >-
+    Ligação de cada luminária externa, da caixa de passagem à base, pelos detalhes 8 e 9 da ELE.0108, estimada por ponto: 172 m de eletroduto
+    Ø25 e cerca de 2,2 km de cabo #2,5
+  base: Detalhes 8 e 9 da ELE.0108 e luminárias com símbolo e circuito
+  efeito: O detalhe da ligação muda poucos metros por poste
+  cartoes: []
+- premissa: Iluminação externa com origem nos quadros gerais pela letra do circuito (A no QGFL 1, B no 2, C no 3 e D no 4)
+  base: Letra e vizinhança dos circuitos
+  efeito: Com origem na guarita, muda o comprimento dos cabos de iluminação
+  cartoes: []
+- premissa: Alvenaria dos abrigos dos quadros e das medições listada como informativo; caixas, quadros e portas no total
+  base: Obra civil fora do material de instalações
+  efeito: Incluir a alvenaria no total
+  cartoes: []
+- premissa: Luminárias sem especificação (apartamentos e jardins do térreo) não entram; entram o ponto e a caixa
+  base: 'Legenda: equipamentos a critério da decoração'
+  efeito: Luminária especificada entra pelo número de pontos
+  cartoes: []
+- premissa: Saída de água fria aos anexos só nas Torres 01, 03, 04, 06 e 08
+  base: Implantação de água (HID 0102) e folhas dos anexos
+  efeito: 'Nas 8 torres: mais 3 saídas (cerca de 31 m de PVC Ø40)'
+  cartoes: []
+- premissa: >-
+    Passagens dos tanques da casa de bombas e das 4 células do reservatório superior de cada torre com flange de passagem roscado (contraporca
+    e vedação) e o conector CPVC de cada uma
+  base: >-
+    Corte do reservatório modular (HID 0205) e detalhe dos tanques (HID 0111), que desenham o flange em cada passagem
+  efeito: Com os bocais laminados de fábrica pelo fornecedor do tanque, saem os flanges; os conectores ficam
+  cartoes: []
+- premissa: >-
+    Dispositivos de retorno e de aspiração da piscina adulto e da prainha pela planta (7 retornos na adulto, 3 na prainha e 3 aspirações),
+    com o modelo da legenda
+  base: Planta da HID 0110, que dá a posição de cada um; a legenda especifica o modelo e dá 3, 4 e 2
+  efeito: 'Valendo a legenda: 4 retornos e 1 aspiração a menos na piscina adulto e 1 retorno a mais na prainha'
+  cartoes: []
+- premissa: >-
+    Hidrômetro geral provisório: medidor de vazão eletrônico DN 2" com o cavalete do detalhe do abrigo (2 joelhos 90° e 0,90 m de tubo
+    de ferro galvanizado 2")
+  base: >-
+    Primeira bitola da tabela do abrigo e linha a jusante PEAD Ø63; a certidão de diretrizes diz que o SAAE dimensiona o macromedidor
+  efeito: Outra bitola definida pelo SAAE muda o medidor e o cavalete
+  cartoes: []
+- premissa: Bitolas do barrilete dos hidrômetros pelo esquema vertical (CPVC Ø42, registro 1.1/2" e PVC Ø50)
+  base: Esquema vertical dimensionado por pavimento
+  efeito: 'Pelo detalhe: os mesmos itens passam a Ø35, 1.1/4" e Ø40 (120 conjuntos)'
+  cartoes:
+  - AC-HID-08
+- premissa: Mangueira do hidrante do térreo de 30 m (2 lances de 15 m)
+  base: Tabela de hidrantes
+  efeito: 'Com 25 m ou 21 m: até 1 lance a menos por torre'
+  cartoes: []
+- premissa: >-
+    Extintores de pó ABC 2-A:20B:C no hall do térreo: 2 por torre, como nos demais pavimentos (a planta do térreo não desenha extintor)
+  base: Plantas do tipo, do 14º pavimento e da cobertura (2 no hall) e legenda geral
+  efeito: 'Sem extintor no térreo: 16 extintores e 16 placas a menos'
+  cartoes: []
+- premissa: Tubo PEAD da rede de gás enterrada PE 80 SDR 11 (ABNT NBR 14462) com conexões por eletrofusão
+  base: Especificação usual de rede de gás enterrada; o projeto não dá classe, SDR nem junta
+  efeito: Outra classe ou junta muda o preço, não os metros
+  cartoes: []
+- premissa: Tubulação de hidrantes no sistema ranhurado do esquema de hidrantes, com os acoplamentos à parte
+  base: Esquema de hidrantes
+  efeito: Galvanizado roscado troca os acoplamentos por conexões roscadas
+  cartoes: []
+- premissa: Bomba de recalque Grundfos CM 10-4 de 5,5 kW nas 16 posições
+  base: Primeira referência da legenda
+  efeito: >-
+    Com a de 5 cv, muda o equipamento, e o alimentador desenhado do QDC-C.D'ÁGUA (4#35) comporta as bombas; mantida a de 5,5 kW, ele
+    passa a 70 mm² ou mais
+  cartoes:
+  - AC-GER-02
+- premissa: Altura de 3,00 m nos anexos para condutores pluviais e colunas de ventilação
+  base: Falta de corte dos anexos
+  efeito: O corte dos anexos muda poucos metros por anexo
+  cartoes: []
+- premissa: Ligação pluvial à rede pública (poços a executar e tubos fora do lote) no total, como obra na via pública
+  base: Implantação de águas pluviais
+  efeito: Se a prefeitura executar a ligação, o trecho sai do total
+  cartoes: []
+- premissa: Drenagem sob piso pelo traço desenhado (132,89 m de tubo dreno Ø100)
+  base: Implantação de esgoto
+  efeito: O projeto de drenagem pode mudar o traçado
+  cartoes: []
+- premissa: Dreno DRN.01 e gordura em PVC esgoto série reforçada
+  base: Legenda auxiliar das prumadas
+  efeito: Série normal troca o tubo e as conexões
+  cartoes: []
+- premissa: >-
+    Selagem corta-fogo por m² de shaft visitável, com o tempo de cada folha (90 min na elétrica e 120 min na hidráulica)
+  base: Notas 08 da elétrica e 02 da hidráulica
+  efeito: 'Selagem por passagem de tubo: cerca de 3.960 selos de Ø50 a Ø100 nos shafts hidráulicos'
+  cartoes:
+  - AC-GER-03
+- premissa: >-
+    Equipamentos de ar-condicionado dos apartamentos (480 condensadoras e 1.440 evaporadoras) listados à parte, sem entrar no total;
+    infraestrutura no total; equipamentos das áreas comuns no total
+  base: Notas 9 e 11 das folhas das torres (compra pelo morador); planilha de Climatização, exclusão 4
+  efeito: Incluir os equipamentos dos apartamentos no total
+  cartoes: []
+- premissa: >-
+    Isolamento das linhas dos apartamentos em espuma de polietileno resistente a 110 °C: 13 mm na linha de gás e 10 mm na de líquido
+  base: Manual de instalação da condensadora especificada (as folhas das torres não dão espessura)
+  efeito: Outro material ou outra espessura muda o preço, não o comprimento
+  cartoes: []
+- premissa: Duto de exaustão dos banhos em PVC rígido Ø150, com 0,50 m de flexível junto ao exaustor
+  base: Detalhe do exaustor
+  efeito: Todo flexível troca cerca de 2 km de tubo rígido por duto flexível
+  cartoes: []
+- premissa: Verticais das linhas frigorígenas com 3,09 m por linha
+  base: Detalhe 01 e altura da laje
+  efeito: Cotas do projeto mudam cerca de 25 % do cobre das torres
+  cartoes: []
+- premissa: 14º pavimento da Torre 08 pela planta do 14º das Torres 01 a 07, com as evaporadoras como desenhadas
+  base: Nota da climatização sobre os apartamentos PCD
+  efeito: 'Evaporadora na suíte: cerca de 89 m a mais de cada diâmetro na obra'
+  cartoes:
+  - AC-GER-01
+- premissa: Medidores G1.6 (instalação futura) listados à parte, sem entrar no total; as esperas entram
+  base: Plantas do térreo e do tipo
+  efeito: Incluir os 480 medidores com medição remota
+  cartoes: []
+- premissa: Ramais sem diâmetro em Ø40 (abrigos de torre) e Ø20 (áreas comuns)
+  base: Ramais rotulados e diâmetro das válvulas
+  efeito: Diâmetro diferente muda cerca de 41 m de PEAD e as conexões
+  cartoes: []
+- premissa: PEX Ø20 nas áreas comuns depois do regulador
+  base: Ramal do fogão dos apartamentos
+  efeito: Muda cerca de 17 m de tubo e as conexões
+  cartoes: []
+- premissa: Suportes das prumadas de gás a cada 1,50 m (116 por torre)
+  base: Nota genérica de suportação
+  efeito: Outro espaçamento muda o número de suportes
+  cartoes: []
+- premissa: >-
+    Equipamentos do abrigo de entrada de gás (regulador e medidores) fornecidos e instalados pela Comgás, listados à parte; a transição
+    de saída e a rede de PEAD são da obra
+  base: Nota geral da implantação de gás
+  efeito: Outra divisa muda o responsável pela transição e pelo trecho de cobre
+  cartoes: []
+- premissa: >-
+    Obra civil e movimento de terra da subadutora e da estação elevatória em seção informativa, sem entrar no total; vala com largura
+    DN + 0,30 m
+  base: Cortes e embasamentos orientativos
+  efeito: Incluir a seção no total
+  cartoes: []
+- premissa: Ramal predial com a extensão do memorial (6,00 m)
+  base: Memorial da subadutora
+  efeito: 'Pelo detalhe da hidráulica: 3,33 m'
+  cartoes: []
+- premissa: Linha de recalque da estação elevatória pela medida da planta (194,98 m)
+  base: Planta e perfil
+  efeito: Memorial e lista dão 190 a 198 m
+  cartoes: []
+figuras_extras:
+- data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/como-ler-cartao.png
+- data/projects/construtora-i-obra-p/reports/analise-unica-r00/figuras/como-ler-codigo-selos.png
+termos_proibidos_extra:
+- \bHIM-|\bHTA-|\bHTE-
+- \bELE-(APTO|BASE|IMPL)-
+- (?<!AC-)\b(?:GAS|URB|CLI)-\d
+- \bF0[HE]-
+- \bP-0\d
+- \bNOVO-\d
+checklist:
+  gerar: true
+  nome: TNK-202611-096 - Obra P2 - Checklist de Pendências - R01
+  titulo: CHECKLIST DE PENDÊNCIAS · OBRA P OBRA P2

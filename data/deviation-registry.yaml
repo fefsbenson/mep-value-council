@@ -1,0 +1,19 @@
+# MEP Value Council — Deviation Registry
+# Mandamento 7: Desvios formalizados com rastreabilidade
+
+schema_version: "1.0"
+description: "Registry de desvios formalizados para o squad mep-value-council"
+
+deviations: []
+  # - id: DEV-{YYYY}-{NNN}
+  #   date: "{ISO datetime}"
+  #   phase: "{PHASE-N}"
+  #   checkpoint: "{checkpoint_name}"
+  #   type: "norm_waiver | checklist_waiver | gate_override"
+  #   description: "Descricao do desvio"
+  #   justification: "Por que o desvio foi aceito"
+  #   risk_assessment: "Avaliacao de risco do desvio"
+  #   approved_by: "Human | council-chief"
+  #   expiration: "{ISO date ou 'permanent'}"
+  #   status: "active | expired | revoked"
+  #   related_reengineering: "RE-{NNN} (se aplicavel)"

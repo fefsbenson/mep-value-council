@@ -1,0 +1,6 @@
+# EXEMPLO FICTÍCIO — circuitos de um apartamento inventado, para scripts/nbr5410-dimensionar.py
+circuitos:
+  - {nome: "01 Iluminação", potencia_W: 900, tensao_V: 127, sistema: "F+N", comprimento_m: 22, tipo: iluminacao, disjuntor_A: 10, agrupamento: 3}
+  - {nome: "02 TUG sala", potencia_W: 1200, tensao_V: 127, sistema: "F+N", comprimento_m: 18, tipo: forca, disjuntor_A: 16, agrupamento: 3}
+  - {nome: "03 Forno elétrico", potencia_W: 2500, tensao_V: 220, sistema: "2F", comprimento_m: 15, tipo: forca, disjuntor_A: 16, agrupamento: 2}
+  - {nome: "04 Ar-condicionado 24k", potencia_W: 2400, tensao_V: 220, sistema: "2F", comprimento_m: 25, tipo: forca, disjuntor_A: 20, agrupamento: 1}

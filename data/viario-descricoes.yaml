@@ -1,0 +1,57 @@
+# Descrições dos itens do levantamento do viário (implantação) — padrão das planilhas do operador
+# Fontes do padrão: modelo Obra F VFJ-LEV-IMP-R00 (tubo + luva; concreto em metro) e planilhas do Obra S
+# (Hidrossanitário e Água Fria: "Tubo Esgoto Série Reforçada", "Luva Simples SR", ROUNDUP(m/6*1,05)).
+# Regra do operador (14/10/2026): "tudo que é PVC tem que ser série R. O resto, tipo, ocre, concreto, PEAD, tá valendo"
+# (o que está no projeto). {dn} = diâmetro do rótulo da prancha, em mm.
+
+parametros:
+  barra_m: 6          # PVC e coletor em barra de 6 m (resposta 6.3 do operador)
+  perda: 0.05         # perda das planilhas do operador: ROUNDUP(m / 6 * 1,05) — Obra F e Obra S
+  luva_a_cada_m: 6    # uma luva a cada 6 m de barra (resposta 6.3), sem perda (Obra F: luvas ≈ barras)
+
+familias:
+  pvc_serie_r:        # PVC enterrado (esgoto PVC, gordura, pluvial PVCR): sempre série R
+    tubo: {descricao: "Tubo Esgoto Série Reforçada {dn}mm", unid: br, calculo: barra}
+    luva: {descricao: "Luva Simples SR {dn}mm", unid: un, calculo: luva}
+    especificacao: "PVC série R (reforçado), NBR 5688 — enterrado (todo PVC enterrado em série R)"
+  ocre:               # coletor ocre: como no projeto
+    tubo: {descricao: "Tubo PVC Coletor Vinilfort {dn}mm 6m Ocre", unid: br, calculo: barra}
+    luva: {descricao: "Luva PVC Coletor Vinilfort {dn}mm", unid: un, calculo: luva}
+    especificacao: "Coletor ocre, PVC rígido junta elástica integrada, NBR 7362 (como no projeto)"
+  concreto_simples:
+    tubo: {descricao: "Tubulação de Concreto Simples {dn} mm", unid: m, calculo: metro}
+    especificacao: "Concreto simples PA-2, NBR 8890 (como no projeto)"
+  concreto_armado:
+    tubo: {descricao: "Tubulação de Concreto Armado {dn} mm", unid: m, calculo: metro}
+    especificacao: "Concreto armado PA-2, NBR 8890 (como no projeto)"
+  pead_agua:          # água fria, recalque, torneiras
+    tubo: {descricao: "Tubo PEAD PE-80 PN 6 SDR 21 DE {dn} mm", unid: m, calculo: metro}
+    especificacao: "PEAD PE-80, PN 6/SDR 21, NBR 15561, conexões de compressão em PP (como no projeto)"
+  pead_incendio:
+    tubo: {descricao: "Tubo PEAD PE-100 PN 10 SDR 17 DE {dn} mm", unid: m, calculo: metro}
+    especificacao: "PEAD PE-100, PN 10/SDR 17, NBR 15561, conexões de compressão em PP (como no projeto)"
+  pead_gas:
+    tubo: {descricao: "Tubo PEAD para Gás DE {dn} mm", unid: m, calculo: metro}
+    especificacao: "PEAD para gás, enterrado (como no projeto; a prancha não indica classe/SDR)"
+  sigas_gas:          # operador, 15/10/2026: gás do Obra A e do Obra P2 em Sigas Termofusão (Tecnofluidos) — data/catalogo-sigas-termofusao.yaml
+    tubo: {descricao: "Tubo Sigas Termofusão SGT {dn} mm (barra 4 m)", unid: br, calculo: barra, barra_m: 4}
+    luva: {descricao: "Luva Sigas Termofusão SGT {dn} mm", unid: un, calculo: luva, luva_a_cada_m: 4}
+    especificacao: "Sigas Termofusão (Tecnofluidos): tubo de aço revestido de polietileno, barras de 4 m, conexões por termofusão, NBR 17247 / NAG E 210"
+    conexoes:         # peças das conexões apontadas no mapeamento
+      joelho90: {descricao: "Cotovelo 90° Sigas Termofusão SGT {dn} mm", unid: un}
+      te: {descricao: "Tê Sigas Termofusão SGT {dn} mm", unid: un}
+      joelho45: {descricao: "Cotovelo 45° Sigas Termofusão SGT {dn} mm", unid: un}
+      redutor_63_32: {descricao: "Redutor Central Sigas Termofusão SGT 63 × 32 mm", unid: un}
+      redutor_32_20: {descricao: "Redutor Central Sigas Termofusão SGT 32 × 20 mm", unid: un}
+
+# sistema → família por material do rótulo; "*" = rótulo sem material (Ø pela largura desenhada)
+sistemas:
+  ESGOTO:   {titulo: "ESGOTO SANITÁRIO", OCRE: ocre, PVC: pvc_serie_r, PVCR: pvc_serie_r, "*": pvc_serie_r}
+  GORDURA:  {titulo: "ESGOTO GORDUROSO", OCRE: ocre, PVC: pvc_serie_r, PVCR: pvc_serie_r, "*": pvc_serie_r}
+  PLUVIAL:  {titulo: "ÁGUAS PLUVIAIS", OCRE: ocre, PVC: pvc_serie_r, PVCR: pvc_serie_r, CS: concreto_simples, CA: concreto_armado,
+             "*": {ate_200: pvc_serie_r, "300_400": concreto_simples, de_500: concreto_armado}}
+  AGUA_FRIA: {titulo: "ÁGUA FRIA", PEAD: pead_agua}
+  RECALQUE:  {titulo: "RECALQUE", PEAD: pead_agua}
+  TORNEIRAS: {titulo: "TORNEIRAS DE JARDIM (SÓ O CRUZAMENTO DO VIÁRIO)", PEAD: pead_agua}
+  INCENDIO:  {titulo: "INCÊNDIO (HIDRANTES)", PEAD: pead_incendio}
+  GAS_REDE:  {titulo: "GÁS (REDE ENTERRADA)", PEAD: pead_gas, SIGAS: sigas_gas}

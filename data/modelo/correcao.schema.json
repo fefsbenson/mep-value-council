@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mep-value-council/correcao",
+  "title": "Correção do livro de correções (fase C da ARQUITETURA-ALVO)",
+  "description": "Cada pedido do operador (anotação no PDF, comentário ou edição na planilha) ou do coordenador vira uma linha. O motor aplica o livro sobre os itens das frentes; a revisão R+1 é a R mais o livro. O placar, as decisões e as lições saem daqui.",
+  "type": "object",
+  "required": ["id", "origem", "acao", "alvo"],
+  "properties": {
+    "id": {"type": "string", "description": "ex.: B12, A05, C-14"},
+    "origem": {
+      "type": "object",
+      "required": ["tipo"],
+      "properties": {
+        "tipo": {"enum": ["anotacao_pdf", "comentario_planilha", "edicao_planilha", "coordenador", "decisao"]},
+        "ref": {"type": "string", "description": "a marca do operador (A01…, B01…) ou o arquivo de origem"},
+        "frase": {"type": "string", "description": "o texto literal do operador"}
+      }
+    },
+    "tipo_placar": {"enum": ["erro_nosso", "criterio_novo", "repetido", "decisao_produto", "preferencia_texto", "nao_conta"]},
+    "area": {"enum": ["planilha", "analise", "reeng"]},
+    "acao": {"enum": ["trocar", "retirar", "incluir", "fora_do_total", "verificar", "renomear_aba", "texto"]},
+    "alvo": {
+      "type": "object",
+      "description": "quais linhas: frente e filtro por campo (regex), ou o arquivo/aba da planilha",
+      "properties": {
+        "frente": {"type": "string"},
+        "arquivo": {"type": "string"},
+        "filtro": {"type": "object", "additionalProperties": {"type": "string"}}
+      }
+    },
+    "valores": {"type": "object", "description": "campo → valor novo (acao trocar) ou o item novo (acao incluir)"},
+    "esperado": {
+      "type": "object",
+      "description": "asserts: quantas linhas o filtro pega e o total qtd × mult antes e depois",
+      "properties": {"linhas": {"type": "integer"}, "qtd_x_mult_antes": {"type": "number"}, "qtd_x_mult_depois": {"type": "number"}}
+    },
+    "decisao": {"type": "string", "description": "id em data/decisoes-operador.jsonl"},
+    "regra": {"type": "string", "description": "id da lição criada ou aplicada (R61.6...)"}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,100 @@
+# Entrada mínima do *projetar-eletrica — preencher ANTES da F1 (padrão-ouro R07; Categoria 43).
+# Copiar para a pasta eletrico/ do projeto como entrada-projeto.yaml. Situação de cada item:
+#   recebido            — o insumo está na pasta / a resposta veio do operador (cite a fonte)
+#   premissa_declarada  — valor adotado e escrito aqui, aceito pelo operador (vai ao memorial como premissa)
+#   a_confirmar         — ainda sem resposta
+# bloqueante: true  → com "a_confirmar" a task PARA e devolve esta lista (não desenha). false → segue como premissa.
+# Cada pergunta nasceu de um retrabalho real no caso de teste (Apto 2703, R00 → R07): campo "origem".
+projeto: "{obra}"
+itens:
+  - id: E01
+    item: "Executivo de arquitetura: revisão e QUAL folha é a de pontos (a que manda em tipo, quantidade e posição)"
+    pergunta: "Qual revisão do executivo vale e qual folha é a de pontos? Se a folha de comandos divergir dela, a de pontos prevalece?"
+    origem: "folha 9 × folha 14 (BWC 02 simples × paralelo, R04, R43.36)"
+    bloqueante: true
+    situacao: a_confirmar
+    fonte: ""
+  - id: E02
+    item: "Pontos de iluminação, grupos de comando e onde ficam os interruptores (folha de luminotécnica/comandos)"
+    pergunta: "Quais grupos cada interruptor comanda, quais são paralelos/intermediários e em que caixas fazem par?"
+    origem: "conjuntos 1, 2 e 3 da sala refeitos na R05 (R43.40)"
+    bloqueante: true
+    situacao: a_confirmar
+    fonte: ""
+  - id: E03
+    item: "Pontos que o projetista acha que faltam (norma) — só entram com aceite"
+    pergunta: "Posso acrescentar pontos exigidos pela NBR 5410 que não estão no executivo (ex.: tomada junto ao lavatório)? Lista para aceite."
+    origem: "tomada do lavabo criada pela F1 e excluída na R04 (R43.37)"
+    bloqueante: true
+    situacao: a_confirmar
+    fonte: ""
+  - id: E04
+    item: "Mudanças de layout fora da folha de pontos (varanda, shaft, marcenaria, croquis do cliente)"
+    pergunta: "Há mudança de ponto fora do executivo (croqui, varanda, shaft, marcenaria)? Mande o croqui com a posição."
+    origem: "varanda/shaft (P18, D2) e comandos da sala (R04/R05)"
+    bloqueante: true
+    situacao: a_confirmar
+    fonte: ""
+  - id: E05
+    item: "Representação esperada (simbologia por ponto, altura, conjuntos, texto do original)"
+    pergunta: "Segue o padrão-ouro (EL-01A/EL-01B, texto do original em cada ponto, conjunto com xN, tomada 20 A com círculo)?"
+    origem: "simbologia errada, conjuntos e texto do original (R03 → R04, G1–G4)"
+    bloqueante: false
+    situacao: premissa_declarada
+    fonte: "data/padrao-ouro-projeto-eletrico-residencial.md"
+  - id: E06
+    item: "Quadro existente — fotos (frente, miolo, etiquetas, barramentos) e o que reusar"
+    pergunta: "Fotos do quadro e do disjuntor geral; o que se reaproveita (caixa, DR, disjuntores)?"
+    origem: "QLG WEG QDW02-36-BE reaproveitado (F6)"
+    bloqueante: true
+    situacao: a_confirmar
+    fonte: ""
+  - id: E07
+    item: "Tensão e sistema (127/220 V trifásico? 220/380?), entrada e disjuntor geral"
+    pergunta: "Tensão da unidade, número de fases, disjuntor geral e seção do alimentador (ou foto do medidor)."
+    origem: "geral C40 3P com verificações de obra (F4, seção 8)"
+    bloqueante: true
+    situacao: a_confirmar
+    fonte: ""
+  - id: E08
+    item: "Equipamentos com MARCA e MODELO (ar-condicionado pela proposta/pedido do fornecedor: condensadora e evaporadoras)"
+    pergunta: "Qual a proposta ou pedido do ar (condensadora e evaporadoras, modelo exato)? Sem isso, o circuito fica em dois cenários."
+    origem: "Midea × LG e 36k × 48k: LG Z5UW36GFB1 só fechada na R05 (R43.41)"
+    bloqueante: true
+    situacao: a_confirmar
+    fonte: ""
+  - id: E09
+    item: "Cocção a gás ou elétrica (cooktop por indução muda quadro e entrada)"
+    pergunta: "Cooktop a gás ou por indução? Forno elétrico?"
+    origem: "premissa confirmada só na R05"
+    bloqueante: true
+    situacao: a_confirmar
+    fonte: ""
+  - id: E10
+    item: "Potências dos eletros (placa) — forno, lava-louças, lava e seca, adega, micro-ondas, geladeira, cervejeira, coifa"
+    pergunta: "Modelos ou potências de placa dos eletros; o que não vier entra como premissa declarada."
+    origem: "forno 3.300 W, lava-louças 2.000 W, lava e seca 2.200 W, adega 600 W confirmados só na R05"
+    bloqueante: false
+    situacao: a_confirmar
+    fonte: ""
+  - id: E11
+    item: "Automação (neutro em toda caixa de comando? módulos? caixa 4×4 profunda?)"
+    pergunta: "Haverá automação? Preciso de neutro em todas as caixas de interruptor e caixa profunda?"
+    origem: "decisão A2/B3: F, N e PE em toda caixa de comando"
+    bloqueante: false
+    situacao: a_confirmar
+    fonte: ""
+  - id: E12
+    item: "Identidade — responsável técnico, registro (CREA/CFT), empresa, logotipo (PNG) e ART"
+    pergunta: "Quem assina (nome e registro), empresa e logotipo? O número da ART pode vir depois."
+    origem: "carimbo neutro até a R04; identidade na R05; logotipo fora do carimbo na R05 (R43.43, R43.45)"
+    bloqueante: true
+    situacao: a_confirmar
+    fonte: ""
+  - id: E13
+    item: "Premissas de entrada de energia (demanda × geral, concessionária, aumento de carga)"
+    pergunta: "Se a demanda passar de 90 % do geral, mantenho o geral com verificação de obra ou proponho aumento?"
+    origem: "demanda 99,1 % (Midea) → 92,5 % (LG), decisão do proprietário"
+    bloqueante: false
+    situacao: a_confirmar
+    fonte: ""

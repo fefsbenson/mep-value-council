@@ -1,0 +1,107 @@
+# Regras do motor do viário (implantação) — mep-value-council
+# Fonte: felipe = dita pelo operador · projeto = lida no desenho · inferido = do JARVIS, sem confirmação do operador
+# Estado (14/10/2026, rodada 2): o operador respondeu às 10 perguntas e marcou em roxo o viário que faltava. As
+# respostas estão abaixo, com a origem. Falta o aval dele à rodada 2 (VALIDAR-RODADA-2.md). A régua do Obra F
+# continua passando (cobertura 56,8 %, precisão 90,8 %).
+
+escopo:
+  entra:
+    regra: "Tudo o que corre no viário (vias e estacionamento) ou o cruza, e a ligação do viário até a PRIMEIRA caixa de cada prédio, anexo ou casa."
+    fonte: felipe
+    origem: "14/10: 'é tudo que é viário, que faz cruzamento no viário, nas ruas... sempre do viário até a caixa do prédio, a primeira caixa'"
+  fica_fora:
+    - {regra: "Jardim.", fonte: felipe, origem: "14/10: 'O jardim não entra.'"}
+    - {regra: "Jardim junto à fachada das torres, mesmo colado ao estacionamento. Conta só o que está no viário, o cruza e chega ao prédio; dali para dentro é outro serviço.", fonte: felipe, origem: "resposta 5 (14/10): 'boa parte do que você destacou perto da fachada das torres é jardim... o que importa é o que tá na rua e chega no prédio. E cruza'"}
+    - {regra: "Torneira de jardim (irrigação): entra só o cruzamento do viário; o ramal até a torneira fica fora.", fonte: felipe, origem: "resposta 8 (14/10): 'Só o cruzamento. A torneira fica fora.'"}
+    - {regra: "Interno de prédio ou anexo (depois da primeira caixa).", fonte: felipe, origem: "14/10: 'depois eles atacam os enterrados do anexo'"}
+    - {regra: "Trecho público (fora do terreno). Ramal para a rede pública para na divisa.", fonte: felipe, origem: "resposta 6.4: 'Não.'"}
+    - {regra: "Caixas, PV e conexões além da luva.", fonte: felipe, origem: "modelo Obra F VFJ-LEV-IMP-R00 (sem caixa)"}
+  disciplinas: {regra: "Nesta etapa, só hidráulica (esgoto, gordura, pluvial, água fria, recalque, incêndio, torneiras) e gás. A elétrica fica fora.", fonte: felipe, origem: "14/10: 'tudo que for de elétrica não vai entrar nessa parte agora. Falei com o gestor da obra, o que importa para ele é tudo que é hidráulica e gás' (substitui a resposta 6.1)"}
+  pvc_enterrado: {regra: "Tubo de PVC enterrado é sempre especificado como série R. PEAD, OCRE, concreto e os demais materiais seguem o que está no projeto.", fonte: felipe, origem: "14/10: 'tudo que é enterrado e for PVC tem que ser série R. Mas se tiver PEAD, ocre, concreto, tem que considerar o que está no projeto'"}
+  material_apenas: {regra: "Só material.", fonte: felipe, origem: "resposta 0.4"}
+  resolvido_14_10:
+    - {pergunta: "Coletor na área comum entre fileiras de casas (Obra F, 690 m)", resposta: "Fica como está: o motor não é esticado para cobri-lo e o esperado da régua não muda.", origem: "resposta 10: 'pode ter sido um erro meu... não vou entrar nesse mérito, para não foder o que a gente já fez'"}
+    - {pergunta: "Iluminação do estacionamento (Obra P2 3.836 m, Obra A 2.821 m)", resposta: "Fora: a elétrica toda saiu desta etapa.", origem: "respostas 3 e 6"}
+    - {pergunta: "Torneiras (irrigação)", resposta: "Só o cruzamento.", origem: "resposta 8"}
+    - {pergunta: "Gás do Obra A junto à fachada da Torre 3 (68 m de viário + 52 m de ligação)", resposta: "Entra: no gás, o jardim das fachadas não é tirado.", origem: "operador, 14/10: 'em relação ao gás, pode incluir'"}
+  em_aberto: []
+  historico_em_aberto:
+    - "Gás do Obra A junto à fachada da Torre 3 e no alto da Torre 1 (68 m de viário + 52 m de ligação): pela resposta 5 é jardim e saiu; mas a marcação anterior do gás, que o incluía, foi aprovada na resposta 7 ('é isso mesmo'). Entra ou fica fora?"
+
+fluxo:
+  - {passo: "Marcar no PDF (anotações editáveis): laranja = área do viário; vermelho tracejado = VIÁRIO; azul tracejado = LIGAÇÃO.", fonte: felipe, origem: "14/10: 'a squad antes marque no projeto o que ela entendeu como viário, deixe tracejado, para que eu valide'"}
+  - {passo: "O operador valida. Só depois se mede.", fonte: felipe, origem: idem}
+  - {passo: "Cada correção do operador vira regra aqui, com a origem.", fonte: felipe, origem: "14/10: 'a gente pode ir melhorando o motor, ensinando ela'"}
+
+area_do_viario:
+  vagas:
+    regra: "Vagas (camada do paisagismo) fechadas morfologicamente (raio 4,5 m, abertura 1,5 m) dão o estacionamento e a pista entre fileiras."
+    fonte: projeto
+    origem: "Obra P2 e Obra A: camada PSG-VGS (no Obra A com prefixo de xref 0000.PSG.EP.0001.IMP-R08$0$)"
+  eixo_de_rua:
+    regra: "Onde a rua não tem vaga, o EIXO da rua semeia a pista."
+    fonte: inferido
+    origem: "Obra F: AR-EXO-RUA. Recall por trecho com crescimento de 6 m: só o eixo 29 %, eixo + vagas 45 %; ao longo do tracejado do operador, eixo + vagas cobre 56,8 %"
+  crescimento:
+    regra: "A área cresce no máximo 5 m (uma faixa de rolamento; 6 m no Obra F) até a guia ou o contorno da quadra, que são barreira."
+    fonte: inferido
+    origem: "Obra P2 IME 14/10: com 15 m a área ia de 15.631 para 20.536 m² e entrava nas torres da ala esquerda"
+  predio_e_barreira:
+    regra: "A pegada dos prédios (paredes e projeções do térreo, preenchidas) é barreira e é subtraída da área."
+    fonte: inferido
+    origem: "Obra P2 IME e Obra A (torres 1 e 2): sem guia entre estacionamento e torre, a área atravessava o prédio"
+    excecao: "Onde as linhas de edificação fecham quadras inteiras (Obra F: 22.078 m² preenchidos, a rua some), usar só as linhas como barreira (predios_linha)."
+  area_do_operador:
+    regra: "Área de viário que o operador desenha no PDF (polígono roxo) entra INTEIRA na área do viário, sem tirar a pegada dos prédios. Fica gravada em metros (areas_operador/<prancha>.json) e é redesenhada em todo PDF marcado."
+    fonte: felipe
+    origem: "14/10: 'vou demarcar numa outra cor o trecho do viário que você tinha que estar considerando e não considerou... em roxo'. Nas 5 pranchas foi o acesso pela portaria e a rotatória (594 a 801 m² cada)"
+  jardim:
+    regra: "Jardim = hachura de vegetação (PSG-VEG-GRA, PSG-VEG-ARB) FORA das vagas (folga de 0,5 m), subtraída da área do viário."
+    fonte: inferido
+    origem: "Obra A (resposta 5): a grama sozinha tirava 8.385 de 13.382 m², porque as vagas são de concregrama e têm a mesma hachura. Fora das vagas tira 813 m², nas faixas junto às fachadas e à divisa"
+  buracos:
+    regra: "Só se fecham buracos até 600 m² (ilha de retorno, canteiro de rotatória)."
+    fonte: inferido
+    origem: "Obra P2: reduzido junto com o crescimento na correção de 14/10; o efeito isolado do limite não foi medido"
+  prancha_sem_vagas:
+    regra: "Prancha sem camada de vagas recebe a área de outra prancha da mesma obra, alinhada por correlação de fase entre as vagas das duas (texto 'VAGA' ou camada VAGA)."
+    fonte: inferido
+    origem: "Gás do Obra A (sobreposição 0,88) e do Obra P2 (0,39), elétrica do Obra A (0,99). Tentativas descartadas: caixa envolvente de camada comum (tamanhos diferentes) e textos 'FINAL 0x' (desvio de 8,37 m)"
+  camadas_variam_por_projetista: {regra: "Nome de camada é config da obra, nunca código.", fonte: inferido, origem: "Obra P2: WG_PAREDE/WL2_ALVENARIA/projeções; Obra A: térreo$0$ARQ-ALV; Obra F: ARQ-RUA é contorno de quadra e lote, AR-EXO-RUA é eixo"}
+
+rede:
+  leitura: {regra: "Tubo = traço na cor do sistema + faixa preenchida (quadrilátero) na mesma cor; a faixa vira eixo.", fonte: projeto, origem: "Kit Projeto (hidráulica) e Álvaro Aiorfe (elétrica), Obra P2 e Obra A"}
+  tracejado: {regra: "Linha tracejada com traço preenchido (forma fina até 12 cm) vira o eixo de cada traço; `ponte_m` liga os traços alinhados (vão do tracejado) para o tubo sair contínuo. Ponte medida por obra: o total do sistema fica estável numa faixa de valores.", fonte: inferido, origem: "gás do Obra P2 e do Obra A, 14/10 (rodada 2): cada traço contava ~3 vezes; ponte 0,40 m no Obra P2 (traço 0,64 m, vão ~0,32 m) e 0,30 m no Obra A (vão ~0,15 m)"}
+  sem_duplicacao: {regra: "A rede sai pela união geométrica (grade de 2 cm). Somar trecho a trecho conta duas vezes o tubo desenhado como traço e faixa.", fonte: inferido, origem: "Gás do Obra A: 1.034 m somados × 798 m reais"}
+  rotulo: {regra: "Rótulo '[N x] MATERIAL ØDN' casa com o trecho paralelo mais próximo (raio 4 m, cos ≥ 0,8) e é herdado por até 6 passos.", fonte: inferido, origem: "Obra P2 e Obra A"}
+  sem_diametro: {regra: "Sem rótulo lido, o Ø fica 'não lido' — nunca adotar Ø sem fonte.", fonte: felipe, origem: "método do Map: não adotar Ø sem fonte"}
+  eletrica_shx: {regra: "Rótulos de Ø da elétrica em SHX não são texto no PDF: a elétrica sai sem Ø.", fonte: projeto, origem: "Obra P2 e Obra A, Álvaro Aiorfe"}
+
+classificacao:
+  viario: {regra: "Pedaço de trecho com ≥ 50 % dentro da área do viário.", fonte: inferido, origem: "Obra P2 IME"}
+  ligacao: {regra: "O que sai do viário segue até o ponto onde chega: a primeira caixa (raio 0,9 m) ou 60 m; nas redes sem caixa (água, recalque, incêndio), até a primeira derivação. Torneiras: sem ligação (ligacao_max_m 0).", fonte: felipe, origem: "critério 14/10 + modelo Obra F; 14/10 tarde: 'tem que pegar o trecho que tá no viário, nesse ponto que cruza a rua, até o ponto onde ele chega. Depois para ali'; resposta 8"}
+  publico: {regra: "Fora da envoltória convexa da área do viário + 3 m.", fonte: inferido, origem: "o contorno do terreno pela divisa não fecha", fragil: "No Obra F a envoltória deixa de fora coletores do terreno (2.255 m marcados como público). Trocar pela divisa quando ela fechar."}
+  um_sistema_uma_prancha: {regra: "Cada sistema sai de uma prancha só (Obra P2: esgoto, gordura e pluvial da IME; água fria, recalque, incêndio e torneiras da IMA).", fonte: inferido, origem: "a IME do Obra P2 repete 38 m de água fria da IMA"}
+
+levantamento:   # para a squad, depois da validação
+  grupos: {regra: "Dois grupos: 'Implantação geral · Viário' e 'Implantação geral · Torres, anexos e casas' (ligações).", fonte: felipe, origem: "modelo Obra F VFJ-LEV-IMP-R00"}
+  barras: {regra: "PVC em barra de 6 m = metros ÷ 6, arredondado para cima, por Ø e por grupo.", fonte: felipe, origem: "resposta 6.3"}
+  luvas: {regra: "Uma luva a cada 6 m de barra.", fonte: felipe, origem: "resposta 6.3: 'a luva tem que ter a cada 6 metros de barra'"}
+  concreto: {regra: "Concreto armado em metro.", fonte: felipe, origem: "modelo Obra F"}
+  profundidade: {regra: "Profundidade e subida saem de cada projeto.", fonte: felipe, origem: "resposta 0.3"}
+  obraa_anteprojeto: {regra: "O Obra A é levantado sobre o anteprojeto.", fonte: felipe, origem: "resposta 0.2"}
+
+# ---------------------------------------------------------------------------------------------------------------
+# Medição e planilha (squad, 14/10/2026, validação da rodada 2) — scripts/viario-medir-eixo.py e viario-planilha.py
+medicao:
+  eixo: {regra: "Metros pelo EIXO de cada tubo: corte transversal a cada 0,25 m; eixo desenhado conta; borda com eixo não conta; par de bordas sem eixo conta uma vez; linha simples conta.", fonte: projeto, origem: "R27.47: esgoto e pluvial desenhados pelas bordas em escala (Obra P2 e Obra A); a soma de linhas dava 2 a 3 vezes"}
+  bordas_por_sistema: {regra: "Esgoto, gordura e pluvial: bordas. Água fria, recalque, incêndio, torneiras e gás: linha simples (cada linha um tubo).", fonte: projeto, origem: "diagnóstico de linhas paralelas por sistema, 14/10"}
+  feixe: {regra: "Rótulo 'Nx' não multiplica quando as N linhas estão desenhadas.", fonte: projeto, origem: "R27.49: IMA do Obra P2, 8 linhas de recalque e 4 de incêndio"}
+  direcao_texto: {regra: "Direção do texto girada pela matriz da página antes do teste de paralelismo (cos ≥ 0,8, raio 3,5 m).", fonte: inferido, origem: "R27.48: pranchas a 270°"}
+  fonte_do_diametro: {regra: "Ordem: rótulo do trecho → rótulo vizinho com o mesmo Ø desenhado (até 30–60 m) → camada → único na prancha → largura entre bordas (só se a folha rotula esse Ø; esgoto e gordura até Ø200). Sem fonte: a conferir, fora da lista.", fonte: felipe, origem: "não adotar Ø sem fonte; 14/10"}
+  rotulos_extra: {regra: "Rótulos aceitos a mais nesta obra: PLUVIAL=OCRE; TORNEIRAS=PEAD; INCENDIO (Obra A)=[2-9]x PEAD; AGUA_FRIA recusa Ø≥100 sem material.", fonte: projeto, origem: "R27.50: inventário dos rótulos por folha"}
+  fora_do_viario: {regra: "Interligações dos reservatórios (pátio dos tanques e bombas) saem do levantamento, mesmo dentro da área marcada.", fonte: inferido, origem: "Obra P2 IMA: 50 m de água fria entre tanques e bombas; pedido do JARVIS de conferir a água dentro do serviço"}
+planilha:
+  pvc: {regra: "Todo PVC enterrado é série R; ocre, concreto e PEAD como no projeto.", fonte: felipe, origem: "14/10: 'tudo que é PVC tem que ser série R. O resto, tipo, ocre, concreto, PEAD, tá valendo'"}
+  barra: {regra: "ROUNDUP(m / 6 × 1,05) por Ø e por escopo; luva = ROUNDUP(m / 6); concreto e PEAD em metro.", fonte: felipe, origem: "modelo Obra F e planilhas do Obra S (perda de 5 %); resposta 6.3"}
+  descricoes: {regra: "Descrições no padrão das planilhas do operador: data/viario-descricoes.yaml.", fonte: felipe, origem: "pedido de 14/10: 'manter o padrão de descrição das planilhas'"}

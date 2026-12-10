@@ -1,0 +1,79 @@
+# H2 — vertical por peça: altura do ponto e cota do tubo, por projetista. Lido por scripts/hidraulica-tubos.py vertical.
+# Dono: frente hid-tubos. Toda linha tem `fonte` (prancha + detalhe) ou `status: adotado_sem_fonte` (vira pergunta).
+#
+# subida_m = trecho vertical de tubo entre o tubo horizontal e o ponto da peça = |cota do tubo − altura do ponto|.
+# Nos isométricos do AltoQi a cadeia de cotas sai do tubo horizontal (inclui a curva do PEX, "10" cm) até o ponto, então
+# a subida é a SOMA da cadeia. Vertical = Σ peças × subida + extras (descidas que não são peça).
+# Fato × inferência: os números de `pecas` são cotas lidas no detalhe citado; `tubo_piso`/`tubo_teto` dizem de onde a
+# peça é alimentada NESSE detalhe. A regra "toda peça alimentada pelo piso" é INFERÊNCIA e tem exceção conhecida (abaixo).
+
+pja-altoqi:                         # Obra A — PJA-HID-PE-008/014/020 (detalhes tipo, 1:25; H8 da Torre A em 1:15)
+  cota_tubo:
+    piso: {m: 0.0, fonte: "008 Detalhe H1/H4: ramais PEX ø20 no piso; cotas das peças partem dele"}
+    teto: {m: 2.50, fonte: "008 Detalhe H2 (0,60+0,16+0,26+1,48), H3 (0,90+0,20+0,70+0,70) e H4 (0,30+1,50+0,70): tubo do forro a 2,50 m do tubo do piso"}
+  nivel_tubo_piso_m: 0.10          # FATO: 008 Detalhe H1 e H4 — a cota "10" vai do piso ao tubo; a cota da peça começa no
+                                    # tubo. Detalhes sem a cota "10": padrão ADOTADO 0,10 (o conferente achou "+10" em quase todos)
+  # subida_m = cota da peça desde o piso − nível do tubo (0,10). Conferido no isométrico (008 H1, eixo 90): VS 0,164 ·
+  # LV 0,567 · CH 1,995 m medidos × 0,20 · 0,60 · 2,00 (o resto, ~3 cm, é a curva do PEX). Correção de 14/10: a rev.
+  # anterior somava os 0,10 (subida = cota cheia) — erro apontado pelo conferente.
+  pecas:                            # sigla = rótulo da peça na planta (camada Textos)
+    CH:  {subida_m: 2.00, cota_m: 2.10, altura_cotas: "1,10 + 1,00 (registro de pressão a 1,10)", tubo: piso, diametro: 20, material: PEX,
+          fonte: "008 Detalhe H1 e H9 (RP 1,10 + CH 1,00)", status: faixa, faixa_m: [1.20, 2.10],
+          por_detalhe_m: {"008:H10": 2.10},          # 008 Detalhe H10: RP 1,10 + 0,10, CH 1,00 acima → cota 2,20 − 0,10
+          na_descida_subida_m: 1.20,                 # CH que sai da DESCIDA do forro: tê a 0,90, RP 1,10, CH 2,10 → 2,10 − 0,90
+          fonte_descida: "008 Detalhe H14 (cadeia da descida 0,70 + 0,90 + 0,90; tê a 0,90; RP 1,10; CH 1,00 acima do RP)",
+          nota: "CH na descida é detectado no isométrico (cadeia do próprio CH < 1,6 m); H10 usa a cota do detalhe; os demais 2,10. Torres B/C: detalhes com RP 1,10 + 0,10 (014 H5) não têm override — ficam 2,10 (faixa)"}
+    LV:  {subida_m: 0.60, cota_m: 0.70, altura_cotas: "0,10 (piso → tubo) + 0,60", tubo: piso, diametro: 20, material: PEX, fonte: "008 Detalhe H1"}
+    VS:  {subida_m: 0.20, cota_m: 0.30, altura_cotas: "0,10 (piso → tubo) + 0,20", tubo: piso, diametro: 20, material: PEX, fonte: "008 Detalhe H1"}
+    PIA: {subida_m: 0.60, cota_m: 0.70, altura_cotas: "0,10 (piso → tubo) + 0,60", tubo: piso, diametro: 20, material: PEX, fonte: "008 Detalhe H4 e H3"}
+    TLR: {subida_m: 1.10, cota_m: 1.20, altura_cotas: "0,10 (piso → tubo) + 1,10", tubo: piso, diametro: 20, material: PEX, fonte: "008 Detalhe H4",
+          na_descida_subida_m: 0.0, fonte_descida: "008 Detalhe H3/H7: TLR em tê na descida do forro (0,90 + 0,20)",
+          excecao: "008 Detalhe H3/H7: TLR (1,10) e MLR (0,90) derivam da DESCIDA do forro — sem subida própria"}
+    MLR: {subida_m: 0.90, cota_m: 1.00, altura_cotas: "0,10 (piso → tubo) + 0,90", tubo: piso, diametro: 20, material: PEX, fonte: "008 Detalhe H4", excecao: "ver TLR",
+          na_descida_subida_m: 0.0, fonte_descida: "008 Detalhe H3/H7: MLR em tê na descida do forro a 0,90"}
+  conferencia_independente: "LV, VS, PIA, TLR, MLR e a exceção TLR/MLR na descida (H3/H4) confirmados pelo conferente (tabela própria, 119 rótulos e 81 cadeias de cota do 008/014/020); CH em faixa"
+  extras:                           # descidas por UNIDADE (não são peça); n = aptos_por_andar do building.yaml — SEM conferência independente
+    - nome: "descida do forro até o piso — trecho ø25 (forro → registro de gaveta)"
+      descida: true                 # com --iso: substituída pela descida MEDIDA no isométrico × ocorrências
+      n_por: unidades
+      subida_m: 0.70
+      diametro: 25
+      material: PEX
+      fonte: "008 Detalhe H3/H4/H13: RG 3/4\" a 0,70 m abaixo do forro"
+    - nome: "descida do forro até o tubo do piso — trecho ø20 (registro → tubo do piso)"
+      descida: true
+      n_por: unidades
+      subida_m: 1.70                # 1,80 (cadeia desde o piso) − 0,10 (nível do tubo); ESTIMATIVA declarada
+      diametro: 20
+      material: PEX
+      fonte: "008 Detalhe H3 (0,90+0,20+0,70); em H4/H8 o ø25 desce até o distribuidor a 0,30 (1,50+0,70) e saem 2 × 0,30 em ø20"
+    - nome: "subida no shaft: hidrômetro → forro (PVC)"
+      n_por: unidades
+      subida_m: 1.74
+      diametro: 25
+      material: PVC
+      fonte: "008 Detalhe H2: 0,26 + 1,48 do hidrômetro ao forro"
+  nao_entra: "coluna AF ø50 que atravessa o pavimento (prumada) — dona: frente hid-prumada (coordenador, 13/10). A DESCIDA coluna → hidrômetros e o conjunto do hidrômetro no shaft são da hid-tubos, medidos no detalhe do shaft"
+
+kit-projeto:                        # Obra P2 — tabela "ALTURA (H) E DIÂMETRO (Ø) DOS PONTOS DE UTILIZAÇÃO" (0301/0302/0303)
+  cota_tubo:
+    teto: {m: 2.70, status: adotado_sem_fonte,
+           fonte: "0202 nota 1 e vistas da 0302: AF 'pelo forro teto / pela sanca' ACIMA do forro, sem cota numérica; piso a piso 2,88 (0001.LEG corte esquemático). 2,70 = ADOTADO (pergunta ao operador)"}
+  pecas:                            # altura H do ponto = FATO (tabela da 0302); subida = cota do teto − H (descida própria)
+    BS:  {altura_m: 0.20, tubo: teto, diametro: 25, material: PVC, fonte: "0301/0302 tabela de alturas (BS 20 cm, 1/2\")"}
+    CH:  {altura_m: 2.10, tubo: teto, diametro: 25, material: PVC, fonte: "0301/0302 tabela (CH 210)",
+          excecao: {subida_m: 2.40, regra: "CH alimentado pelo teto desce até o RP (1,20) e SOBE ao CH: (cota do teto − 1,20) + (2,10 − 1,20) = 2,40 com teto 2,70; a fórmula teto − H daria 0,60",
+                    fonte: "0302 VISTA 3 / VISTA 4 (BANHO 1 e 2): tubo desce do forro ao RP ø3/4\" e sobe ao CH", status: "aplicada (vertical-0202); depende da cota do teto ADOTADA"}}
+    RP:  {altura_m: 1.20, tubo: teto, diametro: 25, material: PVC, fonte: "0301/0302 tabela (RP 120)"}
+    DH:  {altura_m: 0.20, tubo: teto, diametro: 25, material: PVC, fonte: "0301/0302 tabela (DH 20)"}
+    LV:  {altura_m: 0.60, tubo: teto, diametro: 25, material: PVC, fonte: "0301/0302 tabela (LV 60)"}
+    PIA: {altura_m: 0.60, tubo: teto, diametro: 25, material: PVC, fonte: "0301/0302 tabela (PIA 60)"}
+    FT:  {altura_m: 0.50, tubo: teto, diametro: 25, material: PVC, fonte: "0301/0302 tabela (FT 50)"}
+    TQE: {altura_m: 1.10, tubo: teto, diametro: 25, material: PVC, fonte: "0301/0302 tabela (TQE 110, 3/4\")"}
+    MLR: {altura_m: 0.50, tubo: teto, diametro: 25, material: PVC, fonte: "0301/0302 tabela (MLR 50, 3/4\")"}
+    RG:  {altura_m: 1.80, tubo: teto, diametro: 25, material: PVC, fonte: "0301/0302 tabela: 'alturas não indicadas = 180 cm'"}
+  extras: []
+  limites: >-
+    Descida própria por peça é TETO MÁXIMO: peças na mesma parede compartilham a descida (vistas da 0302). Diâmetro da
+    descida adotado ø25 (rótulos 'PVC ø25' nas vistas; ø20 depois da bucha de redução 25×20 e trechos PEX após a
+    'TRANSIÇÃO PVC×PEX' não separados).

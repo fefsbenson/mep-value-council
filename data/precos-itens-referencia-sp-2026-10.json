@@ -1,0 +1,2961 @@
+{
+ "meta": {
+  "praca": "São Paulo (SP)",
+  "data_base": "2026-10",
+  "origem": "Obra M R03 (frentes precos e quadros, 18/10/2026)",
+  "criterio": "preço unitário de material, sem BDI/mão de obra/frete; hierarquia: preço já usado pelo operador na praça → EAP/propostas ×INCC → SINAPI SP → mediana VTEX SP → fabricante (C, sob cotação). Quadros: montado de fabricante pelo unifilar (série quando indicado).",
+  "uso": "ponto de partida da próxima precificação (task precificar-levantamento): equivalência semântica item a item, conferir data e praça; NUNCA copiar a fonte (obra/cliente) para o arquivo do cliente.",
+  "atualizar": "semestral ou quando a obra nova trouxer preço do operador"
+ },
+ "itens": [
+  {
+   "desc": "Alarme PNE audiovisual intermitente c/ transmissor sem fio (SOS) + tomada 2P+T 10A",
+   "unid": "un",
+   "preco_unit": 397.0,
+   "fonte": "TAG R03 Lista Consolidada l.156 + l.131",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Dispositivo de alarme PNE 385 + tomada 2P+T 10 A 12."
+  },
+  {
+   "desc": "Arandela p/ 2 lâmpadas fluorescentes compactas 26W instalada aparente (h=alta)",
+   "unid": "unid.",
+   "preco_unit": 145.0,
+   "fonte": "TAG R03 Lista Consolidada l.220",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Arandela foco duplo."
+  },
+  {
+   "desc": "Arandela p/ lâmpada fluorescente compacta 26W embutida na alvenaria (h=alta)",
+   "unid": "unid.",
+   "preco_unit": 120.0,
+   "fonte": "TAG R03 Lista Consolidada l.207",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Arandela (TAG não especifica lâmpada)."
+  },
+  {
+   "desc": "Arandela p/ lâmpada fluorescente compacta 26W, embutida na alvenaria",
+   "unid": "un",
+   "preco_unit": 120.0,
+   "fonte": "TAG R03 Lista Consolidada l.207",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Arandela (TAG não especifica lâmpada)."
+  },
+  {
+   "desc": "Arandela p/ lâmpada fluorescente compacta 26W, instalada aparente",
+   "unid": "un",
+   "preco_unit": 120.0,
+   "fonte": "TAG R03 Lista Consolidada l.207",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Arandela (TAG não especifica lâmpada)."
+  },
+  {
+   "desc": "CAP PVC Ø4\" (legenda: \"CAP PVC Ø4\"\")",
+   "unid": "pç",
+   "preco_unit": 5.99,
+   "fonte": "VTEX SP 18/10/2026 n=1 (dimensional Tigre cap esgoto 100 mm)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": ""
+  },
+  {
+   "desc": "Cabo flexível multipolar 0,6/1 kV 3x1,5 mm² (rabicho de luminária)",
+   "unid": "m",
+   "preco_unit": 6.91,
+   "fonte": "SINAPI SP 09/2026 cód. 39257",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Multipolar HEPR 0,6/1 kV 3x1,5 mm², R$/m."
+  },
+  {
+   "desc": "Cabo flexível multipolar 0,6/1 kV 3x2,5 mm² (PP)",
+   "unid": "m",
+   "preco_unit": 10.42,
+   "fonte": "SINAPI SP 09/2026 cód. 39258",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Multipolar HEPR 0,6/1 kV 3x2,5 mm², R$/m."
+  },
+  {
+   "desc": "Cabo multipolar 3x1,5mm² (rabicho de luminária, nota 4 da 023)",
+   "unid": "m",
+   "preco_unit": 6.9,
+   "fonte": "SINAPI SP 09/2026 cód. 34618",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Cabo flexível PVC 750 V 3x1,5 mm² (PP), R$/m."
+  },
+  {
+   "desc": "Caixa Estampada em PVC 4\" X 2\"",
+   "unid": "pç",
+   "preco_unit": 1.45,
+   "fonte": "TAG R03 Lista Consolidada l.40",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Caixa Estampada em PVC 4\" X 4\"",
+   "unid": "pç",
+   "preco_unit": 2.8,
+   "fonte": "TAG R03 Lista Consolidada l.41",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Caixa Estampada em PVC Octogonal FM 4\"X 4\" c/tampa",
+   "unid": "pç",
+   "preco_unit": 2.5,
+   "fonte": "TAG R03 Lista Consolidada l.42",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Caixa Estampada em PVC Octogonal FM 4\"X 4\" c/tampa — caixa de passagem no teto (legenda \"CAIXA DE PASSAGEM CX. OCT. 10x10cm - h=TETO\")",
+   "unid": "pç",
+   "preco_unit": 2.5,
+   "fonte": "TAG R03 Lista Consolidada l.42",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Caixa de ligação p/ refletores subaquáticos (3 saídas)",
+   "unid": "un",
+   "preco_unit": 25.0,
+   "fonte": "VTEX SP 18/10/2026 n=1 (obramax Brustec caixa passagem c/ tampa inox p/ piscina)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Conferir nº de saídas."
+  },
+  {
+   "desc": "Caixa de passagem 10x10x5 cm (anotada na planta)",
+   "unid": "pç",
+   "preco_unit": 2.8,
+   "fonte": "TAG R03 Lista Consolidada l.41",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "10x10x5 = caixa 4x4 de embutir (placa cega em linha própria)."
+  },
+  {
+   "desc": "Caixa de passagem 15x15x8 cm (de embutir, h=baixa)",
+   "unid": "pç",
+   "preco_unit": 48.0,
+   "fonte": "TAG R03 Lista Consolidada l.111",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "TAG 15x15x10 sobrepor epóxi (8 cm × 10 cm de profundidade)."
+  },
+  {
+   "desc": "Caixa de passagem 20x20x10 cm (anotada na planta)",
+   "unid": "pç",
+   "preco_unit": 62.0,
+   "fonte": "TAG R03 Lista Consolidada l.99",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Caixa de passagem 30x30x12 cm (anotada na planta)",
+   "unid": "pç",
+   "preco_unit": 110.0,
+   "fonte": "TAG R03 Lista Consolidada l.100",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "TAG 30x30x15 metálica."
+  },
+  {
+   "desc": "Caixa de passagem aparente c/ tampa parafusada 10x10x8 cm (h=teto)",
+   "unid": "pç",
+   "preco_unit": 47.05,
+   "fonte": "VTEX SP 18/10/2026 mediana n=6 (caixa passagem sobrepor alumínio 10x10x6 c/ tampa: dimensional 43,99/95,99; andra 47,20/21,55; copafer 79,99; telhanorte 46,90)",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": ""
+  },
+  {
+   "desc": "Caixa de passagem em PVC 30x30x35 cm (ref. Tigre) — no piso",
+   "unid": "pç",
+   "preco_unit": 78.0,
+   "fonte": "TAG R03 Lista Consolidada l.109",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Caixa de passagem elétrica de piso Tigre."
+  },
+  {
+   "desc": "Caixa metálica de piso 10x5x5 cm c/ anel de regulagem e placa metálica (legenda: \"NO PISO\")",
+   "unid": "pç",
+   "preco_unit": 36.99,
+   "fonte": "VTEX SP 18/10/2026 mediana n=3 (dimensional Wetzel 4x4 alta 39,99 / baixa 36,99; Tramontina 22,99)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Ofertas são 4x4; 4x2 com anel não encontrada."
+  },
+  {
+   "desc": "Conector de emenda automática > 40 A (chuveiro/ar-condicionado)",
+   "unid": "un",
+   "preco_unit": 6.21,
+   "fonte": "VTEX SP 18/10/2026 n=1 (dimensional Wago 221-612, 0,5–6 mm², 41 A)",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Preço por conector."
+  },
+  {
+   "desc": "Conj. c/ 01 Placa Cega c/ Furo 4x2\" (Chuveiros e Ar-Condicionado)",
+   "unid": "un",
+   "preco_unit": 7.5,
+   "fonte": "Obra S R05 LISTA GLOBAL l.479",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Placa cega c/ furo 4x2 (Obra S, INCC 1,00). O conector >40 A é a linha própria (l.25)."
+  },
+  {
+   "desc": "Conj. c/ 01 Placa Cega c/ Furo 4x2\" (Chuveiros e Ar-Condicionado) — ponto de aquecedor/chuveiro 208–230 V c/ conector de emenda automática > 40A",
+   "unid": "cj",
+   "preco_unit": 7.5,
+   "fonte": "Obra S R05 LISTA GLOBAL l.479",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Placa cega c/ furo 4x2 (Obra S, INCC 1,00). O conector >40 A é a linha própria (l.25)."
+  },
+  {
+   "desc": "Conj. c/ 01 Placa Cega c/ Furo 4x2\" (Chuveiros e Ar-Condicionado) — ponto de ar-condicionado 208–230 V c/ conector > 40A",
+   "unid": "cj",
+   "preco_unit": 7.5,
+   "fonte": "Obra S R05 LISTA GLOBAL l.479",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Placa cega c/ furo 4x2 (Obra S, INCC 1,00). O conector >40 A é a linha própria (l.25)."
+  },
+  {
+   "desc": "Conj. c/ 01 Placa Cega c/ Furo 4x2\" — ponto de fogão elétrico 208–230 V c/ conector > 40A",
+   "unid": "cj",
+   "preco_unit": 7.5,
+   "fonte": "Obra S R05 LISTA GLOBAL l.479",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Placa cega c/ furo 4x2 (Obra S, INCC 1,00). O conector >40 A é a linha própria (l.25)."
+  },
+  {
+   "desc": "Conj. c/ 1 Campainha c/ Placa 4\"X 2\" (ponto para campainha)",
+   "unid": "un",
+   "preco_unit": 28.0,
+   "fonte": "TAG R03 Lista Consolidada l.140",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Campainha tipo cigarra c/ placa."
+  },
+  {
+   "desc": "Conj. c/ 1 Interruptor Bipolar Paralelo c/ Placa 4\"x 2\"",
+   "unid": "un",
+   "preco_unit": 22.17,
+   "fonte": "TAG R03 Lista Consolidada l.126 + Δ bipolar SINAPI SP 09/2026 cód. 38064",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Paralelo monopolar TAG 14,50 + Δ bipolar 7,67 (SINAPI 38064 19,17 − TAG simples 11,50)."
+  },
+  {
+   "desc": "Conj. c/ 1 Interruptor Bipolar Simples c/ Placa 4\"x 2\"",
+   "unid": "un",
+   "preco_unit": 19.17,
+   "fonte": "SINAPI SP 09/2026 cód. 38064",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Interruptor bipolar 10 A conj. 4x2 (placa+suporte+módulo)."
+  },
+  {
+   "desc": "Conj. c/ 1 Interruptor Bipolar Simples c/ Placa 4\"x 4\"",
+   "unid": "un",
+   "preco_unit": 21.67,
+   "fonte": "SINAPI SP 09/2026 cód. 38064 + Δ placa 4x4 TAG",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 1 Interruptor Paralelo (bipolar) c/ Placa 4\"x 2\"",
+   "unid": "cj",
+   "preco_unit": 22.17,
+   "fonte": "TAG R03 Lista Consolidada l.126 + Δ bipolar SINAPI SP 09/2026 cód. 38064",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Paralelo monopolar TAG 14,50 + Δ bipolar 7,67 (SINAPI 38064 19,17 − TAG simples 11,50)."
+  },
+  {
+   "desc": "Conj. c/ 1 Interruptor Simples (bipolar) c/ Placa 4\"x 2\"",
+   "unid": "cj",
+   "preco_unit": 19.17,
+   "fonte": "SINAPI SP 09/2026 cód. 38064",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Interruptor bipolar 10 A conj. 4x2 (placa+suporte+módulo)."
+  },
+  {
+   "desc": "Conj. c/ 1 Interruptor Simples (bipolar) c/ Placa 4\"x 4\"",
+   "unid": "cj",
+   "preco_unit": 21.67,
+   "fonte": "SINAPI SP 09/2026 cód. 38064 + Δ placa 4x4 TAG",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 1 Interruptor Simples c/ Placa 4\"x 2\"",
+   "unid": "un",
+   "preco_unit": 11.5,
+   "fonte": "TAG R03 Lista Consolidada l.120",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 1 Placa Cega 4\"X 4\" — caixa de passagem de parede h=baixa",
+   "unid": "cj",
+   "preco_unit": 6.5,
+   "fonte": "TAG R03 Lista Consolidada l.118",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 1 Pulsador de Campainha c/ Placa 4\"X 2\"",
+   "unid": "un",
+   "preco_unit": 13.5,
+   "fonte": "TAG R03 Lista Consolidada l.141",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 1 Tomada 2P+T 10A (220 V) + 01 Interruptor Bipolar Simples c/ Placa 4\"x 2\"",
+   "unid": "un",
+   "preco_unit": 29.67,
+   "fonte": "TAG R03 Lista Consolidada l.137 + Δ bipolar",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 1 Tomada 2P+T 10A + 01 Interruptor Bipolar Simples c/ Placa 4\"x 2\"",
+   "unid": "un",
+   "preco_unit": 29.67,
+   "fonte": "TAG R03 Lista Consolidada l.137 + Δ bipolar",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 1 Tomada 2P+T 10A + 01 Interruptor Simples (bipolar) c/ Placa 4\"x 2\"",
+   "unid": "cj",
+   "preco_unit": 29.67,
+   "fonte": "TAG R03 Lista Consolidada l.137 + Δ bipolar",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 1 Tomada 2P+T 10A + 01 Interruptor Simples (bipolar) c/ Placa 4\"x 4\"",
+   "unid": "cj",
+   "preco_unit": 32.17,
+   "fonte": "TAG R03 Lista Consolidada l.137 + Δ bipolar + Δ 4x4",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 1 Tomada 2P+T 10A + 01 Interruptor Simples c/ Placa 4\"x 2\"",
+   "unid": "un",
+   "preco_unit": 22.0,
+   "fonte": "TAG R03 Lista Consolidada l.137",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 1 Tomada 2P+T 10A + 01 Módulo USB bivolt 2,4A (5 Vcc) c/ Placa 4\"X 2\"",
+   "unid": "un",
+   "preco_unit": 42.0,
+   "fonte": "TAG R03 Lista Consolidada l.132",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 1 Tomada 2P+T 10A + 02 Interruptor Simples c/ Placa 4\"x 2\"",
+   "unid": "un",
+   "preco_unit": 30.0,
+   "fonte": "TAG R03 Lista Consolidada l.139",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 1 Tomada 2P+T 10A/250V c/ Placa 4\"X 2\"",
+   "unid": "un",
+   "preco_unit": 12.0,
+   "fonte": "TAG R03 Lista Consolidada l.131",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Unidades no levantamento: cj/un (equivalentes, 1 conjunto)."
+  },
+  {
+   "desc": "Conj. c/ 1 Tomada 2P+T 10A/250V c/ Placa 4\"X 4\"",
+   "unid": "un",
+   "preco_unit": 14.5,
+   "fonte": "TAG R03 Lista Consolidada l.131 + Δ 4x4",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 1 Tomada 2P+T 10A/250V em caixa de piso",
+   "unid": "cj",
+   "preco_unit": 58.0,
+   "fonte": "TAG R03 Lista Consolidada l.136",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Tomada de piso 10 A 2P+T."
+  },
+  {
+   "desc": "Conj. c/ 1 Tomada 2P+T 20A (115–127 V) + 1 Tomada 2P+T 20A (208–230 V) c/ Placa 4\"X 4\"",
+   "unid": "cj",
+   "preco_unit": 30.5,
+   "fonte": "TAG R03 Lista Consolidada l.135 + Δ20A",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "TAG 10A+20A 4x4 + Δ (2ª tomada 20 A)."
+  },
+  {
+   "desc": "Conj. c/ 1 Tomada 2P+T 20A (127 V) + 1 Tomada 2P+T 20A (220 V) c/ Placa 4\"X 4\"",
+   "unid": "un",
+   "preco_unit": 30.5,
+   "fonte": "TAG R03 Lista Consolidada l.135 + Δ20A",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "TAG 10A+20A 4x4 + Δ (2ª tomada 20 A)."
+  },
+  {
+   "desc": "Conj. c/ 1 Tomada 2P+T 20A + 01 Interruptor Simples c/ Placa 4\"x 2\"",
+   "unid": "un",
+   "preco_unit": 24.5,
+   "fonte": "TAG R03 Lista Consolidada l.137 + Δ20A",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 1 Tomada 2P+T 20A + 02 Interruptor Bipolar Simples c/ Placa 4\"x 4\"",
+   "unid": "un",
+   "preco_unit": 50.34,
+   "fonte": "TAG R03 Lista Consolidada l.139 + Δ20A + 2×Δ bipolar + Δ 4x4",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 1 Tomada 2P+T 20A + 02 Interruptor Simples c/ Placa 4\"x 2\"",
+   "unid": "un",
+   "preco_unit": 32.5,
+   "fonte": "TAG R03 Lista Consolidada l.139 + Δ20A",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 1 Tomada 2P+T 20A + 02 Interruptor Simples c/ Placa 4\"x 4\"",
+   "unid": "un",
+   "preco_unit": 35.0,
+   "fonte": "TAG R03 Lista Consolidada l.139 + Δ20A + Δ 4x4",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 1 Tomada 2P+T 20A/250V (220 V) c/ Placa 4\"X 2\"",
+   "unid": "un",
+   "preco_unit": 14.5,
+   "fonte": "TAG R03 Lista Consolidada l.130",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 1 Tomada 2P+T 20A/250V c/ Placa 4\"X 2\"",
+   "unid": "un",
+   "preco_unit": 14.5,
+   "fonte": "TAG R03 Lista Consolidada l.130",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Unidades no levantamento: cj/un (equivalentes, 1 conjunto)."
+  },
+  {
+   "desc": "Conj. c/ 1 Tomada 2P+T 20A/250V c/ Placa 4\"X 2\" (208–230 V)",
+   "unid": "cj",
+   "preco_unit": 14.5,
+   "fonte": "TAG R03 Lista Consolidada l.130",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 1 Tomada 2P+T 20A/250V em caixa de piso (208–230 V)",
+   "unid": "cj",
+   "preco_unit": 62.0,
+   "fonte": "Obra S R05 LISTA GLOBAL l.475",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Conjunto tomada 20 A de piso (Obra S, INCC 1,00)."
+  },
+  {
+   "desc": "Conj. c/ 2 Interruptor Simples (bipolar) c/ Placa 4\"x 2\"",
+   "unid": "cj",
+   "preco_unit": 33.84,
+   "fonte": "TAG R03 Lista Consolidada l.121 + 2×Δ bipolar",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 2 Interruptor Simples c/ Placa 4\"x 2\"",
+   "unid": "un",
+   "preco_unit": 18.5,
+   "fonte": "TAG R03 Lista Consolidada l.121",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 2 Tomada 2P+T 10A/250V c/ Placa 4\"X 2\"",
+   "unid": "un",
+   "preco_unit": 21.5,
+   "fonte": "TAG R03 Lista Consolidada l.133",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Unidades no levantamento: cj/un (equivalentes, 1 conjunto)."
+  },
+  {
+   "desc": "Conj. c/ 2 Tomada 2P+T 10A/250V c/ Placa 4\"X 4\"",
+   "unid": "un",
+   "preco_unit": 24.0,
+   "fonte": "TAG R03 Lista Consolidada l.134",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Unidades no levantamento: cj/un (equivalentes, 1 conjunto)."
+  },
+  {
+   "desc": "Conj. c/ 2 Tomada 2P+T 20A/250V (220 V) c/ Placa 4\"X 2\"",
+   "unid": "un",
+   "preco_unit": 26.5,
+   "fonte": "TAG R03 Lista Consolidada l.133 + 2×Δ20A",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 2 Tomada 2P+T 20A/250V c/ Placa 4\"X 2\"",
+   "unid": "un",
+   "preco_unit": 26.5,
+   "fonte": "TAG R03 Lista Consolidada l.133 + 2×Δ20A",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 2 Tomada 2P+T 20A/250V c/ Placa 4\"X 2\" (208–230 V)",
+   "unid": "cj",
+   "preco_unit": 26.5,
+   "fonte": "TAG R03 Lista Consolidada l.133 + 2×Δ20A",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 2 Tomada 2P+T 20A/250V c/ Placa 4\"X 4\"",
+   "unid": "un",
+   "preco_unit": 29.0,
+   "fonte": "TAG R03 Lista Consolidada l.134 + 2×Δ20A",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Unidades no levantamento: cj/un (equivalentes, 1 conjunto)."
+  },
+  {
+   "desc": "Conj. c/ 3 Interruptor Simples (bipolar) c/ Placa 4\"x 4\"",
+   "unid": "cj",
+   "preco_unit": 51.51,
+   "fonte": "TAG R03 Lista Consolidada l.122 + 3×Δ bipolar + Δ 4x4",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 3 Interruptor Simples c/ Placa 4\"x 2\"",
+   "unid": "un",
+   "preco_unit": 26.0,
+   "fonte": "TAG R03 Lista Consolidada l.122",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Eletroduto Corrugado Flexível (Amarelo) Ø1\" (Embutido em Parede) — descidas/subidas aos pontos",
+   "unid": "m",
+   "preco_unit": 1.55,
+   "fonte": "TAG R03 Lista Consolidada l.30",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Eletroduto Corrugado Flexível (Amarelo) Ø1\" (Embutido em Parede) — descidas/subidas aos pontos e quadros",
+   "unid": "m",
+   "preco_unit": 1.55,
+   "fonte": "TAG R03 Lista Consolidada l.30",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Eletroduto Corrugado Flexível (Amarelo) Ø1.1/4\" (Embutido em Parede) — descidas/subidas aos pontos",
+   "unid": "m",
+   "preco_unit": 3.2,
+   "fonte": "TAG R03 Lista Consolidada l.34",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Não há corrugado amarelo 40 mm na linha Tigreflex (16–32 mm); usado o laranja reforçado 1.1/4\" do TAG."
+  },
+  {
+   "desc": "Eletroduto Corrugado Flexível (Amarelo) Ø1.1/4\" (Embutido em Parede) — descidas/subidas aos pontos e quadros",
+   "unid": "m",
+   "preco_unit": 3.2,
+   "fonte": "TAG R03 Lista Consolidada l.34",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Não há corrugado amarelo 40 mm na linha Tigreflex (16–32 mm); usado o laranja reforçado 1.1/4\" do TAG."
+  },
+  {
+   "desc": "Eletroduto Corrugado Flexível (Amarelo) Ø1.1/4\" (Embutido em Parede) — entre caixas empilhadas",
+   "unid": "m",
+   "preco_unit": 3.2,
+   "fonte": "TAG R03 Lista Consolidada l.34",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Não há corrugado amarelo 40 mm na linha Tigreflex (16–32 mm); usado o laranja reforçado 1.1/4\" do TAG."
+  },
+  {
+   "desc": "Eletroduto Corrugado Flexível (Amarelo) Ø3/4\" (Embutido em Parede)",
+   "unid": "m",
+   "preco_unit": 1.05,
+   "fonte": "TAG R03 Lista Consolidada l.29",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Eletroduto Corrugado Flexível (Amarelo) Ø3/4\" (Embutido em Parede) — descidas/subidas aos pontos",
+   "unid": "m",
+   "preco_unit": 1.05,
+   "fonte": "TAG R03 Lista Consolidada l.29",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Eletroduto Corrugado Flexível (Amarelo) Ø3/4\" (Embutido em Parede) — descidas/subidas aos pontos e quadros",
+   "unid": "m",
+   "preco_unit": 1.05,
+   "fonte": "TAG R03 Lista Consolidada l.29",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Eletroduto Corrugado Flexível (Amarelo) Ø3/4\" (Embutido em Parede) — entre caixas empilhadas",
+   "unid": "m",
+   "preco_unit": 1.05,
+   "fonte": "TAG R03 Lista Consolidada l.29",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Eletroduto Corrugado Flexível Reforçado (Laranja) Ø1\" (Embutido na Laje ou Piso)",
+   "unid": "m",
+   "preco_unit": 1.95,
+   "fonte": "TAG R03 Lista Consolidada l.31",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Eletroduto Corrugado Flexível Reforçado (Laranja) Ø1.1/4\" (Embutido na Laje ou Piso)",
+   "unid": "m",
+   "preco_unit": 3.2,
+   "fonte": "TAG R03 Lista Consolidada l.34",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Eletroduto Corrugado Flexível Reforçado (Laranja) Ø3/4\" (Embutido na Laje ou Piso)",
+   "unid": "m",
+   "preco_unit": 1.45,
+   "fonte": "TAG R03 Lista Consolidada l.33",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Eletroduto de aço galvanizado a fogo Ø3/4\" (aparente — área externa)",
+   "unid": "m",
+   "preco_unit": 20.67,
+   "fonte": "TAG R03 Lista Consolidada l.59",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 62,00/barra 3 m ÷ 3 (tipo pesado NBR 5598)."
+  },
+  {
+   "desc": "Eletroduto de aço galvanizado a fogo Ø3/4\" (aparente — área externa) — descidas/subidas aos pontos e quadros",
+   "unid": "m",
+   "preco_unit": 20.67,
+   "fonte": "TAG R03 Lista Consolidada l.59",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 62,00/barra 3 m ÷ 3 (tipo pesado NBR 5598)."
+  },
+  {
+   "desc": "Eletroduto rígido de PVC Ø3/4\" (aparente — área interna)",
+   "unid": "m",
+   "preco_unit": 4.5,
+   "fonte": "TAG R03 Lista Consolidada l.82",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 13,50/barra 3 m ÷ 3."
+  },
+  {
+   "desc": "Eletroduto rígido de PVC Ø3/4\" (aparente — área interna) — descidas/subidas aos pontos e quadros",
+   "unid": "m",
+   "preco_unit": 4.5,
+   "fonte": "TAG R03 Lista Consolidada l.82",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 13,50/barra 3 m ÷ 3."
+  },
+  {
+   "desc": "Luminária de embutir p/ 2 lâmpadas fluorescentes compactas 26W",
+   "unid": "un",
+   "preco_unit": 91.88,
+   "fonte": "VTEX SP 18/10/2026 mediana n=8 (telhanorte Bonin 2×FC E27 79,90/95,90/79,90/79,90, Tualux 53,90/49,90/93,90; andra Save Energy 75,35) + 2 lâmpadas",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Luminária 79,90 + 2 lâmpadas LED bulbo E27 (copafer 4,99/6,99, mediana 5,99)."
+  },
+  {
+   "desc": "Luminária de embutir p/ lâmpada fluorescente compacta 26W",
+   "unid": "un",
+   "preco_unit": 50.25,
+   "fonte": "VTEX SP 18/10/2026 mediana n=3 (andra Revoluz embutir 1×E27 44,26/50,12/42,21) + lâmpada",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Luminária 44,26 + lâmpada LED E27 5,99."
+  },
+  {
+   "desc": "Luminária de embutir p/ lâmpada fluorescente compacta 26W (h=teto)",
+   "unid": "unid.",
+   "preco_unit": 50.25,
+   "fonte": "VTEX SP 18/10/2026 mediana n=3 (andra Revoluz embutir 1×E27 44,26/50,12/42,21) + lâmpada",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Luminária 44,26 + lâmpada LED E27 5,99."
+  },
+  {
+   "desc": "Luminária de sobrepor p/ 2 lâmpadas fluorescentes 16W (ponto embutido na laje)",
+   "unid": "unid.",
+   "preco_unit": 118.02,
+   "fonte": "VTEX SP 18/10/2026 mediana n=6 (andra Revoluz 244,10, Light Tool 106,01/121,12/114,92; dimensional hermética 600 mm 69,99; telhanorte Tualux 154,90)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Sem lâmpadas. 1 un."
+  },
+  {
+   "desc": "Luminária de sobrepor p/ 2 lâmpadas fluorescentes 32W (ponto embutido na laje)",
+   "unid": "unid.",
+   "preco_unit": 155.29,
+   "fonte": "VTEX SP 18/10/2026 mediana n=10 (calha/sobrepor 2×T8 120 cm) + 2 tubos LED 18W (mediana n=13)",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Luminária 132,31 + 2 tubos T8 LED 18 W 11,49 (equivalente LED do 2×32 W). Conferência: SINAPI nacional 3799 (2×36 W completa) 142,23 — inativo em SP."
+  },
+  {
+   "desc": "Luminária de sobrepor p/ 2 lâmpadas fluorescentes 32W (ponto embutido na parede, h=alta)",
+   "unid": "unid.",
+   "preco_unit": 155.29,
+   "fonte": "VTEX SP 18/10/2026 mediana n=10 (calha/sobrepor 2×T8 120 cm) + 2 tubos LED 18W (mediana n=13)",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Luminária 132,31 + 2 tubos T8 LED 18 W 11,49 (equivalente LED do 2×32 W). Conferência: SINAPI nacional 3799 (2×36 W completa) 142,23 — inativo em SP."
+  },
+  {
+   "desc": "Luminária de sobrepor p/ lâmpada 2x32W (ponto embutido na laje)",
+   "unid": "un",
+   "preco_unit": 155.29,
+   "fonte": "VTEX SP 18/10/2026 mediana n=10 (calha/sobrepor 2×T8 120 cm) + 2 tubos LED 18W (mediana n=13)",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Luminária 132,31 + 2 tubos T8 LED 18 W 11,49 (equivalente LED do 2×32 W). Conferência: SINAPI nacional 3799 (2×36 W completa) 142,23 — inativo em SP."
+  },
+  {
+   "desc": "Luminária de sobrepor p/ lâmpada 2x32W (ponto embutido na parede)",
+   "unid": "un",
+   "preco_unit": 155.29,
+   "fonte": "VTEX SP 18/10/2026 mediana n=10 (calha/sobrepor 2×T8 120 cm) + 2 tubos LED 18W (mediana n=13)",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Luminária 132,31 + 2 tubos T8 LED 18 W 11,49 (equivalente LED do 2×32 W). Conferência: SINAPI nacional 3799 (2×36 W completa) 142,23 — inativo em SP."
+  },
+  {
+   "desc": "Luz de obstáculo (balizador aéreo) c/ lâmpada 60W",
+   "unid": "unid.",
+   "preco_unit": 185.0,
+   "fonte": "TAG R03 Lista Consolidada l.241",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Sinalizador de obstáculo c/ relé fotoelétrico (TAG é duplo; projeto pede simples 60 W)."
+  },
+  {
+   "desc": "Ponto de alimentação do exaustor mecânico (cabo flexível multipolar 0,6/1 kV)",
+   "unid": "un",
+   "preco_unit": 0,
+   "fonte": "—",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Ponto: cabo multipolar e caixa nas linhas próprias."
+  },
+  {
+   "desc": "Ponto de luz (decoração)",
+   "unid": "un",
+   "preco_unit": 0,
+   "fonte": "exclusão da planilha: equipamento fora; infraestrutura do ponto já levantada",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Decisão do coordenador: a planilha leva somente o ponto; luminária/equipamento é do paisagismo, decoração ou piscina."
+  },
+  {
+   "desc": "Ponto de luz (paisagismo)",
+   "unid": "un",
+   "preco_unit": 0,
+   "fonte": "exclusão da planilha: equipamento fora; infraestrutura do ponto já levantada",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Decisão do coordenador: a planilha leva somente o ponto; luminária/equipamento é do paisagismo, decoração ou piscina."
+  },
+  {
+   "desc": "Ponto p/ LED embutido 3W (paisagismo)",
+   "unid": "unid.",
+   "preco_unit": 0,
+   "fonte": "exclusão da planilha: equipamento fora; infraestrutura do ponto já levantada",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Decisão do coordenador: a planilha leva somente o ponto; luminária/equipamento é do paisagismo, decoração ou piscina."
+  },
+  {
+   "desc": "Ponto p/ LED embutido no piso 3W (paisagismo)",
+   "unid": "un",
+   "preco_unit": 0,
+   "fonte": "exclusão da planilha: equipamento fora; infraestrutura do ponto já levantada",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Decisão do coordenador: a planilha leva somente o ponto; luminária/equipamento é do paisagismo, decoração ou piscina."
+  },
+  {
+   "desc": "Ponto p/ LED pendente 5W (paisagismo)",
+   "unid": "un",
+   "preco_unit": 0,
+   "fonte": "exclusão da planilha: equipamento fora; infraestrutura do ponto já levantada",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Decisão do coordenador: a planilha leva somente o ponto; luminária/equipamento é do paisagismo, decoração ou piscina."
+  },
+  {
+   "desc": "Ponto p/ alarme PNE áudio visual intermitente c/ transmissor sem fio",
+   "unid": "unid.",
+   "preco_unit": 385.0,
+   "fonte": "TAG R03 Lista Consolidada l.156",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Conferido: NÃO é o mesmo aparelho da l.4 (l.4 vem da infra-pavimentos, 2 un nos pavimentos; esta vem da infra-subsolo-terreo, 1 un no térreo). Mantido o dispositivo PNE."
+  },
+  {
+   "desc": "Ponto p/ balizador 4W (paisagismo)",
+   "unid": "un",
+   "preco_unit": 0,
+   "fonte": "exclusão da planilha: equipamento fora; infraestrutura do ponto já levantada",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Decisão do coordenador: a planilha leva somente o ponto; luminária/equipamento é do paisagismo, decoração ou piscina. Unidades no levantamento: un/unid. (equivalentes, 1 conjunto)."
+  },
+  {
+   "desc": "Ponto p/ luminária subaquática 9W (piscina)",
+   "unid": "un",
+   "preco_unit": 0,
+   "fonte": "exclusão da planilha: equipamento fora; infraestrutura do ponto já levantada",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Decisão do coordenador: a planilha leva somente o ponto; luminária/equipamento é do paisagismo, decoração ou piscina."
+  },
+  {
+   "desc": "Ponto p/ lâmpada dicróica embutida 5W (decoração)",
+   "unid": "unid.",
+   "preco_unit": 0,
+   "fonte": "exclusão da planilha: equipamento fora; infraestrutura do ponto já levantada",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Decisão do coordenador: a planilha leva somente o ponto; luminária/equipamento é do paisagismo, decoração ou piscina."
+  },
+  {
+   "desc": "Ponto p/ perfil embutido de LED (decoração)",
+   "unid": "un",
+   "preco_unit": 0,
+   "fonte": "exclusão da planilha: equipamento fora; infraestrutura do ponto já levantada",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Decisão do coordenador: a planilha leva somente o ponto; luminária/equipamento é do paisagismo, decoração ou piscina."
+  },
+  {
+   "desc": "Ponto p/ peça para pergolado 3W (paisagismo)",
+   "unid": "un",
+   "preco_unit": 0,
+   "fonte": "exclusão da planilha: equipamento fora; infraestrutura do ponto já levantada",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Decisão do coordenador: a planilha leva somente o ponto; luminária/equipamento é do paisagismo, decoração ou piscina. Unidades no levantamento: un/unid. (equivalentes, 1 conjunto)."
+  },
+  {
+   "desc": "Ponto p/ poste 1 pétala h=450 cm 26W (paisagismo)",
+   "unid": "un",
+   "preco_unit": 0,
+   "fonte": "exclusão da planilha: equipamento fora; infraestrutura do ponto já levantada",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Decisão do coordenador: a planilha leva somente o ponto; luminária/equipamento é do paisagismo, decoração ou piscina."
+  },
+  {
+   "desc": "Ponto p/ poste h=4,50 m 26W (paisagismo)",
+   "unid": "unid.",
+   "preco_unit": 0,
+   "fonte": "exclusão da planilha: equipamento fora; infraestrutura do ponto já levantada",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Decisão do coordenador: a planilha leva somente o ponto; luminária/equipamento é do paisagismo, decoração ou piscina."
+  },
+  {
+   "desc": "Ponto p/ projetor 8W (paisagismo)",
+   "unid": "unid.",
+   "preco_unit": 0,
+   "fonte": "exclusão da planilha: equipamento fora; infraestrutura do ponto já levantada",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Decisão do coordenador: a planilha leva somente o ponto; luminária/equipamento é do paisagismo, decoração ou piscina."
+  },
+  {
+   "desc": "Ponto p/ projetor LED 6W (paisagismo)",
+   "unid": "un",
+   "preco_unit": 0,
+   "fonte": "exclusão da planilha: equipamento fora; infraestrutura do ponto já levantada",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Decisão do coordenador: a planilha leva somente o ponto; luminária/equipamento é do paisagismo, decoração ou piscina. Unidades no levantamento: un/unid. (equivalentes, 1 conjunto)."
+  },
+  {
+   "desc": "Ponto p/ projetor de piso 8W (paisagismo)",
+   "unid": "un",
+   "preco_unit": 0,
+   "fonte": "exclusão da planilha: equipamento fora; infraestrutura do ponto já levantada",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Decisão do coordenador: a planilha leva somente o ponto; luminária/equipamento é do paisagismo, decoração ou piscina. Unidades no levantamento: un/unid. (equivalentes, 1 conjunto)."
+  },
+  {
+   "desc": "Ponto p/ skyled quadrada 20W (paisagismo)",
+   "unid": "un",
+   "preco_unit": 0,
+   "fonte": "exclusão da planilha: equipamento fora; infraestrutura do ponto já levantada",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Decisão do coordenador: a planilha leva somente o ponto; luminária/equipamento é do paisagismo, decoração ou piscina. Unidades no levantamento: un/unid. (equivalentes, 1 conjunto)."
+  },
+  {
+   "desc": "Ref. Projeto: Ponto de Luz no Teto (luminária até 100 VA, embutida na laje)",
+   "unid": "unid.",
+   "preco_unit": 0,
+   "fonte": "—",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Ponto de carga (≤100 VA) sem luminária especificada: caixa, eletroduto e cabo estão nas linhas próprias; o TAG não precifica luminária em ponto de teto de apto. Se o operador quiser entregar com plafonier/soquete, cotar à parte."
+  },
+  {
+   "desc": "Ref. Projeto: Ponto de Luz no Teto (lâmpada até 100 VA)",
+   "unid": "un",
+   "preco_unit": 0,
+   "fonte": "—",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Ponto de carga (≤100 VA) sem luminária especificada: caixa, eletroduto e cabo estão nas linhas próprias; o TAG não precifica luminária em ponto de teto de apto. Se o operador quiser entregar com plafonier/soquete, cotar à parte."
+  },
+  {
+   "desc": "Ref. Projeto: Ponto de Luz no Teto classe II (lâmpada até 100 VA)",
+   "unid": "un",
+   "preco_unit": 0,
+   "fonte": "—",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Ponto de carga (≤100 VA) sem luminária especificada: caixa, eletroduto e cabo estão nas linhas próprias; o TAG não precifica luminária em ponto de teto de apto. Se o operador quiser entregar com plafonier/soquete, cotar à parte."
+  },
+  {
+   "desc": "Sensor de presença de parede (interruptor automático, 3 a 5 min) c/ Placa 4\"x 2\"",
+   "unid": "cj",
+   "preco_unit": 32.0,
+   "fonte": "TAG R03 Lista Consolidada l.226",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Sensor de presença de parede, programado 3 a 5 min (ref. projeto)",
+   "unid": "un",
+   "preco_unit": 32.0,
+   "fonte": "TAG R03 Lista Consolidada l.226",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Sensor de presença de teto (3 a 5 min) — cx. oct. 10x10 h=teto",
+   "unid": "unid.",
+   "preco_unit": 38.0,
+   "fonte": "TAG R03 Lista Consolidada l.225",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Sensor de presença de teto, programado 3 a 5 min (ref. projeto)",
+   "unid": "un",
+   "preco_unit": 38.0,
+   "fonte": "TAG R03 Lista Consolidada l.225",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Tomada 2P+T 10A/250V (legenda sem caixa: \"TOMADA 2P+T - 10A ... h=BAIXA\")",
+   "unid": "cj",
+   "preco_unit": 12.0,
+   "fonte": "TAG R03 Lista Consolidada l.131",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Adotado conj. c/ placa 4x2."
+  },
+  {
+   "desc": "Tomada 2P+T 10A/250V (legenda sem caixa: \"TOMADA 2P+T - 10A ... h=MEDIA\")",
+   "unid": "cj",
+   "preco_unit": 12.0,
+   "fonte": "TAG R03 Lista Consolidada l.131",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Adotado conj. c/ placa 4x2."
+  },
+  {
+   "desc": "Transformador de separação de segurança 220/12 V 100 VA (IEC 61558-2-6)",
+   "unid": "un",
+   "preco_unit": 185.0,
+   "fonte": "TAG R03 Lista Consolidada l.223",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "TAG 110/220 V p/ 12 V (potência não declarada no TAG)."
+  },
+  {
+   "desc": "Unidade autônoma de aclaramento p/ lâmpada fluorescente compacta 11W (parede)",
+   "unid": "un",
+   "preco_unit": 22.0,
+   "fonte": "TAG R03 Lista Consolidada l.216",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Bloco autônomo de emergência (TAG, LED). Unidade de FC 11 W pedida no projeto custa mais; SINAPI 38774 nacional (30 LEDs) 12,31."
+  },
+  {
+   "desc": "Unidade autônoma de aclaramento p/ lâmpada fluorescente compacta 11W (teto)",
+   "unid": "un",
+   "preco_unit": 22.0,
+   "fonte": "TAG R03 Lista Consolidada l.216",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Bloco autônomo de emergência (TAG, LED). Unidade de FC 11 W pedida no projeto custa mais; SINAPI 38774 nacional (30 LEDs) 12,31."
+  },
+  {
+   "desc": "Unidade autônoma de iluminação de emergência (fluor. compacta 11W) na parede, h=2,30",
+   "unid": "unid.",
+   "preco_unit": 22.0,
+   "fonte": "TAG R03 Lista Consolidada l.216",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Bloco autônomo de emergência (TAG, LED). Unidade de FC 11 W pedida no projeto custa mais; SINAPI 38774 nacional (30 LEDs) 12,31."
+  },
+  {
+   "desc": "Unidade autônoma de iluminação de emergência (fluor. compacta 11W) no teto",
+   "unid": "unid.",
+   "preco_unit": 22.0,
+   "fonte": "TAG R03 Lista Consolidada l.216",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Bloco autônomo de emergência (TAG, LED). Unidade de FC 11 W pedida no projeto custa mais; SINAPI 38774 nacional (30 LEDs) 12,31."
+  },
+  {
+   "desc": "Curva horizontal p/ eletrocalha 300x100 mm (45°/90° conforme desenho)",
+   "unid": "pç",
+   "preco_unit": 61.26,
+   "fonte": "VTEX SP 18/10/2026 n=1 (andra Kennedy CKE514 30x10 90° R150)",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Lisa e perfurada mesmo preço."
+  },
+  {
+   "desc": "Eletroduto Corrugado Flexível Reforçado (Laranja) Ønão indicado (Embutido na Laje ou Piso)",
+   "unid": "m",
+   "preco_unit": 1.45,
+   "fonte": "TAG R03 Lista Consolidada l.33",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Ø não indicado: adotado 3/4\"."
+  },
+  {
+   "desc": "Eletroduto rígido de PVC Ø não indicado (aparente — área interna)",
+   "unid": "m",
+   "preco_unit": 4.5,
+   "fonte": "TAG R03 Lista Consolidada l.82",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Ø não indicado: adotado 3/4\"."
+  },
+  {
+   "desc": "Terminal/fechamento de eletrocalha 300x100 mm (ponta)",
+   "unid": "pç",
+   "preco_unit": 42.0,
+   "fonte": "TAG R03 Lista Consolidada l.48 × largura (300/200)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Sem oferta 300x100 na coleta; chapa de fechamento ~ massa de uma emenda: emenda interna 200x100 TAG 28,00 × 1,5."
+  },
+  {
+   "desc": "Tê horizontal p/ eletrocalha 300x100 mm",
+   "unid": "pç",
+   "preco_unit": 79.98,
+   "fonte": "VTEX SP 18/10/2026 andra Kennedy tê 20x10 50,88 × (curva 30x10 61,26 ÷ curva 20x10 38,97)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Sem oferta de tê 30x10; escalado pela razão das curvas da mesma linha."
+  },
+  {
+   "desc": "Caixa de passagem 10x10x5 cm (parede, h=BAIXA)",
+   "unid": "un",
+   "preco_unit": 2.8,
+   "fonte": "TAG R03 Lista Consolidada l.41",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "10x10x5 = caixa 4x4 de embutir (placa cega em linha própria)."
+  },
+  {
+   "desc": "Caixa de passagem aparente (bloco CXP_10APARENTE, sem amostra na legenda)",
+   "unid": "un",
+   "preco_unit": 47.05,
+   "fonte": "VTEX SP 18/10/2026 mediana n=6 (caixa passagem sobrepor alumínio 10x10x6 c/ tampa: dimensional 43,99/95,99; andra 47,20/21,55; copafer 79,99; telhanorte 46,90)",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": ""
+  },
+  {
+   "desc": "Caixa de passagem com tampa parafusada 15x15x8 cm (teto)",
+   "unid": "un",
+   "preco_unit": 48.0,
+   "fonte": "TAG R03 Lista Consolidada l.111",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "TAG 15x15x10 sobrepor epóxi (8 cm × 10 cm de profundidade)."
+  },
+  {
+   "desc": "Caixa de passagem em PVC 30x30x35 cm",
+   "unid": "un",
+   "preco_unit": 78.0,
+   "fonte": "TAG R03 Lista Consolidada l.109",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Caixa de passagem elétrica de piso Tigre."
+  },
+  {
+   "desc": "Caixa de passagem em alvenaria subterrânea (tamanho indicado em projeto)",
+   "unid": "un",
+   "preco_unit": 285.0,
+   "fonte": "TAG R03 Lista Consolidada l.103",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Caixa em alvenaria c/ tampa FºFº (TAG 60x35x50); tamanho do projeto não lido aqui."
+  },
+  {
+   "desc": "Caixa de passagem octogonal 10x10 (teto)",
+   "unid": "un",
+   "preco_unit": 2.5,
+   "fonte": "TAG R03 Lista Consolidada l.42",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Cap PVC Ø4\"",
+   "unid": "un",
+   "preco_unit": 5.99,
+   "fonte": "VTEX SP 18/10/2026 n=1 (dimensional Tigre cap esgoto 100 mm)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": ""
+  },
+  {
+   "desc": "Caixa 4\" X 2\" (CX. 10x5x5 cm do projeto; material não indicado)",
+   "unid": "un",
+   "preco_unit": 1.45,
+   "fonte": "TAG R03 Lista Consolidada l.40",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Material não indicado: adotado PVC estampada."
+  },
+  {
+   "desc": "Caixa 4\" X 4\" (CX. 10x10x5 cm do projeto; material não indicado)",
+   "unid": "un",
+   "preco_unit": 2.8,
+   "fonte": "TAG R03 Lista Consolidada l.41",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Material não indicado: adotado PVC estampada."
+  },
+  {
+   "desc": "Caixa octogonal 4\" X 4\" c/ tampa (CX. OCT. 10x10 cm do projeto; material não indicado)",
+   "unid": "un",
+   "preco_unit": 2.5,
+   "fonte": "TAG R03 Lista Consolidada l.42",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Material não indicado: adotado PVC."
+  },
+  {
+   "desc": "Curva 90° p/ eletroduto Ø não indicado (sigla ####) (descida/subida ao quadro)",
+   "unid": "un",
+   "preco_unit": 6.5,
+   "fonte": "TAG R03 Lista Consolidada l.69",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Ø não indicado: adotado 3/4\"."
+  },
+  {
+   "desc": "Curva 90° p/ eletroduto Ø1\" (descida/subida ao quadro)",
+   "unid": "un",
+   "preco_unit": 9.5,
+   "fonte": "TAG R03 Lista Consolidada l.70",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Curva 90° longa PVC roscável."
+  },
+  {
+   "desc": "Curva 90° p/ eletroduto Ø1.1/2\" (descida/subida ao quadro)",
+   "unid": "un",
+   "preco_unit": 4.82,
+   "fonte": "SINAPI SP 09/2026 cód. 1875",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Curva 90° longa PVC roscável."
+  },
+  {
+   "desc": "Curva 90° p/ eletroduto Ø1.1/4\" (descida/subida ao quadro)",
+   "unid": "un",
+   "preco_unit": 3.98,
+   "fonte": "SINAPI SP 09/2026 cód. 1874",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Curva 90° longa PVC roscável. Obs.: SINAPI fica abaixo do TAG (1\" = 9,50)."
+  },
+  {
+   "desc": "Curva 90° p/ eletroduto Ø3/4\" (descida/subida ao quadro)",
+   "unid": "un",
+   "preco_unit": 6.5,
+   "fonte": "TAG R03 Lista Consolidada l.69",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Curva 90° longa PVC roscável."
+  },
+  {
+   "desc": "Caixa de passagem em chapa de ferro nº 16, 20x20x10 cm, c/ dispositivo p/ selagem (lacre) — DETALHE 'CX. DE PASSAGEM EM CH. DE FERRO C/ DISP. P/ SELAGEM'",
+   "unid": "pç",
+   "preco_unit": 62.0,
+   "fonte": "TAG R03 Lista Consolidada l.99",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Caixa metálica 20x20x10; dispositivo de lacre não precificado à parte."
+  },
+  {
+   "desc": "Eletroduto rígido de PVC Ø1.1/2\" (aparente — área interna)",
+   "unid": "m",
+   "preco_unit": 12.0,
+   "fonte": "TAG R03 Lista Consolidada l.60",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 36,00/barra 3 m ÷ 3."
+  },
+  {
+   "desc": "Caixa de passagem 15x15x8 cm (anotada na planta)",
+   "unid": "pç",
+   "preco_unit": 48.0,
+   "fonte": "TAG R03 Lista Consolidada l.111",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "TAG 15x15x10 sobrepor epóxi (8 cm × 10 cm de profundidade)."
+  },
+  {
+   "desc": "Chave boia p/ comando de motobombas (níveis no projeto de hidráulica)",
+   "unid": "unid.",
+   "preco_unit": 48.0,
+   "fonte": "TAG R03 Lista Consolidada l.145",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Bóia elétrica."
+  },
+  {
+   "desc": "Conj. c/ 1 Placa Cega 4\"X 4\" — caixa de passagem (cx. 10x10x5)",
+   "unid": "cj",
+   "preco_unit": 6.5,
+   "fonte": "TAG R03 Lista Consolidada l.118",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Eletroduto rígido de PVC Ø1\" (aparente — área interna) — descidas/subidas aos pontos e quadros",
+   "unid": "m",
+   "preco_unit": 7.33,
+   "fonte": "TAG R03 Lista Consolidada l.66",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 22,00/barra 3 m ÷ 3."
+  },
+  {
+   "desc": "Box curvo p/ eletroduto flexível Ø1\" (junta de dilatação)",
+   "unid": "pç",
+   "preco_unit": 14.14,
+   "fonte": "VTEX SP 18/10/2026 mediana n=3 (dimensional 14,14 / 10,99; andra 19,08)",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": ""
+  },
+  {
+   "desc": "Box curvo p/ eletroduto flexível Ø1.1/2\" (junta de dilatação)",
+   "unid": "pç",
+   "preco_unit": 36.33,
+   "fonte": "VTEX SP 18/10/2026 mediana n=4 (andra 34,66 / 42,52; dimensional 37,99 / 33,99)",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": ""
+  },
+  {
+   "desc": "Box curvo p/ eletroduto flexível Ø1.1/4\" (junta de dilatação)",
+   "unid": "pç",
+   "preco_unit": 26.74,
+   "fonte": "VTEX SP 18/10/2026 mediana n=4 (andra 28,13 / 26,48; dimensional 23,99 / 26,99)",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": ""
+  },
+  {
+   "desc": "Box curvo p/ eletroduto flexível Ø2.1/2\" (junta de dilatação)",
+   "unid": "pç",
+   "preco_unit": 468.25,
+   "fonte": "VTEX SP 18/10/2026 mediana n=2 (dimensional Tramontina 644,99; andra Wetzel 291,51)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Dispersão alta; 2 un."
+  },
+  {
+   "desc": "Box curvo p/ eletroduto flexível Ø3/4\" (junta de dilatação)",
+   "unid": "pç",
+   "preco_unit": 11.69,
+   "fonte": "VTEX SP 18/10/2026 mediana n=3 (dimensional Wetzel 12,99 / Tramontina 8,39; andra Tramontina 11,69)",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": ""
+  },
+  {
+   "desc": "Caixa octogonal 4\"x4\" c/ prolongador (junta de dilatação)",
+   "unid": "pç",
+   "preco_unit": 13.17,
+   "fonte": "TAG R03 Lista Consolidada l.42 + VTEX SP 18/10/2026 prolongador mediana n=3 (Tigre 10,99/4,59/10,67)",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Caixa 2,50 + prolongador 10,67."
+  },
+  {
+   "desc": "Eletroduto flexível Ø1\" (junta de dilatação)",
+   "unid": "m",
+   "preco_unit": 13.79,
+   "fonte": "SINAPI SP 09/2026 cód. 2501",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Sealtubo."
+  },
+  {
+   "desc": "Eletroduto flexível Ø1.1/2\" (junta de dilatação)",
+   "unid": "m",
+   "preco_unit": 26.79,
+   "fonte": "SINAPI SP 09/2026 cód. 2503",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Sealtubo."
+  },
+  {
+   "desc": "Eletroduto flexível Ø1.1/4\" (junta de dilatação)",
+   "unid": "m",
+   "preco_unit": 20.81,
+   "fonte": "SINAPI SP 09/2026 cód. 2502",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Sealtubo."
+  },
+  {
+   "desc": "Eletroduto flexível Ø2.1/2\" (junta de dilatação)",
+   "unid": "m",
+   "preco_unit": 55.61,
+   "fonte": "SINAPI SP 09/2026 cód. 2505",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Sealtubo."
+  },
+  {
+   "desc": "Eletroduto flexível Ø3/4\" (junta de dilatação)",
+   "unid": "m",
+   "preco_unit": 10.52,
+   "fonte": "SINAPI SP 09/2026 cód. 2504",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Flexível na junta = Sealtubo (aço galv. c/ PVC), coerente com o box curvo."
+  },
+  {
+   "desc": "Caixa de passagem 15x15x8 cm (barrilete, rota do 1IN1)",
+   "unid": "un",
+   "preco_unit": 48.0,
+   "fonte": "TAG R03 Lista Consolidada l.111",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "TAG 15x15x10 sobrepor epóxi (8 cm × 10 cm de profundidade)."
+  },
+  {
+   "desc": "Caixa de passagem 15x15x8 cm (prumada 5, h=média)",
+   "unid": "un",
+   "preco_unit": 48.0,
+   "fonte": "TAG R03 Lista Consolidada l.111",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "TAG 15x15x10 sobrepor epóxi (8 cm × 10 cm de profundidade)."
+  },
+  {
+   "desc": "Caixa de passagem 30x30x12 cm (prumada 7, h=média)",
+   "unid": "un",
+   "preco_unit": 110.0,
+   "fonte": "TAG R03 Lista Consolidada l.100",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "TAG 30x30x15 metálica."
+  },
+  {
+   "desc": "Caixa de passagem 40x40x12 cm (prumada 6, h=alta)",
+   "unid": "un",
+   "preco_unit": 175.0,
+   "fonte": "TAG R03 Lista Consolidada l.106",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Eletrocalha perfurada sem tampa 30x10 cm (h=2,50 m)",
+   "unid": "m",
+   "preco_unit": 44.86,
+   "fonte": "VTEX SP 18/10/2026 n=1 (andra Kennedy CKE502 30x10x300 #22 pré-zincada)",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "R$/barra 3 m ÷ 3. TAG não tem 300 mm; SINAPI de eletrocalha sem cotação (R$ 0,00)."
+  },
+  {
+   "desc": "Eletroduto Corrugado Flexível (Amarelo) Ø não escrito (Embutido em Parede)",
+   "unid": "m",
+   "preco_unit": 1.05,
+   "fonte": "TAG R03 Lista Consolidada l.29",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Ø não escrito: adotado 3/4\" (bitola dominante)."
+  },
+  {
+   "desc": "Eletroduto Corrugado Flexível (Amarelo) Ø1\" (Embutido em Parede)",
+   "unid": "m",
+   "preco_unit": 1.55,
+   "fonte": "TAG R03 Lista Consolidada l.30",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Eletroduto Corrugado Flexível (Amarelo) Ø2.1/2\" (Embutido em Parede)",
+   "unid": "m",
+   "preco_unit": 7.29,
+   "fonte": "VTEX SP 18/10/2026 n=1 (dimensional Kanaflex PEAD 3\" DN90)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Sem corrugado PVC 2.1/2\"; adotado PEAD Kanaflex 3\" (bitola comercial seguinte)."
+  },
+  {
+   "desc": "Eletroduto Corrugado Flexível Reforçado (Laranja) Ø não escrito (Embutido na Laje ou Piso)",
+   "unid": "m",
+   "preco_unit": 1.45,
+   "fonte": "TAG R03 Lista Consolidada l.33",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Ø não indicado: adotado 3/4\"."
+  },
+  {
+   "desc": "Eletroduto rígido de PVC Ø1\" (aparente — área interna)",
+   "unid": "m",
+   "preco_unit": 7.33,
+   "fonte": "TAG R03 Lista Consolidada l.66",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 22,00/barra 3 m ÷ 3."
+  },
+  {
+   "desc": "Eletroduto rígido de PVC Ø1.1/4\" (aparente — área interna)",
+   "unid": "m",
+   "preco_unit": 10.67,
+   "fonte": "TAG R03 Lista Consolidada l.67",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 32,00/barra 3 m ÷ 3."
+  },
+  {
+   "desc": "Eletroduto rígido de PVC Ø2\" (aparente — área interna)",
+   "unid": "m",
+   "preco_unit": 16.0,
+   "fonte": "TAG R03 Lista Consolidada l.65",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 48,00/barra 3 m ÷ 3."
+  },
+  {
+   "desc": "Eletroduto rígido de PVC Ø2.1/2\" (aparente — área interna)",
+   "unid": "m",
+   "preco_unit": 25.05,
+   "fonte": "SINAPI SP 09/2026 cód. 2682",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Eletroduto PVC rígido roscável 2.1/2\" sem luva, R$/m."
+  },
+  {
+   "desc": "Eletroduto rígido de PVC Ø3/4\" (aparente — área interna) — poço do elevador, braço no fundo do poço",
+   "unid": "m",
+   "preco_unit": 4.5,
+   "fonte": "TAG R03 Lista Consolidada l.82",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 13,50/barra 3 m ÷ 3."
+  },
+  {
+   "desc": "Eletroduto rígido de PVC Ø3/4\" (aparente — área interna) — poço do elevador, prumada (descida até o fundo do poço)",
+   "unid": "m",
+   "preco_unit": 4.5,
+   "fonte": "TAG R03 Lista Consolidada l.82",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 13,50/barra 3 m ÷ 3."
+  },
+  {
+   "desc": "Eletroduto Ø1.1/2\" — RL-INC QDC-21 → MEC II",
+   "unid": "m",
+   "preco_unit": 12.0,
+   "fonte": "TAG R03 Lista Consolidada l.60",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Material não escrito: PVC rígido 1.1/2\", R$ 36/barra ÷ 3."
+  },
+  {
+   "desc": "Eletroduto Ø4\" — RL-ADM QDC-21 → MEC VI (2 tubos)",
+   "unid": "m",
+   "preco_unit": 45.0,
+   "fonte": "TAG R03 Lista Consolidada l.83",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Material não escrito: PVC rígido preto 4\", R$ 135/barra ÷ 3. Conferir se a qtd já está ×2 tubos."
+  },
+  {
+   "desc": "Barramento blindado (busway) alumínio 250 A, IP-54, 3F+N+PE (PE pela carcaça), Icc conforme pranchas 030/031, homologado Enel — prumada 4 / BW D — trecho horizontal térreo (QDC-21 → shaft)",
+   "unid": "m",
+   "preco_unit": 694.29,
+   "fonte": "TAG R03 l.171/l.170 extrapolado (lei de potência I^0.744)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "R$/m. Âncoras do operador: 800 A 1.650/m e 1.250 A 2.300/m (já estimativas sem preço público). Faixa provável: este valor (piso, extrapolado do TAG) até ~2× (proposta STM/Effix set/2023 Canalis KSA 400 A plug-in R$ 3.414/m c/ instalação e BDI). Cotar com Megabarre/Novemp."
+  },
+  {
+   "desc": "Barramento blindado (busway) alumínio 250 A, IP-54, 3F+N+PE (PE pela carcaça), Icc conforme pranchas 030/031, homologado Enel — prumada 4 / BW D — trechos verticais (subida no CM + shaft até o 4º)",
+   "unid": "m",
+   "preco_unit": 694.29,
+   "fonte": "TAG R03 l.171/l.170 extrapolado (lei de potência I^0.744)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "R$/m. Âncoras do operador: 800 A 1.650/m e 1.250 A 2.300/m (já estimativas sem preço público). Faixa provável: este valor (piso, extrapolado do TAG) até ~2× (proposta STM/Effix set/2023 Canalis KSA 400 A plug-in R$ 3.414/m c/ instalação e BDI). Cotar com Megabarre/Novemp."
+  },
+  {
+   "desc": "Barramento blindado (busway) alumínio 315 A, IP-54, 3F+N+PE (PE pela carcaça), Icc conforme pranchas 030/031, homologado Enel — prumada 3 / BW C — trecho horizontal térreo (QDC-21 → shaft)",
+   "unid": "m",
+   "preco_unit": 824.6,
+   "fonte": "TAG R03 l.171/l.170 extrapolado (lei de potência I^0.744)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "R$/m. Âncoras do operador: 800 A 1.650/m e 1.250 A 2.300/m (já estimativas sem preço público). Faixa provável: este valor (piso, extrapolado do TAG) até ~2× (proposta STM/Effix set/2023 Canalis KSA 400 A plug-in R$ 3.414/m c/ instalação e BDI). Cotar com Megabarre/Novemp."
+  },
+  {
+   "desc": "Barramento blindado (busway) alumínio 315 A, IP-54, 3F+N+PE (PE pela carcaça), Icc conforme pranchas 030/031, homologado Enel — prumada 3 / BW C — trechos verticais (subida no CM + shaft até o 4º)",
+   "unid": "m",
+   "preco_unit": 824.6,
+   "fonte": "TAG R03 l.171/l.170 extrapolado (lei de potência I^0.744)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "R$/m. Âncoras do operador: 800 A 1.650/m e 1.250 A 2.300/m (já estimativas sem preço público). Faixa provável: este valor (piso, extrapolado do TAG) até ~2× (proposta STM/Effix set/2023 Canalis KSA 400 A plug-in R$ 3.414/m c/ instalação e BDI). Cotar com Megabarre/Novemp."
+  },
+  {
+   "desc": "Barramento blindado (busway) alumínio 500 A, IP-54, 3F+N+PE (PE pela carcaça), Icc conforme pranchas 030/031, homologado Enel — prumada 1 / BW A — trecho horizontal térreo (QDC-21 → shaft)",
+   "unid": "m",
+   "preco_unit": 1162.99,
+   "fonte": "TAG R03 l.171/l.170 extrapolado (lei de potência I^0.744)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "R$/m. Âncoras do operador: 800 A 1.650/m e 1.250 A 2.300/m (já estimativas sem preço público). Faixa provável: este valor (piso, extrapolado do TAG) até ~2× (proposta STM/Effix set/2023 Canalis KSA 400 A plug-in R$ 3.414/m c/ instalação e BDI). Cotar com Megabarre/Novemp."
+  },
+  {
+   "desc": "Barramento blindado (busway) alumínio 500 A, IP-54, 3F+N+PE (PE pela carcaça), Icc conforme pranchas 030/031, homologado Enel — prumada 1 / BW A — trechos verticais (subida no CM + shaft até o 9º)",
+   "unid": "m",
+   "preco_unit": 1162.99,
+   "fonte": "TAG R03 l.171/l.170 extrapolado (lei de potência I^0.744)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "R$/m. Âncoras do operador: 800 A 1.650/m e 1.250 A 2.300/m (já estimativas sem preço público). Faixa provável: este valor (piso, extrapolado do TAG) até ~2× (proposta STM/Effix set/2023 Canalis KSA 400 A plug-in R$ 3.414/m c/ instalação e BDI). Cotar com Megabarre/Novemp."
+  },
+  {
+   "desc": "Barramento blindado (busway) alumínio 500 A, IP-54, 3F+N+PE (PE pela carcaça), Icc conforme pranchas 030/031, homologado Enel — prumada 2 / BW B — trecho horizontal térreo (QDC-21 → shaft)",
+   "unid": "m",
+   "preco_unit": 1162.99,
+   "fonte": "TAG R03 l.171/l.170 extrapolado (lei de potência I^0.744)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "R$/m. Âncoras do operador: 800 A 1.650/m e 1.250 A 2.300/m (já estimativas sem preço público). Faixa provável: este valor (piso, extrapolado do TAG) até ~2× (proposta STM/Effix set/2023 Canalis KSA 400 A plug-in R$ 3.414/m c/ instalação e BDI). Cotar com Megabarre/Novemp."
+  },
+  {
+   "desc": "Barramento blindado (busway) alumínio 500 A, IP-54, 3F+N+PE (PE pela carcaça), Icc conforme pranchas 030/031, homologado Enel — prumada 2 / BW B — trechos verticais (subida no CM + shaft até o 9º)",
+   "unid": "m",
+   "preco_unit": 1162.99,
+   "fonte": "TAG R03 l.171/l.170 extrapolado (lei de potência I^0.744)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "R$/m. Âncoras do operador: 800 A 1.650/m e 1.250 A 2.300/m (já estimativas sem preço público). Faixa provável: este valor (piso, extrapolado do TAG) até ~2× (proposta STM/Effix set/2023 Canalis KSA 400 A plug-in R$ 3.414/m c/ instalação e BDI). Cotar com Megabarre/Novemp."
+  },
+  {
+   "desc": "Caixa de conexão / flange do barramento blindado ao QDC-21 (\"BARRAMENTO BLINDADO FLANGEADO AO QUADRO\")",
+   "unid": "un",
+   "preco_unit": 1922.44,
+   "fonte": "regra: 2,0 m equivalentes × R$/m médio dos 4 BW (busway extrapolado do TAG R03)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Caixa de alimentação flangeada ao QDC ≈ 2 m de peça reta (regra explícita, sem catálogo público). Média R$/m dos BW A, B (500 A), C (315 A), D (250 A) = 961.22."
+  },
+  {
+   "desc": "Curva horizontal 90° de barramento blindado (blocos CURVADEBARRAMENTO)",
+   "unid": "un",
+   "preco_unit": 1441.83,
+   "fonte": "regra: 1,5 m equivalente × R$/m médio dos 4 BW (busway extrapolado do TAG R03)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Curva de busway ≈ 1,5 m de peça reta (regra explícita, sem catálogo público). Referência TAG R04: kit de emenda 480/cj, plug-in 750/pç. Média R$/m = 961.22."
+  },
+  {
+   "desc": "Curva vertical (horizontal→vertical) de barramento blindado — saída do QDC e pé da prumada",
+   "unid": "un",
+   "preco_unit": 1441.83,
+   "fonte": "regra: 1,5 m equivalente × R$/m médio dos 4 BW (busway extrapolado do TAG R03)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Curva de busway ≈ 1,5 m de peça reta (regra explícita, sem catálogo público). Referência TAG R04: kit de emenda 480/cj, plug-in 750/pç. Média R$/m = 961.22."
+  },
+  {
+   "desc": "Furo em laje para passagem do barramento no shaft (30x20 cm A/C/D; 35x20 cm B? — ver obs)",
+   "unid": "un",
+   "preco_unit": 0,
+   "fonte": "—",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Serviço civil (furação), sem material elétrico."
+  },
+  {
+   "desc": "Interligação do barramento blindado ao SPDA no andar (\"INTERLIGAR O BARRAMENTO DESTE ANDAR AO SPDA\")",
+   "unid": "pt",
+   "preco_unit": 0,
+   "fonte": "—",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Ponto de registro: cabo e terminal entram nas linhas de SPDA/equipotencialização."
+  },
+  {
+   "desc": "Caixa CL-III 75x95x25 cm (concentradora)",
+   "unid": "un",
+   "preco_unit": 850.0,
+   "fonte": "TAG R03 Lista Consolidada l.166",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Caixa concentradora CL-III c/ selagem (R04: sem preço público, proporcional ao CL-II)."
+  },
+  {
+   "desc": "Caixa CL-III medição remota (leitor local, na divisa)",
+   "unid": "un",
+   "preco_unit": 1350.0,
+   "fonte": "TAG R03 Lista Consolidada l.167",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Equivalente: caixa p/ leitura local CL-II c/ disjuntor 10 A e pingadeira (TAG). Modelo CL-III na divisa — conferir com Enel."
+  },
+  {
+   "desc": "Caixa de medidor MEC VI (MED ADM, medição indireta c/ TC)",
+   "unid": "un",
+   "preco_unit": 6400.0,
+   "fonte": "TAG R03 Lista Consolidada l.160 − chave 630 A",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "TAG MEC VI ADM indireta = 9.200 (caixa 3.450 + chave 630 A 2.800 + disj. 300 A 2.200 + 3 TC 700, composição R04). Tirada a chave (no Obra M a seccionadora da MED ADM está na linha da chave 800 A)."
+  },
+  {
+   "desc": "Caixa de medição eletrônica centralizada MEC-IX (9 medições diretas em barramento blindado) — homologada Enel",
+   "unid": "un",
+   "preco_unit": 4600.0,
+   "fonte": "TAG R03 Lista Consolidada l.165",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "MEC IX Enel c/ barramento e conector plug-in. ATENÇÃO: os disjuntores das medições estão em linhas próprias no Obra M (l.283–285); o preço TAG pode já incluir parte deles."
+  },
+  {
+   "desc": "Caixa de medição eletrônica centralizada MEC-VI (6 medições) — homologada Enel",
+   "unid": "un",
+   "preco_unit": 3450.0,
+   "fonte": "TAG R03 Lista Consolidada l.164",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "MEC VI Enel 6 medidores."
+  },
+  {
+   "desc": "Caixa de medição eletrônica centralizada MEC-XII (12 medições) — homologada Enel",
+   "unid": "un",
+   "preco_unit": 8970.0,
+   "fonte": "SINAPI SP 09/2026 cód. 43091 × fator TAG (4.600/3.057,62)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "SINAPI SP 43091 (centro de medição 12 med. policarbonato) 5.962,36 × fator metálica+barramento+plug-in medido no TAG (MEC IX 4.600 ÷ SINAPI 43090 8 med. 3.057,62 = 1,504)."
+  },
+  {
+   "desc": "Caixa tipo D\" 30x50x25 cm (DPS) c/ chave seccionadora 3x125 A, fusível gL 3x100 A e DPS classe I+II 127/220 V",
+   "unid": "un",
+   "preco_unit": 1443,
+   "fonte": "precos-quadros-referencia.yaml (VTEX SP 12/10/2026) composição",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Seccionadora NH00 125 A 410 + 3 fusíveis NH00 100 A ×35 + 4 DPS classe I+II ×137 (3F+N, TN-S) + armário 500x400x200 380. TAG l.178 'Caixa DPS' 685 sem conteúdo declarado (não usado)."
+  },
+  {
+   "desc": "Chave seccionadora tripolar 160 A p/ fusível NH00 20 A (concentradora e leitor local)",
+   "unid": "un",
+   "preco_unit": 410.0,
+   "fonte": "precos-quadros-referencia.yaml (VTEX SP 12/10/2026) seccionadora_fusivel_nh 160",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Conferido: WEG FSW160 Dimensional 430,42."
+  },
+  {
+   "desc": "Chave seccionadora tripolar 400 A p/ fusível NH01 250 A (BW D)",
+   "unid": "un",
+   "preco_unit": 1050.0,
+   "fonte": "precos-quadros-referencia.yaml (VTEX SP 12/10/2026) seccionadora_fusivel_nh 400",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Conferido: WEG FSW400 Dimensional 990,99."
+  },
+  {
+   "desc": "Chave seccionadora tripolar 630 A p/ fusível NH02 315 A (BW C)",
+   "unid": "un",
+   "preco_unit": 1200.0,
+   "fonte": "precos-quadros-referencia.yaml (VTEX SP 12/10/2026) seccionadora_fusivel_nh 630",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Conferido: WEG FSW630 Dimensional 1.199,99."
+  },
+  {
+   "desc": "Chave seccionadora tripolar 630 A, abertura na vertical, p/ fusível NH02 (entrada de energia)",
+   "unid": "un",
+   "preco_unit": 1200.0,
+   "fonte": "precos-quadros-referencia.yaml (VTEX SP 12/10/2026) seccionadora_fusivel_nh 630",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Base é seccionadora horizontal; versão vertical (barramento) pode custar mais. Cotar."
+  },
+  {
+   "desc": "Chave seccionadora tripolar 800 A, dupla abertura simultânea, p/ 2 fusíveis NH01 por fase (BW A, BW B, MED ADM)",
+   "unid": "un",
+   "preco_unit": 1310.87,
+   "fonte": "precos-quadros-referencia.yaml (VTEX SP 12/10/2026) seccionadora_fusivel_nh extrapolada 400→630→800 A",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Linear sobre 400 A 1.050 e 630 A 1.200 (+0,652/A). A base vai só até 630 A (NH3); 800 A com 2 NH01 por fase e dupla abertura é peça especial (varejo só Siemens 3KD/3KF R$ 32–54 mil). Cotar."
+  },
+  {
+   "desc": "Disjuntor bipolar 63 A na caixa MEC (proteção do alimentador 1TP1 — QLN-TIPA)",
+   "unid": "un",
+   "preco_unit": 0,
+   "fonte": "—",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "DUPLICIDADE: o preço da MEC do TAG (R04: SINAPI 43090 centro de medição 'inclui barramento, disjuntores' × 1,5) já cobre o disjuntor de cada medição; o TAG não tem linha de disjuntor à parte. Preço avulso seria 62,90 (base de quadros)."
+  },
+  {
+   "desc": "Disjuntor tripolar 50 A na caixa MEC (proteção do alimentador 1TP2 — QLN-TIPB)",
+   "unid": "un",
+   "preco_unit": 0,
+   "fonte": "—",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "DUPLICIDADE: disjuntor de medição já incluído no preço da MEC (ver disjuntor 63 A). Preço avulso seria 73,90."
+  },
+  {
+   "desc": "Disjuntor unipolar 10 A na caixa MEC (equipamentos de comunicação — item 7 do detalhe)",
+   "unid": "un",
+   "preco_unit": 11.9,
+   "fonte": "precos-quadros-referencia.yaml (VTEX SP 12/10/2026) disjuntor_din curva_C_3kA 1P 10",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Mantido: é o disjuntor dos equipamentos de comunicação (item 7 do detalhe), 1 por caixa, não é disjuntor de medição — não está no escopo 'disjuntores' do centro de medição SINAPI/TAG."
+  },
+  {
+   "desc": "Eletroduto aço galvanizado Ø1.1/4\" aparente — medição remota CL-III → prumadas A–D (tubulação seca)",
+   "unid": "m",
+   "preco_unit": 44.83,
+   "fonte": "VTEX SP 18/10/2026 interpolado 1\" (93,99) × 1.1/2\" (mediana 174,99, n=2)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Sem oferta 1.1/4\" a fogo pesado; média 1\"×1.1/2\" por barra ÷ 3. Classe não escrita na prancha."
+  },
+  {
+   "desc": "Eletroduto aço galvanizado Ø4\" enterrado 0,75 m, envelopado em concreto — câmara transformadora → QDC-21 (4 tubos)",
+   "unid": "m",
+   "preco_unit": 128.33,
+   "fonte": "TAG R03 Lista Consolidada l.64",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 385,00/barra 3 m ÷ 3."
+  },
+  {
+   "desc": "Eletroduto aço galvanizado Ø4\" — subida da vala (−0,75) à base do QDC (+0,50), 4 tubos",
+   "unid": "m",
+   "preco_unit": 128.33,
+   "fonte": "TAG R03 Lista Consolidada l.64",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 385,00/barra 3 m ÷ 3."
+  },
+  {
+   "desc": "Eletroduto no shaft entre caixas MEC (comunicação) — \"ELETRODUTO DE AÇO Ø25mm OU PVC Ø32mm\"",
+   "unid": "m",
+   "preco_unit": 7.33,
+   "fonte": "TAG R03 Lista Consolidada l.66",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Projeto admite aço Ø25 ou PVC Ø32: adotado PVC 1\" (32 mm), R$ 22/barra ÷ 3."
+  },
+  {
+   "desc": "Eletroduto Ø4\" enterrado 0,75 m, envelopado — poste de média tensão Enel → câmara transformadora (4 tubos)",
+   "unid": "m",
+   "preco_unit": 22.0,
+   "fonte": "TAG R03 Lista Consolidada l.38",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Material não escrito: adotado PEAD Kanaflex 4\" (padrão de duto enterrado Enel). Conferir se a qtd já está ×4 tubos."
+  },
+  {
+   "desc": "Fusível NH00 20 A",
+   "unid": "un",
+   "preco_unit": 28.0,
+   "fonte": "precos-quadros-referencia.yaml (VTEX SP 12/10/2026) fusivel_nh 20",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Fusível NH01 250 A",
+   "unid": "un",
+   "preco_unit": 70.0,
+   "fonte": "precos-quadros-referencia.yaml (VTEX SP 12/10/2026) fusivel_nh 250 (NH1)",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Fusível NH02 315 A",
+   "unid": "un",
+   "preco_unit": 125.0,
+   "fonte": "precos-quadros-referencia.yaml (VTEX SP 12/10/2026) fusivel_nh 315 (NH2)",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Fusível NH02 355 A",
+   "unid": "un",
+   "preco_unit": 128.99,
+   "fonte": "VTEX SP 18/10/2026 mediana n=4 (dimensional: Bussmann 63,99; WEG 94,99; ABB 162,99; Siemens 163,99)",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "gL/gG 500 V; aR fora."
+  },
+  {
+   "desc": "Medidores de energia (221 apartamentos + ADM indireto c/ 3 TC + INC) — fornecimento Enel",
+   "unid": "un",
+   "preco_unit": 0,
+   "fonte": "—",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Fornecimento da concessionária."
+  },
+  {
+   "desc": "Eletroduto aço galvanizado Ø1\" aparente — cabo terra do busway BEL → prumadas",
+   "unid": "m",
+   "preco_unit": 31.33,
+   "fonte": "VTEX SP 18/10/2026 mediana n=3 NBR 5598/5597 a fogo pesado (dimensional 93,99; 112,99; 91,99)",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "R$/barra 3 m ÷ 3."
+  },
+  {
+   "desc": "Eletroduto Ø1.1/4\" (corrugado, 029) — 1AT1 DPS/BEP do CM → malha SPDA no subsolo",
+   "unid": "m",
+   "preco_unit": 3.2,
+   "fonte": "TAG R03 Lista Consolidada l.34",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Corrugado sem cor: adotado laranja reforçado 1.1/4\"."
+  },
+  {
+   "desc": "Luz de Obstáculo (Balizador Aéreo) Baixa Luminosidade com Fotocélula, Lâmp. Incandescente 60W, Cx. 10x10x5cm",
+   "unid": "pç",
+   "preco_unit": 185.0,
+   "fonte": "TAG R03 Lista Consolidada l.241",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Sinalizador de obstáculo c/ relé fotoelétrico (TAG é duplo; projeto pede simples 60 W)."
+  },
+  {
+   "desc": "Cabo flexível multipolar 3×1,5 mm² — rabicho de luminária",
+   "unid": "m",
+   "preco_unit": 6.9,
+   "fonte": "SINAPI SP 09/2026 cód. 34618",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Cabo flexível PVC 750 V 3x1,5 mm² (PP), R$/m."
+  },
+  {
+   "desc": "Cabo PP 2x1,5mm² (chave-boia → caixa)",
+   "unid": "m",
+   "preco_unit": 5.06,
+   "fonte": "SINAPI SP 09/2026 cód. 34602",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$/m."
+  },
+  {
+   "desc": "Caixa de passagem c/ tampa parafusada 10x10x8 cm (h=teto) — incêndio",
+   "unid": "pç",
+   "preco_unit": 47.05,
+   "fonte": "VTEX SP 18/10/2026 mediana n=6 (caixa passagem sobrepor alumínio 10x10x6 c/ tampa: dimensional 43,99/95,99; andra 47,20/21,55; copafer 79,99; telhanorte 46,90)",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": ""
+  },
+  {
+   "desc": "Eletroduto de aço carbono galvanizado aparente Ø3/4\" (legenda: \"ELETRODUTO APARENTE DE AÇO CARBONO GALVANIZADO - INCÊNDIO\")",
+   "unid": "m",
+   "preco_unit": 17.33,
+   "fonte": "TAG R03 Lista Consolidada l.80",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "R$ 52,00/barra 3 m ÷ 3 (tipo médio NBR 5598; legenda não diz 'a fogo')."
+  },
+  {
+   "desc": "Eletroduto de aço carbono galvanizado aparente Ø3/4\" (legenda: \"ELETRODUTO APARENTE DE AÇO CARBONO GALVANIZADO - INCÊNDIO\") — descidas/subidas aos pontos e quadros",
+   "unid": "m",
+   "preco_unit": 17.33,
+   "fonte": "TAG R03 Lista Consolidada l.80",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "R$ 52,00/barra 3 m ÷ 3 (tipo médio NBR 5598; legenda não diz 'a fogo')."
+  },
+  {
+   "desc": "Ponto p/ acionador manual de alarme de incêndio (cx. 10x5x5, h=0,90)",
+   "unid": "unid.",
+   "preco_unit": 0,
+   "fonte": "—",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Infraestrutura seca de SDAI: caixa, placa e eletroduto nas linhas próprias; equipamento é do instalador de SDAI."
+  },
+  {
+   "desc": "Ponto p/ detector de fumaça embutido na laje (cx. oct. 10x10, h=teto)",
+   "unid": "unid.",
+   "preco_unit": 0,
+   "fonte": "—",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Infraestrutura seca de SDAI: caixa, placa e eletroduto nas linhas próprias; equipamento é do instalador de SDAI."
+  },
+  {
+   "desc": "Ponto p/ sinalizador áudio visual (cx. 10x5x5, h=2,30)",
+   "unid": "unid.",
+   "preco_unit": 0,
+   "fonte": "—",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Infraestrutura seca de SDAI: caixa, placa e eletroduto nas linhas próprias; equipamento é do instalador de SDAI."
+  },
+  {
+   "desc": "Caixa para sistemas embutida 30x30x12 cm (quadro de sistemas) — h=1,30 m (eixo)",
+   "unid": "pç",
+   "preco_unit": 285.0,
+   "fonte": "Obra S R05 LISTA GLOBAL l.436",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Quadro Sistema VDI 30x30 embutir (Obra S, out/2026, INCC 1,00; praça SC). VTEX SP Tigre 489,90 (telhanorte)."
+  },
+  {
+   "desc": "Conj. c/ 1 Placa Cega 4\"X 2\"",
+   "unid": "cj",
+   "preco_unit": 4.5,
+   "fonte": "TAG R03 Lista Consolidada l.117",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Conj. c/ 1 Placa Cega 4\"X 4\" (Para os pontos de Controle de Acesso/SDAI/Sistema de medição remota/Alarme Audiovisual/Botão PNE/PF de HVAC/Iluminação da Escada/Acionador Manual Bomba de Incêndio/Luminárias Áreas Técnic/CFTV)",
+   "unid": "cj",
+   "preco_unit": 6.5,
+   "fonte": "TAG R03 Lista Consolidada l.118",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Ponto de antena/TV (coaxial 75 Ω) — cx 10x10x5 h=0,40 m",
+   "unid": "pt",
+   "preco_unit": 38.0,
+   "fonte": "TAG R03 Lista Consolidada l.155",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Ponto p/ sistema integrado de TV/telefonia (TAG). O conj. tomada coaxial isolado sai ~R$ 17 (VTEX módulo 13,32 + placa)."
+  },
+  {
+   "desc": "Ponto de interfone (tomada RJ11) — cx 10x5x5 h=1,00 m",
+   "unid": "pt",
+   "preco_unit": 18.0,
+   "fonte": "TAG R03 Lista Consolidada l.113",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Conj. tomada RJ11 c/ placa (TAG 'Conj. c/ 1 Tomada p/ Interfone com módulo RJ11'). TAG l.149 'Ponto de Interfone' 32 não somado (seria cabeamento/aparelho)."
+  },
+  {
+   "desc": "Ponto de telefone RJ11 — cx 10x5x5 h=0,40 m",
+   "unid": "pt",
+   "preco_unit": 18.0,
+   "fonte": "TAG R03 Lista Consolidada l.113",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Conj. tomada RJ11 c/ placa (TAG 'Conj. c/ 1 Tomada p/ Interfone com módulo RJ11'). TAG l.149 'Ponto de Interfone' 32 não somado (seria cabeamento/aparelho)."
+  },
+  {
+   "desc": "Caixa de passagem 15x15x8 cm c/ tampa parafusada — prumada 13 (SDAI), h=ALTA",
+   "unid": "pç",
+   "preco_unit": 48.0,
+   "fonte": "TAG R03 Lista Consolidada l.111",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "TAG 15x15x10 sobrepor epóxi (8 cm × 10 cm de profundidade)."
+  },
+  {
+   "desc": "Caixa octogonal 4\"x4\" (10x10) embutida na laje — ponto p/ detector de fumaça",
+   "unid": "pç",
+   "preco_unit": 2.5,
+   "fonte": "TAG R03 Lista Consolidada l.42",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Caixa octogonal 4\"x4\" (10x10) no forro — ponto p/ detector de fumaça",
+   "unid": "pç",
+   "preco_unit": 2.5,
+   "fonte": "TAG R03 Lista Consolidada l.42",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Central de alarme de incêndio — cx 15x15x8 c/ tampa parafusada h=1,30 m (eixo)",
+   "unid": "pç",
+   "preco_unit": 48.0,
+   "fonte": "TAG R03 Lista Consolidada l.111",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Só a caixa 15x15x8 (central é do instalador de SDAI)."
+  },
+  {
+   "desc": "Ponto de acionador manual de alarme de incêndio — cx 10x5x5 h=0,90 m",
+   "unid": "pt",
+   "preco_unit": 0,
+   "fonte": "—",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Infraestrutura seca de SDAI: caixa, placa e eletroduto nas linhas próprias; equipamento é do instalador de SDAI."
+  },
+  {
+   "desc": "Ponto de sinalizador áudio visual — cx 10x5x5 h=2,30 m",
+   "unid": "pt",
+   "preco_unit": 0,
+   "fonte": "—",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Infraestrutura seca de SDAI: caixa, placa e eletroduto nas linhas próprias; equipamento é do instalador de SDAI."
+  },
+  {
+   "desc": "Ponto p/ detector de fumaça — embutido na laje",
+   "unid": "pt",
+   "preco_unit": 0,
+   "fonte": "—",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Infraestrutura seca de SDAI: caixa, placa e eletroduto nas linhas próprias; equipamento é do instalador de SDAI."
+  },
+  {
+   "desc": "Ponto p/ detector de fumaça — instalação no forro",
+   "unid": "pt",
+   "preco_unit": 0,
+   "fonte": "—",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Infraestrutura seca de SDAI: caixa, placa e eletroduto nas linhas próprias; equipamento é do instalador de SDAI."
+  },
+  {
+   "desc": "Quadro de comando da pressurização (instalador) — cx 15x15x8 h=1,30 m (eixo)",
+   "unid": "pç",
+   "preco_unit": 48.0,
+   "fonte": "TAG R03 Lista Consolidada l.111",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Só a caixa 15x15x8 (quadro do instalador)."
+  },
+  {
+   "desc": "Caixa de passagem aparente c/ tampa parafusada 30x30x12 cm — h=TETO",
+   "unid": "pç",
+   "preco_unit": 110.0,
+   "fonte": "TAG R03 Lista Consolidada l.100",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "TAG 30x30x15 metálica."
+  },
+  {
+   "desc": "Caixa de passagem c/ tampa parafusada 10x10x8 cm — h=TETO",
+   "unid": "pç",
+   "preco_unit": 47.05,
+   "fonte": "VTEX SP 18/10/2026 mediana n=6 (caixa passagem sobrepor alumínio 10x10x6 c/ tampa: dimensional 43,99/95,99; andra 47,20/21,55; copafer 79,99; telhanorte 46,90)",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": ""
+  },
+  {
+   "desc": "Caixa de passagem embutida 60x60x12 cm (telecom) — h=BAIXA",
+   "unid": "pç",
+   "preco_unit": 295.0,
+   "fonte": "TAG R03 Lista Consolidada l.101",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "TAG caixa metálica sobrepor 60x60x15."
+  },
+  {
+   "desc": "Caixa padrão Telebrás de sobrepor 60x60x12 cm (central TEL / passagem)",
+   "unid": "pç",
+   "preco_unit": 295.0,
+   "fonte": "TAG R03 Lista Consolidada l.101",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "TAG caixa metálica sobrepor 60x60x15."
+  },
+  {
+   "desc": "Caixa para sistemas embutida 30x30x12 cm — passagem de corredor, h=BAIXA (0,40 base)",
+   "unid": "pç",
+   "preco_unit": 110.0,
+   "fonte": "TAG R03 Lista Consolidada l.100",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Caixa de passagem metálica 30x30 (não é quadro VDI)."
+  },
+  {
+   "desc": "Central de CFTV aparente 40x40x12 cm — h=1,30 m (eixo)",
+   "unid": "pç",
+   "preco_unit": 175.0,
+   "fonte": "TAG R03 Lista Consolidada l.106",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Só a caixa."
+  },
+  {
+   "desc": "Central de TV a cabo aparente 60x60x12 cm — h=1,30 m (eixo)",
+   "unid": "pç",
+   "preco_unit": 295.0,
+   "fonte": "TAG R03 Lista Consolidada l.101",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "TAG caixa metálica sobrepor 60x60x15."
+  },
+  {
+   "desc": "Central de antena coletiva / TVC de sobrepor 60x90x25 cm — h=1,30 m (eixo)",
+   "unid": "pç",
+   "preco_unit": 360.0,
+   "fonte": "TAG R03 Lista Consolidada l.101 e l.102 interpolado por área",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Caixa metálica de sobrepor: TAG 60x60x15 = 295 e 120x120x12 = 685; 60x90 = 0,54 m². Profundidade 25 cm não é coberta (Obra S 60x60x30 = 485 indica acréscimo). Cotar."
+  },
+  {
+   "desc": "Central de elevador de sobrepor 15x15x8 cm (sob o balcão)",
+   "unid": "pç",
+   "preco_unit": 48.0,
+   "fonte": "TAG R03 Lista Consolidada l.111",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Só a caixa."
+  },
+  {
+   "desc": "Curva 180° (bengala) em ferro galvanizado Ø2\" p/ cabos de sistemas de comunicação",
+   "unid": "pç",
+   "preco_unit": 115.98,
+   "fonte": "VTEX SP 18/10/2026 composição 2× curva 90° GF NBR 5598 2\" (dimensional Perfil Líder 57,99, n=1)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Sem oferta de curva 180° galvanizada 2\"."
+  },
+  {
+   "desc": "Eletrocalha perfurada com tampa 20x10 cm (sistemas de comunicação) — h=2,50 m",
+   "unid": "m",
+   "preco_unit": 51.67,
+   "fonte": "TAG R03 Lista Consolidada l.44",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Eletrocalha 200x100 c/ tampa galv. a fogo, R$ 155/barra 3 m ÷ 3."
+  },
+  {
+   "desc": "Eletroduto de aço galvanizado a fogo Ø2\" (aparente — área externa)",
+   "unid": "m",
+   "preco_unit": 64.0,
+   "fonte": "VTEX SP 18/10/2026 n=1 (dimensional Perfil Líder pesado 2\")",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "R$/barra 3 m ÷ 3. Conferência: interpolação TAG 3/4\"(62)–4\"(385) = 186/barra."
+  },
+  {
+   "desc": "Ponto de antena/TV (coaxial 75 Ω) — cx 10x5x5 h=1,00 m",
+   "unid": "pt",
+   "preco_unit": 38.0,
+   "fonte": "TAG R03 Lista Consolidada l.155",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Ponto p/ sistema integrado de TV/telefonia (TAG). O conj. tomada coaxial isolado sai ~R$ 17 (VTEX módulo 13,32 + placa)."
+  },
+  {
+   "desc": "Ponto de antena/TV (coaxial 75 Ω) — cx 10x5x5 h=2,10 m",
+   "unid": "pt",
+   "preco_unit": 38.0,
+   "fonte": "TAG R03 Lista Consolidada l.155",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Ponto p/ sistema integrado de TV/telefonia (TAG). O conj. tomada coaxial isolado sai ~R$ 17 (VTEX módulo 13,32 + placa)."
+  },
+  {
+   "desc": "Ponto de antena/TV (sem caixa, no balcão/calha) — h=MÉDIA",
+   "unid": "pt",
+   "preco_unit": 38.0,
+   "fonte": "TAG R03 Lista Consolidada l.155",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Ponto p/ sistema integrado de TV/telefonia (TAG). O conj. tomada coaxial isolado sai ~R$ 17 (VTEX módulo 13,32 + placa)."
+  },
+  {
+   "desc": "Ponto de interfone (sem caixa, no balcão/calha) — h=MÉDIA",
+   "unid": "pt",
+   "preco_unit": 18.0,
+   "fonte": "TAG R03 Lista Consolidada l.113",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Conj. tomada RJ11 c/ placa (TAG 'Conj. c/ 1 Tomada p/ Interfone com módulo RJ11'). TAG l.149 'Ponto de Interfone' 32 não somado (seria cabeamento/aparelho)."
+  },
+  {
+   "desc": "Ponto de lógica RJ45 — cx 10x5x5 h=0,40 m",
+   "unid": "pt",
+   "preco_unit": 52.99,
+   "fonte": "VTEX SP 18/10/2026 módulo RJ45 Cat6 Schneider mediana n=2 (48,99/47,99) + placa TAG l.117",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Linha de construtora; Pial Plus 85–97."
+  },
+  {
+   "desc": "Ponto de porteiro eletrônico (sem caixa, no balcão) — h=MÉDIA",
+   "unid": "pt",
+   "preco_unit": 0,
+   "fonte": "—",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Equipamento do sistema de portaria (fora da infraestrutura); caixa nas linhas próprias. TAG l.150 porteiro 485 se for incluído."
+  },
+  {
+   "desc": "Ponto de porteiro eletrônico — cx 10x5x5 h=1,00 m",
+   "unid": "pt",
+   "preco_unit": 0,
+   "fonte": "—",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Equipamento do sistema de portaria (fora da infraestrutura); caixa nas linhas próprias. TAG l.150 porteiro 485 se for incluído."
+  },
+  {
+   "desc": "Ponto de telefone RJ11 (sem caixa, no balcão/calha)",
+   "unid": "pt",
+   "preco_unit": 18.0,
+   "fonte": "TAG R03 Lista Consolidada l.113",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Conj. tomada RJ11 c/ placa (TAG 'Conj. c/ 1 Tomada p/ Interfone com módulo RJ11'). TAG l.149 'Ponto de Interfone' 32 não somado (seria cabeamento/aparelho)."
+  },
+  {
+   "desc": "Poste particular de entrada TEL e TVC",
+   "unid": "pç",
+   "preco_unit": 1280.0,
+   "fonte": "VTEX SP 18/10/2026 mediana n=3 (obramax Pipe Enel 7,5 m 1.280; copafer Pipe 7,5 m 1.439,90; obramax Pipe CPFL 7,5 m 1.189)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Poste de aço galvanizado 7,5 m; altura do projeto não lida."
+  },
+  {
+   "desc": "Prancha (painel) do shaft de telecom — por prumada",
+   "unid": "pç",
+   "preco_unit": 95.0,
+   "fonte": "TAG R03 Lista Consolidada l.104",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Prancha de madeira 60x80x2,5."
+  },
+  {
+   "desc": "Prancha do DG (distribuidor geral) — sala Telecom",
+   "unid": "pç",
+   "preco_unit": 95.0,
+   "fonte": "TAG R03 Lista Consolidada l.104",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Mesma prancha; DG pode ser maior."
+  },
+  {
+   "desc": "Calha metálica 15x10 cm p/ passagem de instalações (rodapé e rodameio) — portaria",
+   "unid": "m",
+   "preco_unit": 37.91,
+   "fonte": "VTEX SP 18/10/2026 n=1 (andra Kennedy 15x10x300 76,55 + tampa 15 37,19)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "R$/barra ÷ 3, com tampa (rodapé)."
+  },
+  {
+   "desc": "Eletroduto Corrugado Flexível Reforçado (Laranja) Ø2\" (Embutido na Laje ou Piso)",
+   "unid": "m",
+   "preco_unit": 7.5,
+   "fonte": "TAG R03 Lista Consolidada l.32",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Equivalente: Kanaflex 2\" embutido na laje (PVC laranja só vai a 32 mm)."
+  },
+  {
+   "desc": "Eletroduto Corrugado Flexível Reforçado (Laranja) Ø3\" (Embutido na Laje ou Piso)",
+   "unid": "m",
+   "preco_unit": 7.29,
+   "fonte": "VTEX SP 18/10/2026 n=1 (dimensional Kanaflex PEAD 3\" DN90)",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "TAG tem só 2\" (7,50) e 4\" (22,00); VTEX 2\" = 4,79 e 4\" = 9,99 — o TAG fica acima do varejo."
+  },
+  {
+   "desc": "Eletroduto Corrugado Flexível Reforçado (Laranja) Ø1\" (prumada SDAI — tub. seca)",
+   "unid": "m",
+   "preco_unit": 1.95,
+   "fonte": "TAG R03 Lista Consolidada l.31",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Caixa octogonal 4\"x4\" c/ prolongador (lógica)",
+   "unid": "pç",
+   "preco_unit": 13.17,
+   "fonte": "TAG R03 Lista Consolidada l.42 + VTEX SP 18/10/2026 prolongador mediana n=3 (Tigre 10,99/4,59/10,67)",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Caixa 2,50 + prolongador 10,67."
+  },
+  {
+   "desc": "Cabo de Cobre Nu 50mm²",
+   "unid": "m",
+   "preco_unit": 62.0,
+   "fonte": "TAG R03 Lista Consolidada l.237",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$/m."
+  },
+  {
+   "desc": "Chapa de Aço 10x10x0,5cm Soldada à Barra do Pilar, h=30cm (Ponto de Aterramento, Det. 8/C)",
+   "unid": "pç",
+   "preco_unit": 3.15,
+   "fonte": "SINAPI nacional 09/2026 (orcamentor) cód. 1319 (chapa aço 3/16\" 8,02/kg) × 0,3925 kg",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "100×100×5 mm × 7.850 kg/m³ = 0,3925 kg. Galvanização e solda não incluídas (sem fonte). Preço SP não consultado (limite de sessão do buscador): usado o nacional 09/2026."
+  },
+  {
+   "desc": "Solda Exotérmica Cabo-Cabo 50mm² (derivação em T)",
+   "unid": "pç",
+   "preco_unit": 285.0,
+   "fonte": "Obra S R05 LISTA GLOBAL l.515",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Obra S precifica molde+cartucho+alicate por peça; na prática o molde é reaproveitado (custo por solda ≈ cartucho). Valor alto; cotar."
+  },
+  {
+   "desc": "Terminal de Pressão para Cabo de Cobre Nu 50mm², Fixado na Chapa de Aço",
+   "unid": "pç",
+   "preco_unit": 9.94,
+   "fonte": "SINAPI SP 09/2026 cód. 1588",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "BEP — Barramento de Equipotencialização Principal, Barra de Cobre 3\" x 1/4\" com Isoladores e Furação (legenda; local não indicado em planta)",
+   "unid": "cj",
+   "preco_unit": 185.0,
+   "fonte": "TAG R03 Lista Consolidada l.228",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "TAG: caixa de equalização DR-150 (BEP) com 9 terminais. Projeto pede barra de cobre 3\"x1/4\" c/ isoladores (comprimento não escrito; barra ≈ R$ 672/m pelo cobre da base de quadros). Cotar."
+  },
+  {
+   "desc": "Cabo de Cobre Isolado 16mm², 450/750V, Verde (Ligação Equipotencial do Ponto de Massa, Det. C)",
+   "unid": "m",
+   "preco_unit": 17.86,
+   "fonte": "SINAPI SP 09/2026 cód. 979",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Cabo flexível 450/750 V 16 mm², R$/m."
+  },
+  {
+   "desc": "Chapa de Aço 10x10x0,5cm Soldada à Barra (Ponto de Aterramento de Massas, Det. 3/C)",
+   "unid": "pç",
+   "preco_unit": 3.15,
+   "fonte": "SINAPI nacional 09/2026 (orcamentor) cód. 1319 (chapa aço 3/16\" 8,02/kg) × 0,3925 kg",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "100×100×5 mm × 7.850 kg/m³ = 0,3925 kg. Galvanização e solda não incluídas (sem fonte). Preço SP não consultado (limite de sessão do buscador): usado o nacional 09/2026."
+  },
+  {
+   "desc": "Chapa de Aço 10x10x0,5cm Soldada à Barra (Ponto de Aterramento de Massas, Det. 5/7/C)",
+   "unid": "pç",
+   "preco_unit": 3.15,
+   "fonte": "SINAPI nacional 09/2026 (orcamentor) cód. 1319 (chapa aço 3/16\" 8,02/kg) × 0,3925 kg",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "100×100×5 mm × 7.850 kg/m³ = 0,3925 kg. Galvanização e solda não incluídas (sem fonte). Preço SP não consultado (limite de sessão do buscador): usado o nacional 09/2026."
+  },
+  {
+   "desc": "Chapa de Aço 10x10x0,5cm Soldada à Barra (Ponto de Aterramento de Massas, Det. 7/C)",
+   "unid": "pç",
+   "preco_unit": 3.15,
+   "fonte": "SINAPI nacional 09/2026 (orcamentor) cód. 1319 (chapa aço 3/16\" 8,02/kg) × 0,3925 kg",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "100×100×5 mm × 7.850 kg/m³ = 0,3925 kg. Galvanização e solda não incluídas (sem fonte). Preço SP não consultado (limite de sessão do buscador): usado o nacional 09/2026."
+  },
+  {
+   "desc": "Ponto de Aterramento de Massa Metálica (\"ATERRAR PORTÃO\")",
+   "unid": "pt",
+   "preco_unit": 0,
+   "fonte": "—",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Ponto: cabo 16 mm² e terminal nas linhas próprias."
+  },
+  {
+   "desc": "Ponto de Aterramento de Massa Metálica (\"ATERRAR\" / \"INTERLIGAÇÃO COM FITA DE ALUMÍNIO\": calha, porta, escada, antena, luz de obstáculo)",
+   "unid": "pt",
+   "preco_unit": 0,
+   "fonte": "—",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Ponto: cabo 16 mm² e terminal nas linhas próprias."
+  },
+  {
+   "desc": "Ponto de Interligação da Barra de Terra do DPS ao SPDA (cabo 95mm² em Ø1.1/4\" — trajeto na 006)",
+   "unid": "pt",
+   "preco_unit": 0,
+   "fonte": "—",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Ponto: o cabo 95 mm² e o eletroduto Ø1.1/4\" estão (ou devem estar) nas linhas de cabos/eletroduto."
+  },
+  {
+   "desc": "Terminal Estanhado 1 Furo 1 Compressão, 10mm²",
+   "unid": "pç",
+   "preco_unit": 5.5,
+   "fonte": "TAG R03 Lista Consolidada l.233",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Terminal Estanhado 1 Furo 1 Compressão, 120mm²",
+   "unid": "pç",
+   "preco_unit": 12.14,
+   "fonte": "SINAPI SP 09/2026 cód. 1581",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Terminal Estanhado 1 Furo 1 Compressão, 35mm²",
+   "unid": "pç",
+   "preco_unit": 9.5,
+   "fonte": "TAG R03 Lista Consolidada l.234",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Terminal Estanhado 1 Furo 1 Compressão, 50mm²",
+   "unid": "pç",
+   "preco_unit": 12.5,
+   "fonte": "TAG R03 Lista Consolidada l.235",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Terminal de Pressão para Cabo de Cobre 16mm² — Ponto de Massa (Det. C)",
+   "unid": "pç",
+   "preco_unit": 5.62,
+   "fonte": "SINAPI SP 09/2026 cód. 1585",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Ferro da Armação do Prédio Ø≥3/8\" Usado como Condutor do SPDA (anel/interligação na laje) — pertence à estrutura",
+   "unid": "m",
+   "preco_unit": 0,
+   "fonte": "—",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Pertence à estrutura."
+  },
+  {
+   "desc": "Barras Chatas em Alumínio 7/8\" x 1/8\" (70mm²), em Barras de 3m",
+   "unid": "m",
+   "preco_unit": 31.67,
+   "fonte": "TAG R03 Lista Consolidada l.251",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 95,00/barra 3 m ÷ 3."
+  },
+  {
+   "desc": "Chapa de Aço Galvanizada a Fogo Soldada à Barra do Graute + Terminal de Pressão com 4 Parafusos (Det. 2)",
+   "unid": "cj",
+   "preco_unit": 25.15,
+   "fonte": "SINAPI nacional 09/2026 (orcamentor) cód. 1319 × 0,3925 kg + TAG R03 Lista Consolidada l.250",
+   "data": "2026-10",
+   "confianca": "C",
+   "obs": "Chapa (como a anterior) + conector de pressão p/ barra chata 7/8\"x1/8\" do TAG (Conector X p/ fita de alumínio, 22,00) como terminal de 4 parafusos. Cotar."
+  },
+  {
+   "desc": "Conector ATERRINSERT com Disco em Latão e Rosca Fêmea M12, Distância entre Re-bar e Face da Fôrma Regulável entre 25 e 40 mm",
+   "unid": "pç",
+   "preco_unit": 68.0,
+   "fonte": "Obra S R05 LISTA GLOBAL l.502",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Mesmo item (Obra S, INCC 1,00)."
+  },
+  {
+   "desc": "Curva 90° de Barra Chata em Alumínio, 7/8″ x 1/8″ x 300 mm (70mm²)",
+   "unid": "pç",
+   "preco_unit": 32.0,
+   "fonte": "TAG R03 Lista Consolidada l.252",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": ""
+  },
+  {
+   "desc": "Parafuso Autoatarrachante em Aço Inox, Ø4,2 x 32mm, Fornecido com Bucha de Nylon",
+   "unid": "pç",
+   "preco_unit": 1.2,
+   "fonte": "Obra S R05 LISTA GLOBAL l.509",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Mesmo item."
+  },
+  {
+   "desc": "Parafusos Cabeça Chata para Emenda de Barras, Ø1/4″ x 5/8″",
+   "unid": "pç",
+   "preco_unit": 1.6,
+   "fonte": "Obra S R05 LISTA GLOBAL l.512",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Mesmo item."
+  },
+  {
+   "desc": "Redutor Prisoneiro com Parafuso, M12 x 3/16″ em Latão com Parafuso Inox",
+   "unid": "pç",
+   "preco_unit": 28.0,
+   "fonte": "Obra S R05 LISTA GLOBAL l.514",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "Mesmo item."
+  },
+  {
+   "desc": "Barra Redonda de Aço Ø10mm (80 mm²), Re-bar, em Barras de 3m",
+   "unid": "m",
+   "preco_unit": 12.67,
+   "fonte": "TAG R03 Lista Consolidada l.240",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 38,00/barra 3 m ÷ 3."
+  },
+  {
+   "desc": "Placa de Advertência do SPDA (\"PARA SUA SEGURANÇA NÃO PERMANEÇA NESTE LOCAL NA IMINÊNCIA DE CHUVA COM RAIOS E TROVOADAS, PERIGO DE MORTE.\")",
+   "unid": "pç",
+   "preco_unit": 18.0,
+   "fonte": "TAG R03 Lista Consolidada l.169",
+   "data": "2026-10",
+   "confianca": "B",
+   "obs": "Placa de identificação (TAG 'CENTRO DE MEDIÇÃO')."
+  },
+  {
+   "desc": "Eletroduto rígido de PVC Ø1\" (prumada em shaft — área interna) — 11P1 térreo→1º",
+   "unid": "m",
+   "preco_unit": 7.33,
+   "fonte": "TAG R03 Lista Consolidada l.66",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 22,00/barra 3 m ÷ 3. Ø1\" dado pela frente dona."
+  },
+  {
+   "desc": "Caixa de medidor MEC II (MED INC, pintada de vermelho) c/ disjuntor tripolar 80 A termomagnético 16 kA curva C",
+   "unid": "un",
+   "preco_unit": 1450.0,
+   "fonte": "TAG R03 Lista Consolidada l.161",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "MEC II padrão Enel (TAG: disjuntor geral 63 A). O Obra M pede disjuntor tripolar 80 A 16 kA: preço do TAG mantido (diferença de disjuntor ~R$ 100–200 na base de quadros)."
+  },
+  {
+   "desc": "Eletroduto rígido de PVC Ø2\" (prumada em shaft — área interna) — PRUMADA 6 (central)",
+   "unid": "m",
+   "preco_unit": 16.0,
+   "fonte": "TAG R03 Lista Consolidada l.65",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 48,00/barra 3 m ÷ 3. Ø2\" dado pela frente dona."
+  },
+  {
+   "desc": "Eletroduto rígido de PVC Ø1.1/4\" (prumada em shaft — área interna) — PRUMADA 6 (central)",
+   "unid": "m",
+   "preco_unit": 10.67,
+   "fonte": "TAG R03 Lista Consolidada l.67",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 32,00/barra 3 m ÷ 3. Ø1.1/4\" dado pela frente dona."
+  },
+  {
+   "desc": "Eletroduto rígido de PVC Ø1.1/2\" (prumada em shaft — área interna) — PRUMADA 6 (central)",
+   "unid": "m",
+   "preco_unit": 12.0,
+   "fonte": "TAG R03 Lista Consolidada l.60",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 36,00/barra 3 m ÷ 3. Ø1.1/2\" dado pela frente dona."
+  },
+  {
+   "desc": "Eletroduto rígido de PVC Ø1.1/4\" (prumada em shaft — área interna) — PRUMADA 6 — 9º→barrilete",
+   "unid": "m",
+   "preco_unit": 10.67,
+   "fonte": "TAG R03 Lista Consolidada l.67",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 32,00/barra 3 m ÷ 3. Ø1.1/4\" dado pela frente dona."
+  },
+  {
+   "desc": "Eletroduto rígido de PVC Ø3/4\" (prumada em shaft — área interna) — PRUMADA 6 — 9º→barrilete",
+   "unid": "m",
+   "preco_unit": 4.5,
+   "fonte": "TAG R03 Lista Consolidada l.82",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 13,50/barra 3 m ÷ 3. Ø3/4\" dado pela frente dona."
+  },
+  {
+   "desc": "Eletroduto rígido de PVC Ø1.1/4\" (prumada em shaft — área interna) — PRUMADA 7",
+   "unid": "m",
+   "preco_unit": 10.67,
+   "fonte": "TAG R03 Lista Consolidada l.67",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 32,00/barra 3 m ÷ 3. Ø1.1/4\" dado pela frente dona."
+  },
+  {
+   "desc": "Eletroduto rígido de PVC Ø1\" (prumada em shaft — área interna) — PRUMADA 7",
+   "unid": "m",
+   "preco_unit": 7.33,
+   "fonte": "TAG R03 Lista Consolidada l.66",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 22,00/barra 3 m ÷ 3. Ø1\" dado pela frente dona."
+  },
+  {
+   "desc": "Eletroduto rígido de PVC Ø3/4\" (prumada em shaft — área interna) — PRUMADA 7",
+   "unid": "m",
+   "preco_unit": 4.5,
+   "fonte": "TAG R03 Lista Consolidada l.82",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 13,50/barra 3 m ÷ 3. Ø3/4\" dado pela frente dona."
+  },
+  {
+   "desc": "Eletroduto rígido de PVC Ø1\" (prumada em shaft — área interna) — PRUMADA 5, tubo do 1IN1 (térreo→barrilete)",
+   "unid": "m",
+   "preco_unit": 7.33,
+   "fonte": "TAG R03 Lista Consolidada l.66",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 22,00/barra 3 m ÷ 3. Ø1\" dado pela frente dona."
+  },
+  {
+   "desc": "Eletroduto rígido de PVC Ø3/4\" (prumada em shaft — área interna) — PRUMADA 5, tubo do SIN1 (térreo→barrilete)",
+   "unid": "m",
+   "preco_unit": 4.5,
+   "fonte": "TAG R03 Lista Consolidada l.82",
+   "data": "2026-10",
+   "confianca": "A",
+   "obs": "R$ 13,50/barra 3 m ÷ 3. Ø3/4\" dado pela frente dona."
+  }
+ ],
+ "quadros": [
+  {
+   "desc": "Caixa 50x90x25 cm (PROT ADM) c/ disjuntor tripolar 500 A",
+   "preco_unit": 4920.0,
+   "preco_avulso": null,
+   "confianca": "media",
+   "composicao_cliente": "Caixa metálica 500x900x250 mm com placa de montagem · 1 disjuntor(es) caixa moldada (500 A) · montagem, ensaio de rotina NBR IEC 61439 e identificação"
+  },
+  {
+   "desc": "Caixa de proteção PROT INC c/ 3 chaves seccionadoras tripolares 125 A (fusíveis NH00: 80 A entrada; 25 A saída QFN-INC/1IN1; 50 A saída QFN-PRESS/1PR1), barramento I=125 A Icc>14 kA (dimensão não escrita)",
+   "preco_unit": 4060.0,
+   "preco_avulso": null,
+   "confianca": "media",
+   "composicao_cliente": "Quadro metálico de sobrepor 600x400x200 mm com placa de montagem · 3 seccionadoras-fusível NH + 9 fusíveis NH · montagem, ensaio de rotina NBR IEC 61439 e identificação"
+  },
+  {
+   "desc": "Quadro QD ADM NE (caixa 120x200x25 cm) — conteúdo pelo unifilar 028",
+   "preco_unit": 42750.0,
+   "preco_avulso": null,
+   "confianca": "baixa",
+   "composicao_cliente": "Caixa metálica 1200x2000x250 mm com placa de montagem, seções normal e essencial · geral caixa moldada 3P 500 A · geral caixa moldada 3P 315 A · 1 disjuntor(es) caixa moldada (315 A) · 5 IDR/DR 30 mA (5× 2P 25 A) · 24 disjuntores termomagnéticos (5×2P/19×3P) · 9 seccionadoras-fusível NH + 27 fusíveis NH · barramentos de cobre principal, essencial e de grupo · montagem, ensaio de rotina NBR IEC 61439 e identificação"
+  },
+  {
+   "desc": "Quadro QFN-AP — subsolo (composição fora; base h=1,20 m, legenda)",
+   "preco_unit": 8260.0,
+   "preco_avulso": null,
+   "confianca": "media",
+   "composicao_cliente": "Quadro metálico de sobrepor 700x500x250 mm com placa de montagem · geral 3P 40 A · 5 IDR/DR 30 mA (4× 4P 25 A, 2P 25 A) · DPS classe II (3 polos) · 5 disjuntores termomagnéticos (1×2P/4×3P) · comando: 4 contatores, 4 relés térmicos, 1 relé de falta de fase, 1 relé alternador, 4 seletoras, 8 botoeiras, 6 sinaleiros, 2 buzinas · montagem, ensaio de rotina NBR IEC 61439 e identificação"
+  },
+  {
+   "desc": "Quadro QFN-ESG — subsolo (composição fora; base h=1,20 m, legenda)",
+   "preco_unit": 5400.0,
+   "preco_avulso": null,
+   "confianca": "media",
+   "composicao_cliente": "Quadro metálico de sobrepor 500x400x200 mm com placa de montagem · geral 3P 16 A · 3 IDR/DR 30 mA (2× 4P 25 A, 2P 25 A) · DPS classe II (3 polos) · 3 disjuntores termomagnéticos (1×2P/2×3P) · comando: 2 contatores, 2 relés térmicos, 1 relé de falta de fase, 1 relé alternador, 2 seletoras, 4 botoeiras, 3 sinaleiros, 1 buzina · montagem, ensaio de rotina NBR IEC 61439 e identificação"
+  },
+  {
+   "desc": "Quadro QFN-INC — barrilete (composição fora; base h=1,20 m, legenda)",
+   "preco_unit": 3260.0,
+   "preco_avulso": null,
+   "confianca": "media",
+   "composicao_cliente": "Quadro metálico de sobrepor 400x300x200 mm com placa de montagem · seccionadora geral 3P · DPS classe II (3 polos) · comando: 1 contator, 1 relé de falta de fase, 1 seletora, 4 botoeiras, 3 sinaleiros, 1 buzina · montagem, ensaio de rotina NBR IEC 61439 e identificação"
+  },
+  {
+   "desc": "Quadro QFN-PRESS — subsolo (composição fora; base h=1,20 m, legenda)",
+   "preco_unit": 0.0,
+   "preco_avulso": null,
+   "confianca": null,
+   "composicao_cliente": "Fornecimento do instalador do sistema de pressurização das escadas (\"aos cuidados do instalador\", projeto)."
+  },
+  {
+   "desc": "Quadro QFN-RETA — térreo (composição fora; base h=1,20 m, legenda)",
+   "preco_unit": 5190.0,
+   "preco_avulso": null,
+   "confianca": "media",
+   "composicao_cliente": "Quadro metálico de sobrepor 500x400x200 mm com placa de montagem · geral 3P 16 A · 3 IDR/DR 30 mA (2× 4P 25 A, 2P 25 A) · DPS classe II (3 polos) · 1 disjuntores termomagnéticos (1×2P) · comando: 2 contatores, 2 relés térmicos, 1 relé de falta de fase, 1 relé alternador, 2 seletoras, 4 botoeiras, 3 sinaleiros, 1 buzina · montagem, ensaio de rotina NBR IEC 61439 e identificação"
+  },
+  {
+   "desc": "Quadro QFN-RETB — térreo (composição fora; base h=1,20 m, legenda)",
+   "preco_unit": 5190.0,
+   "preco_avulso": null,
+   "confianca": "media",
+   "composicao_cliente": "Quadro metálico de sobrepor 500x400x200 mm com placa de montagem · geral 3P 16 A · 3 IDR/DR 30 mA (2× 4P 25 A, 2P 25 A) · DPS classe II (3 polos) · 1 disjuntores termomagnéticos (1×2P) · comando: 2 contatores, 2 relés térmicos, 1 relé de falta de fase, 1 relé alternador, 2 seletoras, 4 botoeiras, 3 sinaleiros, 1 buzina · montagem, ensaio de rotina NBR IEC 61439 e identificação"
+  },
+  {
+   "desc": "Quadro QFN-REU — térreo (composição fora; base h=1,20 m, legenda)",
+   "preco_unit": 3810.0,
+   "preco_avulso": null,
+   "confianca": "baixa",
+   "composicao_cliente": "Quadro metálico de sobrepor 400x300x200 mm com placa de montagem · geral 3P 25 A · 2 IDR/DR 30 mA (4P 25 A, 2P 25 A) · DPS classe II (3 polos) · 2 disjuntores termomagnéticos (1×2P/1×3P) · comando: 1 contator, 1 relé térmico, 1 relé de falta de fase, 1 seletora, 4 botoeiras, 2 sinaleiros, 1 buzina · montagem, ensaio de rotina NBR IEC 61439 e identificação"
+  },
+  {
+   "desc": "Quadro QFNE-REC — subsolo (composição fora; base h=1,20 m, legenda)",
+   "preco_unit": 7300.0,
+   "preco_avulso": null,
+   "confianca": "media",
+   "composicao_cliente": "Quadro metálico de sobrepor 700x500x250 mm com placa de montagem · geral 3P 32 A · 3 IDR/DR 30 mA (2× 4P 25 A, 2P 25 A) · DPS classe II (3 polos) · 3 disjuntores termomagnéticos (1×2P/2×3P) · comando: 6 contatores, 2 relés térmicos, 1 relé de falta de fase, 1 relé alternador, 2 temporizadores, 2 seletoras, 4 botoeiras, 4 sinaleiros, 1 buzina · montagem, ensaio de rotina NBR IEC 61439 e identificação"
+  },
+  {
+   "desc": "Quadro QLN-FIT — térreo (composição fora; base h=1,20 m, legenda)",
+   "preco_unit": 6810.0,
+   "preco_avulso": null,
+   "confianca": "media",
+   "composicao_cliente": "Quadro metálico de sobrepor 56 módulos com barramento · geral 3P 80 A · 6 IDR/DR 30 mA (2× 2P 25 A, 3× 2P 40 A, 4P 40 A) · DPS classe II (4 polos) · 14 disjuntores termomagnéticos (3×1P/10×2P/1×3P) · 4 disjuntores reserva · montagem, ensaio de rotina NBR IEC 61439 e identificação"
+  },
+  {
+   "desc": "Quadro QLN-GOU — térreo (composição fora; base h=1,20 m, legenda)",
+   "preco_unit": 6590.0,
+   "preco_avulso": null,
+   "confianca": "media",
+   "composicao_cliente": "Quadro metálico de sobrepor 56 módulos com barramento · geral 3P 80 A · 4 IDR/DR 30 mA (2× 2P 40 A, 2× 4P 40 A) · DPS classe II (4 polos) · 15 disjuntores termomagnéticos (3×1P/11×2P/1×3P) · 3 disjuntores reserva · montagem, ensaio de rotina NBR IEC 61439 e identificação"
+  },
+  {
+   "desc": "Quadro QLN-LAV — térreo (composição fora; base h=1,20 m, legenda)",
+   "preco_unit": 5410.0,
+   "preco_avulso": null,
+   "confianca": "media",
+   "composicao_cliente": "Quadro metálico de sobrepor 48 módulos com barramento · geral 3P 80 A · 5 IDR/DR 30 mA (4× 2P 25 A, 4P 40 A) · DPS classe II (4 polos) · 12 disjuntores termomagnéticos (1×1P/10×2P/1×3P) · 3 disjuntores reserva · montagem, ensaio de rotina NBR IEC 61439 e identificação"
+  },
+  {
+   "desc": "Quadro QLNE-CA — barrilete (composição fora; base h=1,20 m, legenda)",
+   "preco_unit": 3600.0,
+   "preco_avulso": null,
+   "confianca": "media",
+   "composicao_cliente": "Quadro metálico de sobrepor 36 módulos com barramento · geral 3P 40 A · 1 IDR/DR 30 mA (4P 40 A) · DPS classe II (4 polos) · 7 disjuntores termomagnéticos (1×1P/5×2P/1×3P) · 3 disjuntores reserva · montagem, ensaio de rotina NBR IEC 61439 e identificação"
+  },
+  {
+   "desc": "Quadro QLNE-GUA — térreo (composição fora; base h=1,20 m, legenda)",
+   "preco_unit": 12640.0,
+   "preco_avulso": null,
+   "confianca": "media",
+   "composicao_cliente": "Quadro metálico de sobrepor 1000x800x300 mm com placa de montagem · geral 3P 80 A · 4 IDR/DR 30 mA (2P 25 A, 2× 4P 40 A, 4P 63 A) · DPS classe II (4 polos) · 44 disjuntores termomagnéticos (10×1P/30×2P/4×3P) · 8 disjuntores reserva · comando: 6 contatores, 1 seletora · montagem, ensaio de rotina NBR IEC 61439 e identificação"
+  },
+  {
+   "desc": "Quadro QLNE-SS — subsolo (composição fora; base h=1,20 m, legenda)",
+   "preco_unit": 12140.0,
+   "preco_avulso": null,
+   "confianca": "media",
+   "composicao_cliente": "Quadro metálico de sobrepor 1000x800x300 mm com placa de montagem · geral 3P 80 A · 5 IDR/DR 30 mA (2P 25 A, 2× 2P 40 A, 4P 63 A, 4P 40 A) · DPS classe II (4 polos) · 32 disjuntores termomagnéticos (4×1P/23×2P/5×3P) · 6 disjuntores reserva · comando: 7 contatores · montagem, ensaio de rotina NBR IEC 61439 e identificação"
+  },
+  {
+   "desc": "Quadro de distribuição compacto QDC tipo 21 210x140x35 cm (homologado Enel) + CDPM 210x40x35 cm",
+   "preco_unit": 49760.0,
+   "preco_avulso": null,
+   "confianca": "baixa",
+   "composicao_cliente": "Painel autoportante 2100x1400x350 mm (QDC tipo 21) + CDPM 2100x400x350 mm · 11 seccionadoras-fusível NH + 42 fusíveis NH · barramento de cobre 80x10 mm 1500 A, barreira IP2X · montagem, ensaio de rotina NBR IEC 61439 e identificação"
+  },
+  {
+   "desc": "Quadro de distribuição de força (QF) — QFN-ESP (pavimento)",
+   "preco_unit": 4060.0,
+   "preco_avulso": null,
+   "confianca": "baixa",
+   "composicao_cliente": "Quadro metálico de sobrepor 500x400x200 mm com placa de montagem · geral 3P 20 A · 2 IDR/DR 30 mA (4P 25 A, 2P 25 A) · DPS classe II (3 polos) · 3 disjuntores termomagnéticos (2×2P/1×3P) · comando: 1 contator, 1 relé térmico, 1 relé de falta de fase, 1 temporizador, 2 seletoras · montagem, ensaio de rotina NBR IEC 61439 e identificação"
+  },
+  {
+   "desc": "Quadro de distribuição de força (QF) — QFN-PISC (pavimento)",
+   "preco_unit": 8860.0,
+   "preco_avulso": null,
+   "confianca": "media",
+   "composicao_cliente": "Quadro metálico de sobrepor 800x600x250 mm com placa de montagem · geral 3P 20 A · 5 IDR/DR 30 mA (4× 4P 25 A, 2P 25 A) · DPS classe II (3 polos) · 7 disjuntores termomagnéticos (3×2P/4×3P) · comando: 4 contatores, 4 relés térmicos, 1 relé de falta de fase, 2 relés alternadores, 2 temporizadores, 4 seletoras, 1 fonte de comando · montagem, ensaio de rotina NBR IEC 61439 e identificação"
+  },
+  {
+   "desc": "Quadro de distribuição de luz (QD) — QLN-1PV (pavimento)",
+   "preco_unit": 6200.0,
+   "preco_avulso": null,
+   "confianca": "media",
+   "composicao_cliente": "Quadro metálico de sobrepor 56 módulos com barramento · geral 3P 25 A · 2 IDR/DR 30 mA (2P 25 A, 4P 25 A) · DPS classe II (4 polos) · 15 disjuntores termomagnéticos (2×1P/11×2P/2×3P) · 3 disjuntores reserva · comando: 1 contator, 1 seletora · montagem, ensaio de rotina NBR IEC 61439 e identificação"
+  },
+  {
+   "desc": "Quadro de distribuição de luz (QD) — QLN-TIPA (apartamentos)",
+   "preco_unit": 770,
+   "preco_avulso": 1910.0,
+   "confianca": "media",
+   "composicao_cliente": "Quadro termoplástico de embutir 24 módulos, porta com trinco, barramento pente + barras N/T · 1 IDR/DR 30 mA (4P 63 A) · 7 disjuntores termomagnéticos (4×1P/3×2P) · 3 disjuntores reserva · montagem, ensaio de rotina NBR IEC 61439 e identificação"
+  },
+  {
+   "desc": "Quadro de distribuição de luz (QD) — QLN-TIPB (apartamentos)",
+   "preco_unit": 950,
+   "preco_avulso": 2360.0,
+   "confianca": "media",
+   "composicao_cliente": "Quadro termoplástico de sobrepor 36 módulos, porta com trinco, barramento pente + barras N/T · 1 IDR/DR 30 mA (4P 63 A) · 8 disjuntores termomagnéticos (4×1P/4×2P) · 4 disjuntores reserva · montagem, ensaio de rotina NBR IEC 61439 e identificação"
+  },
+  {
+   "desc": "Quadro de distribuição de luz (QD) — QLN-VEST (pavimento)",
+   "preco_unit": 2980.0,
+   "preco_avulso": null,
+   "confianca": "media",
+   "composicao_cliente": "Quadro metálico de sobrepor 24 módulos com barramento · geral 3P 63 A · 3 IDR/DR 30 mA (2× 2P 40 A, 2P 25 A) · 5 disjuntores termomagnéticos (1×1P/4×2P) · 2 disjuntores reserva · montagem, ensaio de rotina NBR IEC 61439 e identificação"
+  },
+  {
+   "desc": "Quadro de distribuição de luz (QD) — QLNE-5PV (pavimento)",
+   "preco_unit": 6530.0,
+   "preco_avulso": null,
+   "confianca": "media",
+   "composicao_cliente": "Quadro metálico de sobrepor 700x500x250 mm com placa de montagem · geral 3P 25 A · 3 IDR/DR 30 mA (2P 25 A, 2× 4P 25 A) · DPS classe II (4 polos) · 16 disjuntores termomagnéticos (2×1P/11×2P/3×3P) · 3 disjuntores reserva · comando: 3 contatores, 1 seletora · montagem, ensaio de rotina NBR IEC 61439 e identificação"
+  }
+ ]
+}

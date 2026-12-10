@@ -1,0 +1,57 @@
+# H3a — Kit de PONTA por peça (conexões que a planta não desenha, contadas pelo SÍMBOLO da peça do H4) e conjunto
+# do hidrômetro / barrilete do shaft. Dono: frente hid-pecas (scripts/hidraulica-pecas.py). Formato versão 1.
+#
+# ORIGEM: AltoQi (Hydros) do próprio projeto. O kit foi lido da lista de materiais do AltoQi da PJA-HID-PE-004
+# (Obra A, Torre A, 2°PISO) e do detalhe isométrico PJA-HID-PE-008 (shafts H2/H11). Em OUTRO projetista o kit tem de ser
+# CONFIRMADO (desenho de detalhe ou operador) antes de usar.
+# `validavel: false` = o item saiu da própria lista do AltoQi da 004 (fonte "lista AltoQi (004)"); bater com a lista
+# da 004 não prova nada. A conferência independente é só na B (010) e na C (016) e nos térreos (003/009/015).
+# `validavel: true` = o item saiu do DESENHO (detalhe) e a lista é conferência independente em todas as torres.
+
+versao: 1
+
+projetistas:
+  pja-altoqi:
+    fonte_prancha: PJA-HID-PE-004       # conferir o kit nesta prancha não valida nada (é a origem)
+    fonte: "lista AltoQi PJA-HID-PE-004 (2°PISO) + detalhe PJA-HID-PE-008 (DETALHE H2/H11, barrilete de hidrômetros)"
+    confirmado_em: [obra-a]
+    por_peca:                         # 1 kit por peça de utilização (símbolo + rótulo do H4)
+      chuveiro:
+        "joelho 90 rosca fêmea PEX 20x1/2": {n: 1, fonte: "lista AltoQi (004)", validavel: false}
+        "registro de pressão PEX 20": {n: 1, fonte: "lista AltoQi (004)", validavel: false, nota: "também medido pelo símbolo (H4) — os dois têm de bater"}
+      lavatorio:   {"joelho 90 rosca fêmea PEX 20x1/2": {n: 1, fonte: "lista AltoQi (004)", validavel: false}}
+      vaso_sanitario: {"joelho 90 rosca fêmea PEX 20x1/2": {n: 1, fonte: "lista AltoQi (004)", validavel: false}}
+      pia_cozinha: {"joelho 90 rosca fêmea PEX 20x1/2": {n: 1, fonte: "lista AltoQi (004)", validavel: false}}
+      tanque:      {"joelho 90 rosca fêmea PEX 20x3/4": {n: 1, fonte: "lista AltoQi (004)", validavel: false}}
+      maquina_lavar_roupa: {"joelho 90 rosca fêmea PEX 20x3/4": {n: 1, fonte: "lista AltoQi (004)", validavel: false}}
+      registro_pressao:               # REGRA ATIVA do instalador: PEX 16 → base 1/2"; PEX 20 → base 3/4"; 2 conectores por registro
+        "conector macho PEX 20 x rosca 3/4 (registro de pressão)":
+          n: 2
+          fonte: "instalador (operador, 14/10/2026)"
+          validavel: true             # a lista AltoQi é referência independente desta regra
+          ativa: true
+          regra: "1 conector macho PEX × rosca em cada ponta do registro; rosca pela bitola do PEX (16 → 1/2\", 20 → 3/4\"). Obra A: PEX 20"
+          referencia_lista_altoqi: "Conexão fixa macho 20 mm x 1/2\" = 11 por pavimento (1 por registro, rosca 1/2\") — DIVERGE da regra"
+          pergunta_aberta: "operador confirma qual vale na obra: 2 × 20×3/4 (instalador) ou 1 × 20×1/2 (AltoQi)?"
+      registro_gaveta:                # registro bruto (rosca 3/4") entre PVC soldável ø25 — detalhe 008: "RG 3/4\"" no ramal ø25
+        "adaptador soldável curto c/ bolsa-rosca (registro)": {n: 2, fonte: "lista AltoQi (004) + detalhe 008", validavel: false,
+                                                       nota: "ø do ramal (25×3/4 no apto/shaft). 4 por hidrômetro ERRA no térreo (10 hidr., 19 registros, lista 38 = 2×19)"}
+      registro_gaveta_industrial:     # reservatório: registro industrial 3"/4" entre PVC soldável 85/110
+        "adaptador soldável curto c/ bolsa-rosca (registro)": {n: 2, fonte: "lista AltoQi (004) — estendido ao industrial", validavel: false}
+    a_confirmar:
+      "engate flexível 1/2 - 30 cm": "11 por pavimento nas 3 torres = nº de lavatórios = nº de vasos; a peça não está definida"
+    por_hidrometro:                   # 1 apartamento = 1 hidrômetro (símbolo do H4)
+      "luva soldável c/ rosca 25x3/4": {n: 2, fonte: "lista AltoQi (004)", validavel: false, nota: "detalhe 008: hidrômetro entre roscas 3/4\" no ramal ø25"}
+      "tubete PP 3/4 (hidrômetro)": {n: 2, fonte: "lista AltoQi (004)", validavel: false}
+    por_coletor:                      # barrilete do shaft do TIPO: coletor ø50 com n derivações ø25 (n = hidrômetros alinhados)
+                                      # NÃO vale no térreo (015: 10 hidrômetros, lista 5 tês de redução + 5 buchas)
+      "tê de redução PVC 50x25": {n: "n-1", validavel: true, fonte: "detalhe 008 H2/H11: derivações ø25 do coletor ø50"}
+      "redução PVC 50x25 (bucha, última derivação)": {n: 1, validavel: true, fonte: "detalhe 008 H11"}
+    lido_no_detalhe:                  # NÃO é regra: depende do desenho de cada torre (leitura visual do agente — conferir)
+      "tê PVC 50 (coluna → coletor)": "1 onde a coluna AF CONTINUA acima da derivação + 1 por divisão do ø50 entre coletores do
+        mesmo shaft; coluna que TERMINA no barrilete usa joelho. Lido: 008 AF-1 e AF-4 continuam → 2; 014 AF-3 continua e
+        divide em 2 coletores → 2; 020 AF-5 termina em joelho, AF-2 com tê (visto em parte) → 1. Lista: 2/2/1."
+    nao_explicado:                    # da lista, sem regra pelo desenho ainda
+      "joelho PVC 25": "31–32 por pavimento (~3,4 por apto): vertical do ramal no shaft/forro; não sai da planta"
+      "joelho PVC 50": "4–5 por pavimento: curvas do coletor/coluna no shaft"
+      "conexões metálicas PEX (fixa fêmea, móvel fêmea, válvula esférica)": "transições do distribuidor e do hidrômetro; regra não fechada (fixa macho: ver regra do instalador em registro_pressao)"

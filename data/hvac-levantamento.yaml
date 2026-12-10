@@ -1,0 +1,417 @@
+# =============================================================================
+# HVAC — REGRAS DE LEVANTAMENTO (expansão direta split/multi/VRF, dreno, elétrica de interface, dutos, exaustão)
+# Squad MEP Value Council. Dono: hvac-specialist. Task: tasks/levantar-hvac.md. Formato versão 1.
+#
+# STATUS: método montado em 20/10/2026 por pesquisa em manuais de fabricante e cadernos SINAPI. NÃO calibrado em obra.
+# O primeiro projeto real é o teste cego (R27.36): o que estiver fixo para um fabricante vira config com erro explícito.
+# Confiança por item: A = manual/caderno lido (página na biblioteca); B = secundária ou outro mercado; C = critério da squad.
+# Biblioteca de fontes (fora do git): $MVC_BIBLIOTECA/hvac/  — C-manuais/<arquivo>.pdf, página do pdftotext.
+# Nenhum número daqui vai ao cliente com a fonte: fonte e confiança ficam na memória interna (R6.11, R31.22).
+# =============================================================================
+
+versao: 1
+diametros_mm: {"1/4": 6.35, "5/16": 7.94, "3/8": 9.52, "1/2": 12.70, "5/8": 15.88, "3/4": 19.05, "7/8": 22.22, "1 1/8": 28.58, "1 3/8": 34.92, "1 5/8": 41.28}
+conversoes: {TR_BTU_h: 12000, TR_kW: 3.517, psi_kPa: 6.895, um_Hg_500_Pa: 66.7}
+
+# -----------------------------------------------------------------------------
+# 1. LINHA FRIGORÍGENA POR CAPACIDADE — NÃO EXISTE PADRÃO DE MERCADO POR BTU/h
+#    pre_carga_m = comprimento de LINHA já coberto pela carga de fábrica; adicional pelo Ø do LÍQUIDO.
+#    max_eq = limite em comprimento EQUIVALENTE (Midea/Carrier: linear + 0,3 m por curva, desnível incluído).
+# -----------------------------------------------------------------------------
+hiwall:
+  - {cap: 9000,  fab: Daikin,  linha: "EcoSwing FTKP/FTHP (BR)", gas: R-32,   liq: "1/4", suc: "3/8", pre_m: 10,  min_m: 3, max_m: 15, desnivel_m: 12, adic_g_m: 20, fonte: "daikin-BR-INS-FTHP-FTKP p4", conf: A}
+  - {cap: 12000, fab: Daikin,  linha: "EcoSwing (BR)",            gas: R-32,   liq: "1/4", suc: "3/8", pre_m: 10,  min_m: 3, max_m: 15, desnivel_m: 12, adic_g_m: 20, fonte: "idem", conf: A}
+  - {cap: 18000, fab: Daikin,  linha: "EcoSwing (BR)",            gas: R-32,   liq: "1/4", suc: "1/2", pre_m: 15,  min_m: 3, max_m: 15, desnivel_m: 12, adic_g_m: 0,  fonte: "idem (pré-carga = máximo)", conf: A}
+  - {cap: 24000, fab: Daikin,  linha: "EcoSwing (BR)",            gas: R-32,   liq: "1/4", suc: "1/2", pre_m: 10,  min_m: 3, max_m: 30, desnivel_m: 20, adic_g_m: 20, fonte: "idem", conf: A}
+  - {cap: 32000, fab: Daikin,  linha: "FTXM32/RXM32 (BR)",        gas: R-32,   liq: "1/4", suc: "5/8", pre_m: 10,  max_m: 30, desnivel_m: 20, fonte: "daikin-BR-folheto-hiwall-R32-202108", conf: A}
+  - {cap: 9000,  fab: Samsung, linha: "Digital Inverter Ultra AR**TVHZ (BR)", gas: R-410A, liq: "1/4", suc: "3/8", pre_m: 7.5, min_m: 3, max_m: 15, desnivel_m: 7, adic_g_m: 15, fonte: "samsung-AR12TVHZ p1-2", conf: A}
+  - {cap: 12000, fab: Samsung, linha: "AR12TVHZ (BR)", gas: R-410A, liq: "1/4", suc: "3/8", pre_m: 7.5, min_m: 3, max_m: 15, desnivel_m: 7, adic_g_m: 15, fonte: "idem", conf: A}
+  - {cap: 18000, fab: Samsung, linha: "AR18TVHZ (BR)", gas: R-410A, liq: "1/4", suc: "1/2", pre_m: 7.5, min_m: 3, max_m: 30, desnivel_m: 15, adic_g_m: 15, fonte: "idem", conf: "A (Ø líquido B)"}
+  - {cap: 22000, fab: Samsung, linha: "AR24TVHZ (BR)", gas: R-410A, liq: "1/4", suc: "5/8", pre_m: 7.5, min_m: 3, max_m: 30, desnivel_m: 15, adic_g_m: 15, fonte: "idem", conf: "A (Ø líquido B)"}
+  - {cap: 12000, fab: Samsung, linha: "WindFree R-32 (manual UE, proxy BR)", gas: R-32, liq: "1/4", suc: "3/8", pre_m: 5, min_m: 3, max_m: 15, desnivel_m: 8, adic_g_m: "15 (TXCA/TXFC; AXKA) / 10 (TXEA)", fonte: "samsung-windfree-avant p26", conf: B}
+  - {cap: 24000, fab: Samsung, linha: "WindFree R-32 (UE)", gas: R-32, liq: "1/4", suc: "5/8", pre_m: 5, min_m: 3, max_m: 30, desnivel_m: 15, adic_g_m: 15, conf: B}
+  - {cap: 12000, fab: Midea,   linha: "Airstill/Vertu Plus 42/38BVQA12 (BR)", gas: R-32, liq: "1/4", suc: "3/8", pre_m: 5, min_m: 2, max_eq: 25, desnivel_m: 10, adic_g_m: 12, fonte: "midea-airstill p16-17, 37", conf: A}
+  - {cap: 9000,  fab: "Springer Midea", linha: "AirVolution 42AFV/38TV (BR)", gas: R-410A, liq: "1/4", suc: "3/8", pre_m: 7.5, min_m: 2, max_eq: 25, desnivel_m: 10, adic_g_m: 9,  fonte: "springermidea-airvolution p24, 44", conf: A}
+  - {cap: 12000, fab: "Springer Midea", linha: "AirVolution (BR)", gas: R-410A, liq: "1/4", suc: "1/2", pre_m: 7.5, min_m: 2, max_eq: 25, desnivel_m: 10, adic_g_m: 11, fonte: "idem p45 — EXCEÇÃO: 12k com sucção 1/2\"", conf: A}
+  - {cap: 18000, fab: "Springer Midea", linha: "AirVolution (BR)", gas: R-410A, liq: "1/4", suc: "1/2", pre_m: 7.5, min_m: 2, max_eq: 30, desnivel_m: 20, adic_g_m: 10, fonte: "idem p46", conf: A}
+  - {cap: 22000, fab: "Springer Midea", linha: "AirVolution (BR) — nominal 6,74 kW (23.000 Btu/h)", gas: R-410A, liq: "3/8", suc: "5/8", pre_m: 7.5, min_m: 2, max_eq: 30, desnivel_m: 20, adic_g_m: 12, fonte: "idem p47", conf: A}
+  - {cap: 33000, fab: "Springer Midea", linha: "42MB/38MBQA33 (BR)", gas: R-410A, liq: "3/8", suc: "5/8", pre_m: 5, min_m: 2, max_eq: 50, desnivel_m: 25, adic_g_m: 30, fonte: "springermidea-33k item 6.1/6.7", conf: A}
+  - {cap: 9000,  fab: Gree, linha: "G-Top Auto / G-Diamond / G-Classic 2026 (BR)", gas: R-32, liq: "1/4", suc: "3/8", pre_m: 5, min_m: 2, max_m: 15, desnivel_m: 10, adic_g_m: "12 (F) / 16 (Q/F)", fonte: "gree-gtop p38; gree-gclassic-2026 p52-55", conf: A}
+  - {cap: 12000, fab: Gree, linha: "(BR)", gas: R-32, liq: "1/4", suc: "3/8", pre_m: 5, min_m: 2, max_m: 20, desnivel_m: 10, adic_g_m: "12 / 16", conf: A}
+  - {cap: 18000, fab: Gree, linha: "(BR)", gas: R-32, liq: "1/4", suc: "1/2", pre_m: 5, min_m: 2, max_m: 25, desnivel_m: 10, adic_g_m: "12 / 16", conf: A}
+  - {cap: 24000, fab: Gree, linha: "(BR)", gas: R-32, liq: "1/4", suc: "1/2", pre_m: 5, min_m: 2, max_m: 25, desnivel_m: 10, adic_g_m: "20 (G-Top, G-Diamond, G-Classic 24ATE) / 16 (G-Classic 2026 GWC/GWH24ATD)", fonte: "gree-gclassic-inverter-2026 p42", conf: A}
+  - {cap: 27000, fab: Gree, linha: "G-Classic GWC27ATE (BR)", gas: R-32, liq: "1/4", suc: "1/2", fonte: "gree-gclassic-inverter-2026 p42, p55", conf: A}
+  - {cap: 30000, fab: Gree, linha: "G-Top / G-Classic (BR)", gas: R-32, liq: "1/4", suc: "5/8", pre_m: 5, min_m: 2, max_m: 25, desnivel_m: 10, adic_g_m: "12 / 40 (como impresso)", conf: A}
+  - {cap: 9000,  fab: Elgin, linha: "HJFC/HJQC (BR, 12/2025)", gas: R-32, liq: "1/4", suc: "3/8", pre_m: 5, min_m: 2, max_m: 15, desnivel_m: 7, adic_g_m: 20, fonte: "elgin-hjfc-hjqc p10, 21, 28", conf: A}
+  - {cap: 12000, fab: Elgin, linha: "HJFC/HJQC (BR)", gas: R-32, liq: "1/4", suc: "3/8", pre_m: 5, min_m: 2, max_m: 15, desnivel_m: 7, adic_g_m: 20, conf: A}
+  - {cap: 18000, fab: Elgin, linha: "(BR)", gas: R-32, liq: "1/4", suc: "3/8", pre_m: 5, min_m: 2, max_m: 20, desnivel_m: 8, adic_g_m: 25, obs: "EXCEÇÃO: 18k com sucção 3/8\"", conf: A}
+  - {cap: 24000, fab: Elgin, linha: "(BR)", gas: R-32, liq: "1/4", suc: "5/8", pre_m: 5, min_m: 2, max_m: 20, desnivel_m: 10, adic_g_m: 25, conf: A}
+  - {cap: 30000, fab: Elgin, linha: "(BR)", gas: R-32, liq: "1/4", suc: "5/8", pre_m: 5, min_m: 2, max_m: 20, desnivel_m: 10, adic_g_m: 25, conf: A}
+  - {cap: 12000, fab: Fujitsu, linha: "Premium ASBG (BR)", gas: R-32, liq: "1/4", suc: "3/8", pre_m: 15, max_m: 20, desnivel_m: 15, fonte: "fujitsu-catalogo-hiwall-premium p3-4", conf: A}
+  - {cap: 18000, fab: Fujitsu, linha: "Premium (BR)", gas: R-32, liq: "1/4", suc: "1/2", pre_m: 15, max_m: 20, desnivel_m: 15, conf: A}
+  - {cap: 24000, fab: Fujitsu, linha: "Premium (BR)", gas: R-32, liq: "1/4", suc: "1/2", pre_m: 15, max_m: 30, desnivel_m: 25, conf: A}
+  - {cap: "27/31k", fab: Fujitsu, linha: "Premium ASBH (BR)", gas: R-32, liq: "3/8", suc: "5/8", pre_m: "20 / 25", max_m: 50, desnivel_m: 30, conf: A}
+  - {cap: "9-36k", fab: Fujitsu, linha: "Essencial ASKA (BR)", gas: R-32, par: "1/4+3/8 (9-12) · 1/4+1/2 (18) · 1/4+5/8 (24) · 3/8+5/8 (30-36)", max_m: "15 (9-12); 30", desnivel_m: 5, obs: "desnível de 5 m atípico — confirmar no manual", conf: A}
+  - {cap: "7/9/12k", fab: LG, linha: "hi-wall BR (manual MFL69861301, não nomeia a linha Dual Inverter)", liq: "1/4", suc: "3/8", pre_m: 7.5, max_m: 15, desnivel_m: 7, adic_g_m: 20, fonte: "lg-BR-IM-hiwall-ArtCool-multi-202402 p2", conf: A}
+  - {cap: 18000, fab: LG, linha: "hi-wall BR (MFL69861301)", liq: "1/4", suc: "1/2", pre_m: 7.5, max_m: 20, desnivel_m: 10, adic_g_m: 20, fonte: "idem", conf: A}
+  - {cap: 24000, fab: LG, linha: "hi-wall BR (MFL69861301)", liq: "1/4", suc: "5/8", pre_m: 7.5, max_m: 30, desnivel_m: 15, adic_g_m: 30, fonte: "idem", conf: A}
+  - {lacuna: "LG Dual Inverter residencial atual: manual de instalação próprio não publicado no portal BR; a tabela acima é do manual de hi-wall BR 2017–2019"}
+
+cassete_pisoteto_dutado:
+  - {fab: LG, modelo: "ATUW/ATNW18 (BR)", tipo: "cassete 4 vias / 1 via", cap: 18000, gas: R-410A, liq: "1/4", gas_d: "1/2", pre_m: 7.5, min_m: 5, max_m: 30, desnivel_m: 20, adic_g_m: 20, fonte: "lg-BR-PDB-SCAC-unidades-externas-202405 p6-9", conf: A}
+  - {fab: LG, modelo: "ATUW24 (BR)", tipo: cassete, cap: 24000, gas: R-410A, liq: "3/8", gas_d: "5/8", pre_m: 7.5, min_m: 5, max_m: 50, desnivel_m: 30, adic_g_m: 40, conf: A}
+  - {fab: LG, modelo: "ATUW36 / AVUW36 (BR)", tipo: "cassete / piso-teto", cap: 36000, gas: R-410A, liq: "3/8", gas_d: "5/8", pre_m: 7.5, max_m: 50, desnivel_m: 30, adic_g_m: 40, conf: A}
+  - {fab: LG, modelo: "ATUW48/60, AVUW48/60 (BR)", tipo: "cassete / piso-teto", cap: "48-60k", gas: R-410A, liq: "3/8", gas_d: "3/4", pre_m: 7.5, max_m: 50, desnivel_m: 30, adic_g_m: 40, conf: A}
+  - {fab: Daikin, modelo: "SkyAir FKQA/FDMQA18-24 + RZAQ (BR)", tipo: "cassete 1 via / duto", cap: "18-24k", gas: R-32, liq: "1/4", gas_d: "1/2", pre_m: 10, max_m: 30, desnivel_m: 20, conf: A}
+  - {fab: Daikin, modelo: "SkyAir FCQA30/36, FDMQA30 + RZAQ (BR)", tipo: "cassete / duto", cap: "30-36k", gas: R-32, liq: "3/8", gas_d: "5/8", pre_m: 10, max_m: 30, desnivel_m: 20, conf: A}
+  - {fab: Daikin, modelo: "SkyAir FCQ/FBQ30-36 + RZQ (BR)", tipo: "cassete / duto", cap: "30-36k", gas: R-410A, liq: "3/8", gas_d: "5/8", pre_m: 30, max_m: "50 (eq. 70)", desnivel_m: 30, conf: A}
+  - {fab: Daikin, modelo: "SkyAir FCQ/FBQ42-48 + RZQ (BR)", tipo: "cassete / duto", cap: "42-48k", gas: R-410A, liq: "3/8", gas_d: "5/8", pre_m: 30, max_m: "75 (eq. 90)", desnivel_m: 30, conf: A}
+  - {fab: "Carrier/Midea", modelo: "40KVQA18C5 + 38TVQA (BR)", tipo: cassete, cap: 18000, gas: R-410A, liq: "1/4", gas_d: "1/2", pre_m: "5 — sai com 1.075 g e pede +25 g MESMO até 5 m", max_eq: 30, desnivel_m: 20, adic_g_m: 10, fonte: "midea-cassete-4vias p28-29, 36", conf: A}
+  - {fab: "Carrier/Midea", modelo: "22k (BR)", tipo: cassete, cap: 22000, gas: R-410A, liq: "1/4", gas_d: "5/8", pre_m: 5, max_eq: 30, desnivel_m: 20, adic_g_m: 12, conf: A}
+  - {fab: Carrier, modelo: "40KVCB30/36 + 38CCVA (BR)", tipo: cassete, cap: "30-36k", gas: R-410A, liq: "3/8", gas_d: "3/4 até 10 m de COMPRIMENTO EQUIVALENTE (7/8 recomendado); 7/8 de 10 a 30 m eq. (manual: 9 m lineares + 6 curvas = 10,8 m eq. → 7/8)", pre_m: "SÓ 500 g de fábrica (holding charge)", max_eq: 30, desnivel_m: 10, adic: "C1 2.500-2.550 g + 30 g/m acima de 7,5 m", fonte: "carrier-cassete-inverter-40KVCB p25-26, 34", conf: A}
+  - {fab: Carrier, modelo: "40KVCB48/60 + 38CCVA (BR)", tipo: cassete, cap: "48-60k", gas: R-410A, liq: "3/8", gas_d: "7/8 até 10 m eq. (1\" recomendado); 1 1/8 de 10 a 30 m eq.", pre_m: "só 500 g", max_eq: 30, desnivel_m: 10, adic: "C1 3.200-3.350 g + 35/50 g/m", conf: A}
+  - {fab: Gree, modelo: "GKH18-60D3FI (BR, REV05)", tipo: cassete, cap: "18-60k", gas: R-410A, par: "1/4+1/2 (18) · 3/8+5/8 (24-48) · 3/8+3/4 (60)", pre_m: 7.5, max_m: "20 (18) · 30 (24-36) · 50 (42-60)", desnivel_m: "15 (≤42k) · 30 (48-60k)", adic_g_m: "60 (24, 36, 60k)", fonte: "gree-cassete-inverter-60k-rev05 p11, 17, 24", obs: "Rev.001 dá 50 m no 24/36k — divergência interna", conf: A}
+  - {fab: Gree, modelo: "G-Prime Compact 2026 GKC/GTC (BR)", tipo: "cassete / piso-teto", cap: "24-36k", gas: R-32, liq: "1/4", gas_d: "5/8", pre_m: "5 (tabela ambígua: até 7,5)", max_m: 30, desnivel_m: 20, adic_g_m: "16 (24k) / 20 (36k)", conf: "A/B"}
+  - {fab: Gree, modelo: "G-Prime Compact 2026 (BR)", tipo: "cassete / piso-teto", cap: "54/56k", gas: R-32, liq: "3/8", gas_d: "5/8", pre_m: "5 (até 9,5?)", max_m: 50, desnivel_m: 30, adic_g_m: 35, conf: "A/B"}
+  - {fab: Fujitsu, modelo: "AUBH/ABBH18-24 + AOBH (BR)", tipo: "cassete / teto", cap: "18-24k", gas: R-32, liq: "1/4", gas_d: "1/2", pre_m: 20, max_m: 30, desnivel_m: "20/25", conf: A}
+  - {fab: Fujitsu, modelo: "AUBH/ABBH30-45 (BR)", tipo: "cassete / teto", cap: "30-45k", gas: R-32, liq: "3/8", gas_d: "5/8", pre_m: 30, max_m: 50, desnivel_m: 30, conf: A}
+  - {fab: Fujitsu, modelo: "AUBH/ABBH54 (BR)", tipo: "cassete / teto", cap: 54000, gas: R-32, liq: "3/8", gas_d: "5/8", pre_m: 30, max_m: 75, desnivel_m: 30, conf: A}
+  - {lacuna: "Dutado: só Daikin SkyAir tem tabela; Midea, Gree, Elgin, Fujitsu e Samsung sem manual de dutado obtido"}
+
+par_predominante:            # para leitura rápida; NUNCA substitui o manual do modelo
+  "7-9k":   {par: "1/4 + 3/8", excecoes: "nenhuma"}
+  "12k":    {par: "1/4 + 3/8", excecoes: "Springer AirVolution 12k R-410A: 1/4 + 1/2"}
+  "18k":    {par: "1/4 + 1/2", excecoes: "Elgin 18k: 1/4 + 3/8"}
+  "22-24k": {par: "EMPATE: 1/4 + 1/2 (Daikin BR, Gree hi-wall, Fujitsu Premium) e 1/4 + 5/8 (Samsung TVHZ/WindFree, Elgin, Fujitsu Essencial, LG hi-wall BR, Carrier/Midea 40KVQA22, Gree G-Prime)", excecoes: "3/8 + 5/8 (Springer 22k, LG cassete 24k, Gree cassete 24k)"}
+  "27-33k": {par: "1/4 + 5/8 (Daikin 32k, Gree 30k, Elgin 30k)", excecoes: "3/8 + 5/8 (Fujitsu 27/31k, Fujitsu Essencial 30k, Springer 33k, Daikin SkyAir 30k); 1/4 + 1/2 (Gree G-Classic 27k); 3/8 + 3/4 a 7/8 (Carrier 40KVCB30 + 38CCVA)"}
+  "36k":    {par: "3/8 + 5/8", excecoes: "Carrier 38CCVA 36k: 3/8 + 3/4 a 7/8; Gree G-Prime 36 R-32: 1/4 + 5/8"}
+  "48-60k": {par: "3/8 + 3/4 (LG, Gree 60k)", excecoes: "3/8 + 5/8 (Daikin SkyAir 48k, Gree 48k, Fujitsu 54k); 3/8 + 7/8 a 1 1/8 (Carrier 48-60k)"}
+
+regras_linha:
+  sem_modelo: >
+    Sem fabricante/modelo definido, a infra e o levantamento partem de uma CONVENÇÃO DA OBRA decidida pelo operador na
+    abertura (R27.14): (a) par predominante + "Ø sujeito ao fabricante" no comentário, ou (b) pior caso da faixa (maior Ø e
+    pré-carga de 5 m). Proposta do dossiê: (b). Registrar no building.yaml; nunca escolher calado. Em 22–24k o "par
+    predominante" é um empate entre 1/2" e 5/8" na sucção: a opção (a) não resolve sozinha nessa faixa.
+  pre_carga: "5 m (Midea R-32, Gree hi-wall, Elgin, Samsung R-32, Springer 33k e cassete 38TVQA R-410A) · 7,5 m (Samsung R-410A, LG hi-wall e comercial, Springer AirVolution R-410A, Gree cassete GKH R-410A) · 10 m (Daikin R-32) · 15–30 m (Fujitsu, Daikin SkyAir R-410A) · Carrier 38CCVA: só 500 g, orçar a carga inteira · Carrier/Midea 40KVQA18: +25 g mesmo até 5 m — usar sempre a linha do modelo, nunca esta síntese"
+  adicional_g_m: "líquido 1/4\": 9–40 g/m (LG 24k BR 30; Gree 30k quente/frio 40); líquido 3/8\": 20–60 g/m"
+  limites_criticos: "9–12k hi-wall: máx. 15 m (Daikin BR, Samsung, Elgin, Gree 9k, LG) a 25 m eq. (Midea); desnível 5–15 m (Fujitsu Essencial 5; Samsung, Elgin e LG 7; Gree e Midea 10; Daikin 12; Fujitsu Premium 15). Condensadora em cobertura ou térreo raramente atende 9–12k; varanda técnica do próprio andar atende"
+  minimo: "2 m (Midea, Gree hi-wall, Gree G-Prime R-32, Elgin) · 3 m (Daikin hi-wall, Samsung, Gree cassete GKH R-410A) · 5 m (LG comercial); folhetos SkyAir sem mínimo: condensadora colada exige laço"
+  comprimento_equivalente_midea_carrier: "C.M.E. = linear + 0,3 m por curva (desnível incluído): 22 m com 10 curvas já são 25 m"
+  sifao_oleo: "sucção ascendente com condensadora acima: Midea split a cada 3 m de subida; Gree cassete a cada 6 m acima de 10 m; Midea V6R a cada 10 m acima de 50 m; cada sifão = peça a levantar"
+
+# -----------------------------------------------------------------------------
+# 2. COBRE — PAREDE MÍNIMA, TÊMPERA, CONEXÕES, TESTES
+# -----------------------------------------------------------------------------
+parede_min_mm:               # mínimo exigido no manual (A); mercado BR vende panqueca 0,79 mm (1/32")
+  # lg_mv5 = manual Multi V 5 em PORTUGUÊS (MFL67221442, 220 V 3~ 60 Hz); o manual dos EUA dá 0,76 mm ("0.03 in") e NÃO vale para o BR
+  "1/4":   {daikin_split: 0.8, daikin_vrv5: 0.80, lg_split: 0.7, lg_mv5: 0.8, samsung_dvm: 0.70, midea: 0.80, elgin: 0.8, mercado: 0.79}
+  "3/8":   {daikin_split: 0.8, daikin_vrv5: 0.80, lg_split: 0.8, lg_mv5: 0.8, samsung_dvm: 0.70, midea: 0.80, elgin: 0.8, mercado: 0.79}
+  "1/2":   {daikin_split: 0.8, daikin_vrv5: 0.80, lg_split: 0.8, lg_mv5: 0.8, samsung_dvm: 0.80, midea: 0.80, elgin: 0.8, mercado: 0.79}
+  "5/8":   {daikin_split: 1.0, daikin_vrv5: 0.99, lg_split: 1.0, lg_mv5: 0.99, samsung_dvm: 1.00, midea_v6r: 1.0, mercado: 0.79}
+  "3/4":   {daikin_split: "1.0 (O)", daikin_vrv5: "0.80 (1/2H)", lg_mv5: 0.99, samsung_dvm: "0.90 (1/2H, drawn)", midea_v6r: 1.0, mercado: 0.79}
+  "7/8":   {daikin_vrv5: "0.80 (1/2H)", lg_mv5: 0.99, samsung_dvm: 0.90, midea_v6r: 1.2, carrier_cassete: 1.32}
+  "1 1/8": {daikin_vrv5: "0.99 (1/2H)", lg_mv5: 0.99, samsung_dvm: 1.10, midea_v6r: 1.3}
+regras_cobre:
+  - "1/4\"–1/2\": VRV 5, LG MV5 (PT), Midea e Elgin pedem ≥ 0,80 mm — o 1/32\" nominal (0,79 mm) fica formalmente 0,01 mm abaixo; só o Daikin dos EUA equipara 1/32\" a 0,8. Especificar 'parede ≥ 0,80 mm' e conferir a etiqueta do rolo"
+  - "Em 5/8\" e 3/4\", 0,79 mm fica ABAIXO do mínimo de Daikin split, LG split, LG Multi V 5 (0,99), Samsung (5/8\" 1,00; 3/4\" 0,90) e Midea V6R (1,0): erro de especificação mais caro e mais frequente do tema — no levantamento, descrever 5/8\" e 3/4\" com 1,0 mm (a tabela do LG split vai só até 5/8\")"
+  - "A partir de 3/4\": meio-duro (1/2H) em barra para Daikin VRV 5 e Samsung (o recozido 'rompe'); cada mudança de direção em barra = curva de solda; cada emenda = luva"
+  - "Flare só em recozido; em R-32, flare e junta mecânica reutilizáveis têm de ficar ACESSÍVEIS (dentro da caixa de espera com tampa, nunca sob reboco); no trecho embutido só junta brasada"
+  - "Midea aceita parede < 0,80 mm só se o tubo for homologado para 3.792 kPa (550 psig)"
+  - "Memorial que pede '1/16\" classe L ASTM B88' mistura norma hidráulica e superdimensiona (gancho de reengenharia H-AC13, se o fabricante aceitar)"
+  - "Raio mínimo de curvatura: Daikin 30 mm (1/4–3/8), 40 mm (1/2), 50 mm (5/8–3/4); Midea/Elgin 100 mm; Gree 150 mm"
+  - "Tubo hidráulico classe A/E não é frigorígeno (28 mm ≠ 1 1/8\" = 28,58 mm)"
+testes:
+  brasagem: "Foscoper (BCuP-2) ou silfoscoper (2 % ou 15 % Ag) cobre–cobre, sem fluxo, com N2 passante (LG ≥ 3 psig; Daikin 0,02 MPa); cobre–latão: fosforosa COM fluxo (Harris); cobre–aço: fosforosa não indicada — liga de prata com fluxo (teor não confirmado na fonte)"
+  estanqueidade_split: "N2: Elgin 1,38 MPa (200 psi); LG hi-wall ≈ 400 psi; Midea teto 3.792 kPa (550 psig)"
+  estanqueidade_vrf: "LG 550 psig por 24 h; Midea 0,3 → 1,5 → 4,2 MPa por 24 h (correção 0,01 MPa/°C); Daikin ≥ 0,2 e ≤ 4,0 MPa"
+  vacuo: "SINAPI 107239: 500 µmHg com a bomba ligada e ≤ 1.500 µmHg após 5 min parada; vacuômetro no ponto mais distante. Especificar '≤ 500 µm + retenção, ou o critério do fabricante, o mais rigoroso'"
+  nbr_16655_2: >
+    (B: cópia não oficial, conferir na norma comprada) Estanqueidade só com N2: 300 kPa por 5 min e 1.500 kPa por 5 min sem
+    queda; resistência na pressão de saturação (NBR 13598) mantida por 24 h com correção pela temperatura. Vácuo: bomba
+    sozinha a 75 µmHg e mangueiras estáveis a 150 µmHg por 5 min; no circuito, vácuo a 4.500 µmHg e quebra com N2 (2 vezes);
+    final 1.500 µmHg com no mínimo 3 h de bomba; bomba desligada, ≤ 3.000 µmHg em 5 min e após 24 h. Carga por peso
+    (balança), cilindro só aberto com o circuito ≤ 1.500 µmHg. A meta final é mais folgada que os 500 µm de SINAPI e
+    fabricantes, mas o procedimento é bem mais longo: citar a norma como procedimento e adotar o número mais rigoroso
+    entre norma e manual. Aplicação à infra seca entregue sem equipamento não confirmada.
+  sinapi: "teste N2 107238 (0,5 cilindro de 1 m³ por ponto; 1,58 h); vácuo 107239 (2,18 h); limpeza 107240 (uso só em reaproveitamento ou contaminação é interpretação da squad); carga por metro 107241–43 (só MO, sem o gás)"
+  impacto_orcamento: "As 24 h de retenção e as 3 h de bomba da NBR 16655-2 não cabem nas horas SINAPI: prever retorno da equipe no dia seguinte (mobilização a mais por frente de teste)"
+  infra_seca_selagem_proposta_C: "brasar com N2 → 200–300 psig por 24 h com registro → baixar a selo de 0,2–0,5 MPa → tampão brasado ou porca cega com Schrader + etiqueta (data, pressão) → na instalação, pressão residual > 0 prova a linha; refazer teste do fabricante e vácuo. Não há procedimento publicado (C)"
+
+# -----------------------------------------------------------------------------
+# 3. ISOLAMENTO
+# -----------------------------------------------------------------------------
+isolamento:
+  espessura:
+    daikin_split_r32: "≥ 10 mm, líquido e gás separados (A)"
+    daikin_vrv: "≤ 30 °C e 75–80 % UR → 15 mm; > 30 °C e ≥ 80 % UR → 20 mm (A)"
+    midea_v6r: "Ø 6,35–28,6: 15 mm (UR < 80 %) / 20 mm (≥ 80 %); Ø 31,8–54: 20 / 25 mm (A)"
+    lg_mv5: "líquido ≥ 1/2\"; gás 3/8–7/8 ≥ 1/2\" (ambiente condicionado) / ≥ 3/4\" (não condicionado) / ≥ 1\" (não condicionado com umidade elevada — forro no litoral de SC) (Tabela 47, A); os +3/8\" de EPDM com ponto de orvalho > 22,8 °C são para a UNIDADE INTERNA, não para o tubo"
+    ini_c: "Split individual (7.1.2.1, Tab. 7.7/7.13): 9 mm (d ≤ 10 mm) · 13 mm (10–30 mm) · 19 mm (> 30 mm). VRF e multi-split (Tab. 7.12, fluido 4–16 °C): 15 mm (d < 40) · 25 mm (40–100). Atender é CONDIÇÃO DO NÍVEL A (sem ela, máximo B) — exigível só onde a ENCE é exigida (A)"
+    calculo_condensacao_C: "fluido 5 °C, λ 0,036: a 30 °C/75 % bastam 9–11 mm; a 30 °C/80 % 11–15 mm; a 30 °C/85 % 15–19 mm (ar parado: +35 %)"
+    regra_da_squad_C: "9 mm só em trecho ventilado e seco; forro, shaft fechado e varanda técnica 13–19 mm; ≥ 20 mm onde passar de 30 °C com UR ≥ 80 % (Daikin; litoral de SC no verão); VRF pela coluna UR ≥ 80 % no litoral de SC salvo justificativa"
+  material: >
+    Linha de GÁS de VRF (Daikin VRV 5, Midea V6R, LG MV5) e de bomba de calor: isolante que resista a ≥ 120 °C. O elastomérico
+    AF/Armaflex comum vai a +105 °C (ficha Armacell) e NÃO atende essa exigência sem versão de alta temperatura com ficha;
+    a Daikin especifica espuma de PE ≥ 120 °C. Split Daikin: o gás chega a 110 °C. Linha de líquido: PE ≥ 70 °C (VRV) ou
+    elastomérico. Elastomérico tem μ ≥ 7.000–10.000; o PE comum de mercado tem μ ≈ 3.500 (fonte secundária) e temperatura
+    não declarada. Trocar material é reengenharia (H-AC14), não ajuste de levantamento.
+  id_por_tubo_mm: {"1/4": "8–10", "3/8": "12–15", "1/2": "14–16", "5/8": "16–20", "3/4": "20–24", "7/8": "23–24,5", "1 1/8": "29–30,5"}
+  montagem: "isolar líquido e gás SEPARADOS (a LG proíbe juntos); isolar só depois do teste; 100 % das conexões e derivadores; não esmagar no suporte (berço); externo com proteção UV (Armafinish 2 demãos, fita de PVC ou alumínio)"
+  venda: "barra de 2 m, descrita 'Ø do cobre × espessura'"
+  sinapi_embutido: "As composições SINAPI de linha (97327–97330, 106034) trazem o isolamento embutido: 9 mm no 1/4\", 19 mm no 3/8\"–5/8\", 32 mm no 3/4\" (água gelada). Conferir contra a espessura do projeto antes de usar o preço"
+
+# -----------------------------------------------------------------------------
+# 4. DRENO
+# -----------------------------------------------------------------------------
+dreno:
+  material: "PVC soldável água fria NBR 5648 DE 20/25/32 mm; SINAPI coeficiente 1,0549 m por m (≈ 5,5 % de perda)"
+  diametro: "hi-wall ≥ 3/4\" (Midea); cassete: LG VP-25 (DE 32), Carrier 32 interno, Daikin SkyAir 25/32"
+  caimento: "1–2 % sem trecho subindo (LG); ~2° ≈ 3,5 % (Carrier/Midea cassete); NBR 8160 2 % por analogia"
+  suporte: "a cada 1,0–1,5 m; ≤ 300 mm da unidade ao 1º"
+  sifao: "Daikin hi-wall: NENHUM sifão na mangueira; Midea All Easy se contradiz; descarga em esgoto: fecho hídrico ≥ 50 mm; dutado em pressão negativa: sifão obrigatório (altura não confirmada)"
+  bomba: "cassete com bomba integrada: recalque ≤ 700 mm (LG) ou 750 mm do teto (Carrier), tubo de elevação ≤ 300 mm da unidade; mini bomba em hi-wall quando a descarga fica acima"
+  varios_no_mesmo_tubo: "saída mais distante mais alta; Carrier recomenda drenos individuais"
+  isolamento: "isolar o trecho embutido/forro (Elgin; LG ≥ 5–8 mm)"
+  destino: "NBR 8160 não trata de condensado e exige esgoto separador absoluto do pluvial (4.1.3.1): pluvial, ralo com sifão ou prumada própria — NUNCA interligar pluvial e esgoto"
+  prumada_coletiva: "40–50 mm em projeto público; critério normativo não encontrado; quem governa é entupimento e manutenção, não vazão (0,4–2 L/h por TR)"
+  degelo: "condensadora quente/frio drena no degelo (Daikin RXF: bujão + mangueira Ø16): varanda técnica precisa de ralo"
+
+# -----------------------------------------------------------------------------
+# 5. ELÉTRICA DE INTERFACE (o ponto é escopo da elétrica; o lado e a especificação vêm do HVAC)
+# -----------------------------------------------------------------------------
+eletrica:
+  lado_do_ponto:
+    Daikin_EcoSwing: "condensadora (3 × 2,0 mm²+); interligação 4 vias ≥ 1,5 mm²; disjuntor 15 A (9–18k) / 20 A (24k) + DR"
+    Samsung_DI: "condensadora 3G × 2,5; interligação 4G × 2,5 (9/12k) ou 3 × 1,5 + comunicação 2 × 1,0 (18/24k)"
+    LG_comercial: "condensadora 3C × 2,5 (18–36k) / 3C × 6,0 (48–60k); cabo pela MCA, disjuntor ≤ MFA; DR exigido"
+    Midea_Springer_Carrier: "condensadora; circuito independente; fiação ≥ 1,25 × corrente de plena carga"
+    Elgin_HJFC: "EVAPORADORA (exceção): PP 3 × 1,5 (9–12k), 3 × 2,5 (18–24k), 3 × 4,0 (30k) até 10 m; interligação PP 4 × 1,5; disjuntor 10/16/25 A"
+    Gree_hiwall: "lado não confirmado — indício de alimentação pela EVAPORADORA (G-Top p27: tomada acessível após a instalação e 'cabo de alimentação interna' no feixe da evaporadora); interligação 4 × 1,5 mm² 1 kV"
+  regras:
+    - "Circuito independente: NBR 5410 9.5.3.1 acima de 10 A (fonte secundária); TODOS os manuais pedem exclusivo mesmo abaixo — H-P6 (agrupar) não procede para split"
+    - "Cabo pela MCA e disjuntor ≤ MOP/MFA da placa; projeto elétrico sem MCA/MOP por modelo = não conformidade a apontar"
+    - "Curva C é prática de mercado (Gree G-Prime cita); DR exigido por Daikin e LG"
+    - "Infra seca sem marca: prever eletroduto seco entre evaporadora e condensadora e dizer no memorial de que lado fica o ponto"
+    - "Fator de demanda sobre kVA, nunca sobre BTU/h; dimensionar pela corrente máxima, não pela potência nominal"
+  vrf:
+    externa: "trifásica, cabo próprio por módulo pela MCA de cada módulo (Daikin VRV 5, modelo europeu 380–415 V: 2,5 mm² 8–10 HP a 10 mm² 20 HP); ΣMCA × 1,1 serve para escolher o FUSÍVEL em combinação não padronizada, não o cabo"
+    internas: "monofásicas; Midea V6R: TODAS as internas e caixas MS no mesmo circuito e mesma proteção (sem disjuntor por evaporadora)"
+    comunicacao: "Daikin F1/F2 2 × 0,75–1,25 sem polaridade ≤ 1.000 m (VRV 5 blindado até a BS); LG 18 AWG trançado blindado (aterrar só na externa principal); Samsung F1/F2 um par por linha; Midea P-Q-E 3 vias blindado ≥ 0,75, afastado 300–500 mm da força, sem dividir eletroduto"
+    lacuna: "tensão, frequência e MCA dos modelos BR (220/380 V 3~ 60 Hz) só no data book BR"
+
+# -----------------------------------------------------------------------------
+# 6. CONDENSADORA E EVAPORADORA — POSIÇÃO, AFASTAMENTO, SUPORTE
+# -----------------------------------------------------------------------------
+afastamento_condensadora_mm:
+  Daikin_EcoSwing_BR: {traseira: "> 100", laterais: "> 50", frente: "> 350", acima: "300 (trabalho)"}
+  Samsung_R32_UE: {traseira: 300, frente: 1500, laterais: "150 / 600", obs: "600 mm entre muro de proteção e unidade contra maresia; vista lateral 2000"}
+  LG_hiwall_multi_BR: {traseira: 300, laterais: "300 esq. / 600 dir.", frente: "≥ 700"}
+  Gree_GTop: {traseira: 300, laterais: "300 / 500", frente: 2000, acima: 500}
+  Elgin_HJFC: {figura: "600 / 300 / 100 / 300", frente: 2000}
+  Midea_Airstill_12k: {figura: "300 / 600 / 600", frente: 2000}
+evaporadora_hiwall:
+  altura_base: >
+    As cotas dos manuais vão do PISO à FACE INFERIOR da evaporadora: Midea "2,3 m ou mais" (FIG. 7); Elgin 2.300 mm (mín.) a
+    2.700 mm (máx.); Gree "mín. 250 cm" / "2,5 m acima do piso"; Daikin ≥ 1,8 m recomendado. Somando 150 mm até o teto
+    (Gree/Elgin) e a altura da unidade (~0,30 m), o mínimo da Gree não cabe em pé-direito de 2,50–2,60 m. A cota adotada é
+    CONVENÇÃO DA OBRA decidida pelo operador (pela cota do projeto, quando houver) e registrada no building.yaml.
+  folga_teto: "Daikin ≥ 30 mm; Gree/Elgin 150 mm (conflita com sanca em pé-direito 2,50–2,60: verificar)"
+  saida_tubos: "≈ base da evaporadora, saída traseira inferior (C: conferir no gabarito do modelo)"
+suporte_condensadora:
+  sinapi: "2 mãos-francesas 40 cm × 70 kg (37591) + 6 chumbadores 1/4\" × 40 + 4 parafusos 5/16\" × 3/4\" (hi-wall 9–36k, cassete/dutado 18–36k, piso-teto 18–60k); piso-teto 30k e 80k: par de 60 cm (44414); cassete 48–60k e splitão: guindaste, sem mão-francesa"
+  critica: "condensadora de 48–60k (60–100 kg) em par de 40 cm × 70 kg é subdimensionamento: acima de 30k conferir o peso na ficha e prever base ou suporte reforçado (C)"
+  coxim: "obrigatório no piso (Gree); base firme com calços (Midea)"
+suporte_tubulacao:
+  regra_C: "1 a cada 1,0 m (Ø ≤ 5/8\") e a cada 1,5 m (3/4\"–1 1/8\") na horizontal + 1 por mudança de direção + 1 junto a cada derivador/header"
+  fontes: "Midea V6R: Ø < 20 mm 1,0/1,5 m (horiz./vert.); 20–40 mm 1,5/2,0; > 40 mm 2,0/2,5 (A). SES-SP: 1/4–5/8 1,20 m; 5/8–3/4 1,80; 3/4–1 2,50 m (B)"
+  prumada_vrf: "leito/eletrocalha perfurada, abraçadeira por tubo isolado, ponto fixo na base e guias (espaçamento sem fonte)"
+  passagens: "1 furo por linha na fachada — Ø 65 mm (Daikin EcoSwing 9–18k, Samsung) a Ø 80 mm (Daikin 24k) — + luva PVC Ø 75 (ponta externa 5–10 mm mais baixa); furo em laje/viga = item no corte, com aval estrutural"
+
+# -----------------------------------------------------------------------------
+# 7. MEDIÇÃO E CONTAGEM (split e multi)
+# -----------------------------------------------------------------------------
+medicao:
+  formula: "L_linha = H + V + S"
+  H: "horizontal medida sobre o traçado; traçado só 'ponto a ponto' → refazer ortogonal pelas paredes/forro e marcar 'traçado estimado'"
+  V: "verticais pelas cotas dos CORTES: saída da evaporadora (≈ base da unidade, pela convenção de altura da obra) até forro/laje (subida e descida), condensadora (válvulas ≈ base + 0,10–0,40 m), prumada (diferença de cota entre pavimentos + sifões). Nunca pé-direito padrão (R27.7)"
+  S_regra_squad_C: "+0,5 m por linha (0,25 m por ponta, flare e acomodação) + 0,5 m de laço quando a linha ficar abaixo do mínimo do fabricante — calibrar em obra"
+  metros_de_tubo: "LINHA DESENHADA = 2 TUBOS de Ø diferentes (líquido e sucção), 2 isolamentos, cabo e dreno; VRF recuperação de calor = 3 tubos"
+  perda_sinapi: "1,022727 m de tubo e de isolamento por metro executado (97328) — só corte"
+  rolos_15m: "agrupar por Ø e encaixar as linhas em rolos de 15 m (bin packing), evitando emenda embutida; sem encaixe, perda de 10 % declarada"
+contagem_por_linha:
+  isolamento: "1 tubo isolante por tubo de cobre, pelo Ø; barras = arredondar(Σ L × 1,0227 ÷ 2)"
+  fita_pvc: "só trecho aparente/externo: ≈ 7–8 m de fita 50 mm por m de feixe (sobreposição 50 %) (C)"
+  cabo_pp: "L_linha + 1,5 m (LG); vias e bitola pelo manual (4 × 1,5 mm² o mais comum)"
+  comunicacao: "idem quando separado; blindado em VRF LG, Midea e VRV 5"
+  eletroduto_seco: "L_linha se embutido"
+  dreno: "(H + V) × 1,0549; 1 joelho por mudança de direção; 1 adaptador/luva na caixa de espera; sifão quando ligado a rede com odor"
+  suportes: "trecho aparente ou em forro ÷ espaçamento + 1 por mudança de direção"
+  caixa_espera: "1 por evaporadora (infra seca) — SINAPI 44830 (29 × 14 × 6 cm) / 104325; modelo pela vedação"
+  teste_n2: "1 por linha"
+  vacuo: "1 por linha"
+  carga_servico: "m adicionais = max(0, L − pré-carga) pela faixa (≤ 24k; 30–36k; ≥ 48k)"
+  carga_gas: "kg = Σ m adicionais × g/m do modelo ÷ 1000 — o SINAPI NÃO inclui o gás; converter em cilindros"
+kits:
+  evaporadora_hiwall: "placa (vem com o equipamento) · 9 buchas S10 + parafusos 6,1 × 65 · 2 porcas flare (acompanham) · 5 terminais 2,5 mm² · mangueira até a caixa"
+  condensadora_parede_ate_36k: "2 mãos-francesas 40 cm × 70 kg · 6 chumbadores 1/4 × 40 · 4 parafusos 5/16 × 3/4 · 4 coxins · 5 terminais 2,5 mm² · disjuntor local (C)"
+  condensadora_48k_ou_splitao: "base de piso/estrutura + içamento (SINAPI: guindaste 0,21 h produtivo + 1,52 h improdutivo)"
+  cassete_pisoteto_dutado: "tirantes de vergalhão 1/4\" (dutado 18k: 1,48 m + 8 porcas) ou 6 parafusos 3/8 × 80 (piso-teto); bomba de dreno (cassete, integrada)"
+
+# -----------------------------------------------------------------------------
+# 8. VRF
+# -----------------------------------------------------------------------------
+vrf:
+  taxa_combinacao: {Daikin_VRV_IV: "50–130 %", LG_MV5: "50–130 %", Samsung_DVM_S: "50–130 % (> 130 % com condições)", Midea_V6R: "50–200 % (1 módulo), 50–150 % (2), 50–130 % (3); com AHU ≤ 100 %", Gree_GMV6: "50–135 %; ar novo ≤ 30 %"}
+  limites:
+    total_m: "1.000 (todos)"
+    mais_distante_real_eq: {Daikin_VRV_IV: "165 / 190", LG_MV5: "150 / 175 com derivação em Y (200 / 225 só em 'aplicação condicional' — manual PT Tab. 1; o manual dos EUA dá 200/225 sem condição)", Samsung: "200 / 220", Midea_V6R: "175 / 200", Gree: 200}
+    apos_1o_derivador_m: {Daikin: "40 (90 com condições)", LG: "40 (90)", Samsung: "45 (90)", Midea: "40 (90)", Gree: "interna ↔ derivador mais próximo ≤ 15 m; acima de 10 m, aumentar o líquido (se ≤ 6,35) e o gás (se ≤ 9,52)"}
+    desnivel_externa_interna_m: {Daikin_VRV_IV: "50 (40 com externa abaixo; 90 com ajuste)", LG: 110, Samsung: "110 — interna abaixo e > 50 m: decidir o kit PDM (MXD-A38K2A/A12K2A/A58K2A, item de quantitativo); interna acima e > 40 m: consultar o fabricante", Midea: 110, Gree: 110}
+    desnivel_entre_internas_m: {Daikin: 30, LG: "40 (15 na mesma HRU)", Samsung: "40 (manual também diz 50)", Midea: 30, Gree: 40}
+    equivalente_acessorio_m: "refnet/Y 0,5 · header 1,0 · HRU 2,5 (LG) · MCU 1,0 · MS 1,0"
+    multi_externa: "externa ↔ kit ≤ 10 m real / 13 m eq."
+  size_up:
+    alem_de_40m_apos_1o_derivador: "aumentar 1 bitola entre o 1º e o último derivador; contar esses trechos EM DOBRO no total; cada interna ≤ 40 m do derivador mais próximo; mais distante − mais próxima ≤ 40 m (Samsung: 45 m em todos esses limites; Gree: regra própria em apos_1o_derivador_m)"
+    eq_ge_90m: "aumentar o principal (Daikin VRV IV gás + líquido; VRV 5 R-32 só líquido; LG líquido + vapor, só líquido acima de 50 m de desnível; Samsung HR e Midea só líquido)"
+  diametro_por_trecho:
+    principal: "pela capacidade da EXTERNA, não pela soma das internas"
+    entre_derivadores: "pela soma nominal A JUSANTE na unidade do fabricante (índice Daikin, Btu/h LG, kW Samsung, ×100 W Midea); nunca maior que o principal"
+    ramal: "igual à conexão da evaporadora (VRV 5 R-32 usa ramais menores que o VRV IV)"
+    samsung_exemplo_mm: "ramal até 45 m (de 45 a 90 m sobe uma bitola): ≤ 15 kW 9,52/15,88 · 15,1–22,4 9,52/19,05 · 22,5–28,1 9,52/22,22 · 28,2–40 12,70/28,58 · 40,1–45 12,70/28,58 · 45,1–63,3 15,88/28,58 · 63,4–70,3 15,88/34,92 · 70,4–98,4 19,05/34,92"
+  derivadores:
+    Daikin_VRV_IV: "1º pela externa: 8–10 HP KHRQ22M29T9 · 12–22 HP M64T · 24–48 HP M75T; demais pelo índice a jusante: < 200 M20T · 200–290 M29T9 · 290–640 M64T · ≥ 640 M75T; header M29H/M64H/M75H (máx. 8 ramais)"
+    Daikin_VRV5_R32: "KHRQ23M29T9 / M64T / M75T; demais KHRQ23M20T…M75T; header KHRQ23M29H/M64H/M75H"
+    LG_MV5: "Y de ligação das internas (não só o 1º) ARBLN01621/03321/07121/14521/23220 (manual EUA; prefixo ARBLB no manual PT); seleção pelo software LATS; header ARBL054/104 (4), 057/107 (7), 1010/2010 (10)"
+    Samsung_DVM_S: "1º Y pela capacidade da EXTERNA: ≤ 40 kW YA2512M · 40,1–45 YA2812M · 45,1–67,2 YA2815M · 67,3–95,2 YA3419M · 95,3–135,2 YA4119M · > 135,2 YA4422M. Demais pela soma a jusante: ≤ 15 kW YA1509M · 15,1–40 YA2512M · 40,1–45 YA2812M · 45,1–70,3 YA2815M · 70,4–98,4 YA3419M · 98,5–135,2 YA4119M; header HA2512M (4) / HA3115M (8) / HA3819M (8)"
+    Midea_V6R: "1º FQZHN-02SB1 (8–10 HP) · 03SB1 (12–22) · 04SB1 (24–34) · 05SB1 (36–54); demais < 168 (×100 W) 01SB1 · 168–330 02SB1 · 330–710 03SB1 · 710–1040 04SB1 · ≥ 1040 05SB1"
+    Gree_GMV6: "LACUNA"
+    regras: "1 kit por bifurcação (Y líquido + Y gás; + Y gás de alta em HR); não instalar Y depois de header; header nivelado; 0,5 m entre conexões e Y; 0,9 m entre evaporadora e Y (LG); derivador na horizontal (Gree); redutores e tês são da obra (Daikin)"
+  carga_adicional_kg_m_liquido: {"6,35": "0,020–0,022", "9,52": "0,053–0,061", "12,7": "0,10–0,125", "15,88": "0,16–0,18", "19,05": "0,23–0,27", "22,2": "0,35–0,37"}
+  parcelas_fixas: "Daikin VRV IV: A por HP × combinação 0–2 kg · VRV 5: +0,5 kg por externa se combinação > 100 %, B 0–4,3 kg por externa, C 0,7–1,7 kg por BS · LG: por evaporadora (hi-wall 0,24 kg; cassete 3'×3' 0,68 kg) e por HRU · Samsung: 0,11–1,18 kg por evaporadora + 0,063 kg por kW de kit AHU, MCU 0,5 kg · Midea V6R: R1 2–5,7 kg por externa, R2 0,1–1,0 kg por MS · Gree: até 6 kg"
+  tetos: "Daikin R-410A < 100 kg por sistema; VRV 5 R-32 < 63,8 kg + limite por área do menor ambiente (sensores, alarme, ventilação que a prancha não mostra)"
+  limite_por_ambiente: "NBR 16069 / NBR ISO 5149: a menor sala atendida manda. R-410A 0,44 kg/m³ (EN 378): dormitório de 23,4 m³ → 10,3 kg por sistema; R-32 VRF verificado por porta da caixa BS. Registrar na planilha a carga total e a área/volume do menor ambiente de cada sistema"
+  recuperacao_calor: "3 tubos externa → caixas (líquido, sucção, gás de alta); 2 tubos caixa → evaporadora. LG: ≤ 8 internas por porta, > 60.000 Btu/h ocupa 2 portas, DESNÍVEL HRU ↔ interna ≤ 15 m (49 ft; limite de comprimento não localizado); Midea > 16 kW ocupa 2 portas; Samsung MCU → interna ≤ 45 m. Cada caixa = item com alimentação, dreno (algumas) e carga fixa"
+  procedimento: >
+    (1) sistemas: externa, HP/kW, 2 ou 3 tubos, fabricante (sem fabricante não há refnet nem carga: levantar Ø do projeto
+    e marcar a dependência); (2) numerar nós; (3) capacidade a jusante por trecho; (4) Ø por trecho pela tabela —
+    divergência com o projeto é achado de análise crítica; (5) comprimentos reais e equivalentes, limites e size-up;
+    (6) cobre por Ø e por fluido, barras 1/2H com curvas e luvas; (7) derivadores, headers, kit multi-externa;
+    (8) caixas HR; (9) carga adicional + parcelas fixas + teto + menor ambiente; (10) isolamento 15/20/25 mm; (11) suportes;
+    (12) elétrica e comunicação; (13) serviços: N2 24 h, vácuo, carga, start-up do fabricante.
+
+# -----------------------------------------------------------------------------
+# 9. DUTOS DE CHAPA, FLEXÍVEIS E DIFUSÃO
+# -----------------------------------------------------------------------------
+dutos:
+  medicao: "m² = perímetro da seção × comprimento, trecho reto planificado; curvas, reduções e tês em m² À PARTE (SINAPI: fabricação 98331–98333; instalação 98341–98343 sem isolamento); plenum sem composição SINAPI (orçar em m² de chapa)"
+  bitola_pelo_lado_maior:
+    # faixas de lado: NBR 6401:1980 Tab. 14 (cancelada) e prancha SES-SP (B); o caderno SINAPI NÃO traz faixa de lado (só kg/m² por bitola)
+    - {lado_cm: "≤ 30",    bitola: "#26", e_mm: 0.50, kg_m2: 4.00, conf: "B (NBR 6401 Tab. 14; kg/m² SINAPI 11051)"}
+    - {lado_cm: "31–75",   bitola: "#24", e_mm: 0.64, kg_m2: 5.12, conf: "B (NBR 6401; SES-SP; kg/m² SINAPI 43106)"}
+    - {lado_cm: "76–140",  bitola: "#22", e_mm: 0.80, kg_m2: 6.40, conf: "B (NBR 6401; SES-SP; kg/m² SINAPI 11049)"}
+    - {lado_cm: "141–210", bitola: "#20", e_mm: 0.95, kg_m2: "7,60 (SINAPI) / 8,09 galvanizada (SES-SP)", conf: "B"}
+    - {lado_cm: "211–300", bitola: "#18", e_mm: "1,25 (SINAPI) / 1,27 (NBR 6401, SES-SP)", kg_m2: "10,0 (SINAPI) / 10,53 galvanizada (SES-SP)", conf: "B"}
+  origem_da_tabela_acima: >
+    A tabela 'bitola × maior lado' é da NBR 6401:1980 (CANCELADA, baixa pressão até 500 Pa) e é a premissa das composições
+    SINAPI. A NBR 16401-1:2008 adotou a SMACNA (Anexo B): a espessura sai da CLASSE DE PRESSÃO + tipo de junta + reforço,
+    e a maior dimensão define os quatro lados. Usar a tabela antiga como orçamento rápido só com a hipótese declarada.
+  smacna_tdc_espessura_mm:       # Tabelas B.8/B.9 do projeto ABNT jul/2008, junta TDC, coluna "chapas ou bobina de 1,20 m" (A−: numeração final não confirmada); com bobina de 1,50 m a parede sobe (250 Pa: 751–900 → 0,70; 1.001–1.200 → 0,85; 1.501–1.800 → 1,31)
+    classe_250Pa: {"≤ 700": 0.55, "701–900": 0.55, "901–1.200": 0.70, "1.201–1.500": 0.85, "1.501–1.800": "0,85 + tirante na junta (ou 2E)"}
+    classe_500Pa: {"≤ 700": 0.55, "701–900": 0.70, "901–1.000": 0.85, "1.001–1.200": "0,85 + tirante (ou 2C)", "1.201–1.800": "1,00 + tirante"}
+    com_reforco_a_cada_0_60m_250Pa: "0,55 até 1.200 mm; 0,70 até 1.500; 0,85 até 1.800"
+    circular: "PRESSÃO POSITIVA até 2.500 Pa (retorno e exaustão em pressão negativa até 500 Pa pedem mais, longitudinal: Ø 350 0,70 · Ø 450 0,85 · Ø 600 1,00 · Ø 750 1,31): 0,48 mm até Ø 350; 0,55 em Ø 400–450; 0,70/0,55 (longitudinal/espiral) em Ø 500–600; 0,85/0,70 em Ø 750–1.000; 1,00/0,85 em Ø 1.200–1.500"
+    consequencia: "Em TDC de 250 Pa, a tabela antiga SUPERESTIMA a chapa na faixa de 31–90 cm; em 500 Pa ou duto sem junta rígida pode SUBESTIMAR. Definir classe de pressão e junta antes de levantar (classe 250 é o padrão sem indicação; 500 a montante de VAV)"
+  gsg_x_smacna: "Comércio/SINAPI: #26 0,50 · #24 0,64 · #22 0,80 mm. NBR 16401-1/SMACNA: #26 0,55 · #24 0,70 · #22 0,85 mm (GSG nominal 0,551/0,701/0,853; 4,42/5,64/6,86 kg/m²). Orçar pelo peso SINAPI quando o projeto pede a espessura SMACNA subestima a chapa ~10 % — especificar e orçar em mm"
+  exigencias_nbr_16401_1_2008: "chapa galvanizada grau B, Z250 (NBR 7008); fricção constante 1,0–1,3 Pa/m (recuperação estática não recomendada); registros de lâminas opostas, nunca fechados mais de 50 %; materiais de duto e isolamento Ip < 25 (NBR 9442) e Dm ≤ 450; classe de vazamento C_L 17 (ambiente/forro) ou 8 (externo), ensaio SMACNA em 20–30 % da área (a edição 2024 trocou o método — Anexo D, não lido)"
+  consumo_chapa_kg_por_m2_instalado: {"#26": 4.87, "#24": 6.08, "#22": 7.54, origem: "SINAPI CT Dutos: consumo da composição de fabricação (4,5293 / 5,6586 / 7,0157 kg por m²) × 1,0743 (perda por resíduo de 7,43 %)"}
+  acessorios_por_m2_duto_reto: "canto TDC #18 por m² INSTALADO: 7,96 (#26) · 4,13 (#24) · 2,86 (#22) (o SINAPI dá 7,4074 / 3,8462 / 2,6667 por m² fabricado; × 1,0743) · parafuso 5/16 × 1\" c/ porca 3,70 (#26) / 1,92 (#24) / 1,33 (#22) · fita de vedação PE 10 × 4 mm 1,0 m · silicone 280 g 0,04 un · suporte a cada 1 m (perfilado 35 cm #26; 55 cm #24/#22)"
+  isolamento: "manta de lã de vidro com face aluminizada 1,05 m²/m² (insumo SINAPI 43853 'rolo 1.200 mm × 25 m' é largura × comprimento — a ESPESSURA não está no caderno: tirar do projeto) + fita BOPP 50 mm 9,41 (#26) / 5,85 (#24) / 4,67 (#22) m/m² + fita de arquear 3,0 m/m²; a 'manta colada' do SINAPI é PE de 5 mm metalizado (conferir com o projeto)"
+  fibroso: "duto fibroso: NBR 16401 limita a 500 Pa e 14 m/s"
+  flexivel: "SMACNA: menor comprimento possível, conector ≤ 4,27 m, raio de curva ≥ 1 diâmetro, suporte a cada 1,5 m; SINAPI flexível isolado DN 4–14\" perda 1,05 m/m + colarinho por boca"
+  suporte_divergencia: "1,0 m (SINAPI) a 3,0 m (SES-SP DT-02 por lado maior); vale o projeto, omisso → SINAPI 1 m e apontar a omissão"
+  outros_itens: "junta flexível (lona) por boca de equipamento · portas de inspeção · plenum (m² de chapa) · veias defletoras ou curva de raio longo · registros com quadrante nas derivações · tela contra pássaros nas tomadas · damper corta-fogo EI ≥ 60 (NBR 17136) em travessia de compartimentação — PROIBIDO na rede de pressurização (IT-13 SP)"
+
+# -----------------------------------------------------------------------------
+# 10. EXAUSTÃO, VENTILAÇÃO E PRESSURIZAÇÃO — o que contar (critérios em data/hvac-referencia.md)
+# -----------------------------------------------------------------------------
+exaustao_banheiro_por_banheiro: "exaustor (vazão a pressão, Ø 100/150) · duto flexível alumínio Ø 100 × 1,05 · colarinhos · abraçadeiras + fita · grelha (se de duto) · terminal externo com tela e antirretorno ou ligação à prumada · furo + selagem · ponto elétrico/temporizador (escopo elétrico) · pendural a cada 1 m (C)"
+pressurizacao_itens: "2 ventiladores com registro de retenção e inversor (SC sempre; SP conforme Anexo B) · registro de sobrepressão OU inversor com sensor (SP) / dampers de alívio, 2 em faces distintas se expostos ao vento (SC) · sensor de ΔP · grelhas a cada 2 pavimentos + térreo + topo · filtro G-1 ou tela ≤ 12,5 mm na tomada · revestimento corta-fogo dos dutos (2 h SP / 90 min SC) · detectores (casa de máquinas em laço exclusivo) · acionadores remotos · GMG (4 h SP onde exigido / 3 h SC sempre) · SC: smoke vents motorizadas ou dutos de gradiente + central com registro de 60 dias · comissionamento com laudo e ART"
+garagem_itens: "ventiladores (SC: com sensores de CO a 40 ppm e temporização 3 h/15 min) · dutos ou poços · quadro com lógica · energia · memorial de vazão no PPCI (SC IN 10 §6)"
+
+# -----------------------------------------------------------------------------
+# 11. LISTAS-MODELO DE DESCRIÇÃO (planilha) — [Objeto], [material/tipo], [Ø/dimensão], [característica crítica], [norma] — [escopo]
+#     A descrição ao cliente não leva fonte, código interno nem nome de ferramenta (R33.8).
+# -----------------------------------------------------------------------------
+listas_modelo:
+  infra_seca_split:
+    - "Tubo de cobre flexível recozido sem costura p/ refrigeração Ø 1/4\" × 0,79 mm (1/32\"), NBR 7541 — embutido"
+    - "Tubo de cobre flexível recozido sem costura p/ refrigeração Ø 3/8\" × 0,79 mm (1/32\"), NBR 7541 — embutido"
+    - "Tubo de cobre flexível recozido sem costura p/ refrigeração Ø 1/2\" × 0,79 mm (1/32\"), NBR 7541 — embutido"
+    - "Tubo de cobre flexível recozido sem costura p/ refrigeração Ø 5/8\" × 1,0 mm, NBR 7541 — embutido"
+    - "Tubo isolante elastomérico, células fechadas, e = __ mm, p/ tubo Ø __ (barra 2 m)"
+    - "Caixa de espera plástica p/ split com saída de dreno roscada (ref. 29 × 14 × 6 cm), embutida"
+    - "Tubo PVC soldável água fria DE 25 mm p/ dreno de ar-condicionado, embutido, caimento ≥ 1 %"
+    - "Joelho 90° / 45°, luva e tê PVC soldável DE 25 mm p/ dreno"
+    - "Sifão p/ ligação do dreno à prumada ou ao ralo (fecho hídrico ≥ 50 mm)"
+    - "Luva de passagem PVC Ø 75 mm em parede externa, com caimento para fora"
+    - "Eletroduto flexível corrugado Ø 3/4\" p/ cabo de interligação, embutido"
+    - "Teste de estanqueidade com nitrogênio por linha, 24 h, com registro de pressão e temperatura"
+    - "Selagem das pontas com nitrogênio (tampão brasado ou porca cega com válvula Schrader) e etiqueta"
+    - "Passagem em laje/viga para linha frigorígena (camisa ou furo com serra-copo), com aval estrutural"
+  split_completo:
+    - "Ar-condicionado split inverter hi-wall __ BTU/h, [frio / quente-frio], R-32, 220 V, [marca/modelo ou equivalente técnico] (evaporadora + condensadora)"
+    - "Fita de acabamento PVC p/ linha frigorígena aparente"
+    - "Cabo PP flexível 4 × 1,5 mm² (ou conforme fabricante) p/ interligação evaporadora–condensadora"
+    - "Suporte mão-francesa de aço 40 cm, capacidade ≥ 70 kg (par), com chumbadores e parafusos"
+    - "Coxim de borracha p/ condensadora"
+    - "Abraçadeira/suporte p/ linha frigorígena aparente ou em forro"
+    - "Vácuo em linha frigorígena (≤ 500 µm e ≤ 1.500 µm após 5 min)"
+    - "Carga adicional de fluido refrigerante (serviço), por metro além do trecho pré-carregado"
+    - "Fluido refrigerante R-32 / R-410A p/ carga adicional"
+    - "Bomba de dreno de condensado"
+  vrf:
+    - "Unidade externa VRF __ HP, [bomba de calor / recuperação de calor], 380 V trifásico 60 Hz, [marca]"
+    - "Unidade interna VRF [tipo] __ kW"
+    - "Tubo de cobre recozido (rolo) Ø __, parede conforme fabricante"
+    - "Tubo de cobre meio-duro (barra) Ø __, parede conforme fabricante"
+    - "Conexão de solda p/ cobre (curva de raio longo, luva, redução) Ø __"
+    - "Kit derivador (Y-branch) [código do fabricante]"
+    - "Header de distribuição [código], __ ramais"
+    - "Kit de interligação de unidades externas [código]"
+    - "Caixa seletora de recuperação de calor __ portas"
+    - "Tubo isolante elastomérico e = 15 / 20 / 25 mm p/ Ø __"
+    - "Leito/eletrocalha perfurada p/ prumada de linha frigorígena, com acessórios"
+    - "Cabo de comunicação blindado [tipo do fabricante], 2 ou 3 vias, ≥ 0,75 mm²"
+    - "Controle remoto com fio / controle central"
+    - "Fluido refrigerante p/ carga adicional (metros × kg/m + parcelas fixas)"
+    - "Teste de estanqueidade 24 h, vácuo, carga e partida pelo fabricante"
+    - "Dispositivos de segurança para R-32 (sensor, alarme, ventilação), conforme fabricante"
+  exaustao_banheiro:
+    - "Exaustor p/ banheiro, vazão __ m³/h a __ mmCA, saída Ø 100/150 mm, 220 V"
+    - "Duto flexível de alumínio Ø 100 mm"
+    - "Terminal externo com veneziana, tela e damper antirretorno"
+  dutos:
+    - "Duto retangular em chapa de aço galvanizado #26 (0,50 mm), juntas TDC — fabricação e instalação (m²)"
+    - "Duto retangular em chapa de aço galvanizado #24 (0,64 mm), juntas TDC (m²)"
+    - "Duto retangular em chapa de aço galvanizado #22 (0,80 mm), juntas TDC (m²)"
+    - "Curvas, reduções, tês e plenum em chapa galvanizada #__ (m² planificado)"
+    - "Isolamento térmico de duto em manta de lã de vidro aluminizada e = 25/50 mm (m²)"
+    - "Suporte de duto (vergalhão 3/8\" + perfilado/cantoneira)"
+    - "Junta flexível (lona) na conexão com o equipamento"
+    - "Registro de regulagem com quadrante __ × __ mm"
+    - "Grelha/difusor __ × __ mm, com registro"
+    - "Duto flexível aluminizado isolado DN __ + colarinho"
+    - "Porta de inspeção p/ duto"
+    - "Registro corta-fogo EI 60, NBR 17136, __ × __ mm, com comando pela central de detecção"
+
+# -----------------------------------------------------------------------------
+# 12. LACUNAS DECLARADAS (não fechar por inferência — perguntar ou pedir documento)
+# -----------------------------------------------------------------------------
+lacunas:
+  - "NBR 7541 vigente (confirmada 07/2024), tabela de espessuras não lida; NBR 16655-1:2018 (instalação de split residencial): conteúdo não lido; NBR 16655-2 lida em cópia não oficial (B) e sem regra específica para infra seca"
+  - "NBR 16401-1:2008 Anexo B = SMACNA 2005; o SINAPI 06/2026 ainda cita a NBR 16401-3:2024, cancelada — não repetir"
+  - "LG Dual Inverter residencial BR sem manual público; dutado de quase todas as marcas; VRF sem manual brasileiro (tensão/MCA BR); Hitachi e Fujitsu VRF ausentes; Gree VRF sem tabela de Ø e derivadores; LG sem faixa por código de Y"
+  - "Divergências internas: Gree cassete 24/36k 30 × 50 m; Samsung DVM desnível entre internas 40 × 50 m; Midea hi-wall sifão do dreno sim e não; LG isolamento do dreno 8 × 5 mm"
+  - "Sobra S, fita e suportes de leito são critérios da squad (C): calibrar com medição de obra"
+  - "Comprimento comercial de barra 1/2H no Brasil não confirmado"

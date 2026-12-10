@@ -1,0 +1,66 @@
+# MEP Value Council — Composition Rules
+# Define regras de composicao SINKRA e mapeamento de dominios
+
+schema_version: "1.0"
+
+domains:
+  strategic:
+    name: "Strategic"
+    description: "Decisoes de escopo, selecao e priorizacao"
+    phases: [PHASE-0, PHASE-1]
+    molecules: [MOL-MVC-001, MOL-MVC-002]
+    executor_constraint: "Hybrid (requer decisao humana + suporte agente)"
+    handoff_to: Tactical
+
+  tactical:
+    name: "Tactical"
+    description: "Execucao tecnica por especialistas e consolidacao de valor"
+    phases: [PHASE-2, PHASE-3]
+    molecules: [MOL-MVC-003, MOL-MVC-004]
+    executor_constraint: "Agent (analise tecnica autonoma)"
+    handoff_from: Strategic
+    handoff_to: Operational
+
+  operational:
+    name: "Operational"
+    description: "Auditoria normativa e geracao de relatorio final"
+    phases: [PHASE-4, PHASE-5]
+    molecules: [MOL-MVC-005, MOL-MVC-006]
+    executor_constraint: "Agent + Hybrid (auditoria autonoma + entrega com revisao humana)"
+    handoff_from: Tactical
+
+composition_constraints:
+  - rule: "Cada Atom pertence a exatamente 1 Molecule (ou null para utility/meta)"
+    enforced_by: "config.yaml sinkra_composition.atoms[].molecule"
+  - rule: "Cada Molecule pertence a exatamente 1 Organism"
+    enforced_by: "config.yaml sinkra_composition.molecules[].organism"
+  - rule: "Token producer e exatamente 1 Atom (ou system)"
+    enforced_by: "config.yaml token_registry.families[].producer"
+  - rule: "Fases sequenciais — nao pular fases"
+    enforced_by: "handoff_protocol.transitions com requires/validates"
+  - rule: "Desvios formalizados em deviation-registry.yaml"
+    enforced_by: "data/deviation-registry.yaml"
+
+cross_domain_handoffs:
+  - from: Strategic
+    to: Tactical
+    gate: DISCIPLINE_ORDER_CONFIRMED
+    tokens_required: [TK-BRIEFING, TK-STATE]
+    validation: "disciplines_scope ordenado e confirmado pelo usuario"
+
+  - from: Tactical
+    to: Operational
+    gate: VALUE_ANALYSIS_COMPLETE
+    tokens_required: [TK-REENGINEERING, TK-VALUE-ANALYSIS]
+    validation: "cross-impacts consolidados, priorizacao definida"
+
+meta_axiomas:
+  truth:
+    description: "Claims embasadas em normas, precos de referencia e dados de projeto"
+    enforcement: "VETO-RE-001 (sem norma), VETO-RE-002 (sem fonte de preco)"
+  completeness:
+    description: "Pipeline cobre todas as fases do VE Job Plan (SAVE International)"
+    enforcement: "6 fases + 3 modos (guided, direct, incremental)"
+  coherence:
+    description: "Declaracoes consistentes entre config, tasks, agents, workflow e templates"
+    enforcement: "Token registry producer/consumer alinhados com SINKRA Tokens em tasks e agents"

@@ -1,0 +1,111 @@
+# Hidráulica — sistemas × camadas do CAD (OCG do PDF) por projetista.
+# Dono: frente hid-tubos (scripts/hidraulica-tubos.py). Leitores: hid-pecas, hid-prumada. FORMATO ESTÁVEL (versao 1):
+# acrescentar chaves é permitido; renomear/remover chave existente exige avisar as frentes que leem.
+#
+# Como ler: projetistas.<id>.sistemas.<SIGLA>.tubo = camadas (e estilo) do TRAÇO do tubo na planta;
+#           rotulos = camadas do TEXTO de diâmetro ("ø20", "PVC Ø25"…); simbolos = camadas de peças/registros/conexões.
+# `representacao` diz como o tubo aparece no PDF: "linha" (traço com espessura), "faixa" (polilinha com largura do
+# CAD exportada como polígono preenchido estreito: comprimento = lado longo) ou "misto" (os dois na mesma camada,
+# decidido POR ITEM: faixa → lado longo, linha/curva da cor+espessura → comprimento).
+# Fato × inferência: toda camada abaixo foi VISTA no PDF (contagem em 13/10/2026); o significado da sigla vem da
+# legenda da prancha quando citado em `fonte`, senão está marcado `inferido`.
+
+versao: 1
+
+sistemas:                       # siglas da squad (independem do projetista)
+  AF:  {nome: "Água fria"}
+  AQ:  {nome: "Água quente"}
+  AL:  {nome: "Alimentação / recalque (rua ou bomba → reservatório)"}
+  INC: {nome: "Incêndio (hidrantes)"}
+  ES:  {nome: "Esgoto sanitário"}
+  EG:  {nome: "Esgoto de gordura"}
+  EE:  {nome: "Esgoto de espuma"}
+  AS:  {nome: "Águas servidas"}
+  VE:  {nome: "Ventilação"}
+  AP:  {nome: "Águas pluviais"}
+  DR:  {nome: "Dreno de ar-condicionado"}
+  GAS: {nome: "Gás"}
+
+projetistas:
+
+  pja-altoqi:                   # Obra A (PJA-HID-PE-*), AltoQi Hydros → AutoCAD → PDF; texto real
+    projetos: [obra-a]
+    reconhecer: {camada: "AF-Condutos"}
+    escala_planta: 50
+    escala_detalhe: 25          # isométricos 008/014/020 ("1:25" sob cada DETALHE Hn)
+    texto: real
+    rotulo_diametro: '(?:PEX|PVC)?\s*[øØ∅]\s*(\d+)'      # "PEX ø20" (duas palavras) ou "ø25"
+    rotulo_material: '^(PEX|PVC|CPVC|PPR)$'
+    camadas_tabela: ["DI-Tabelas"]                       # legendas e listas: excluídas da medição
+    camadas_vista_detalhe: ["DI-Área do detalhe"]        # cortes/detalhes desenhados DENTRO da planta (reservatório)
+    detalhes_na_planta:         # ocorrência de cada detalhe (ambiente-tipo) na planta: caixa tracejada + rótulo "Hn"
+      camada_caixa: DI-Detalhes
+      rotulo: '^H\d+$'
+    diametro_sem_rotulo:        # Torres B/C (R02) não têm rótulo de diâmetro na planta tipo: regra tronco/ramal
+      sistemas: [AF]            # só água fria e só em planta COM peças (distribuição aos aptos; não vale em barrilete/AL)
+      palavra_shaft: PVC        # "PVC" sozinho marca o shaft dos hidrômetros; o símbolo de coluna (AF-Colunas) também
+      material_shaft: PVC       # 008 Detalhe H2: hidrômetros e subidas no shaft em PVC
+      tronco: 25                # shaft → unidade até a 1ª derivação (Torre A: rótulos "PEX ø25 … PELO FORRO")
+      ramal: 20
+      material: PEX
+      fonte: "regra ajustada na Torre A (004 R03, com rótulos) e medida contra eles; aplicada sem mudança em B/C"
+    sistemas:
+      AF:
+        tubo: {camadas: ["AF-Condutos"], cor: [0.0, 0.5, 1.0], largura: 0.72, representacao: linha}
+        rotulos: ["AF-Textos conduto"]
+        sentido: ["AF-Sentido conduto"]                  # setas de fluxo
+        colunas: ["AF-Colunas", "AF-Indicação coluna"]   # prumada (AF-1 ø50, AF-4 ø50) → hid-prumada
+        simbolos:
+          peca_utilizacao: ["AF-Peça de utilização"]
+          registro: ["AF-Registro"]
+          conexao: ["AF-Conexões", "Simbolos conexões"]
+          hidrometro: ["AF-Hidrômetro individual"]
+          distribuidor_pex: ["AF-Distribuidor PEX"]
+          reservatorio: ["AF-Reservatório cilíndrico"]
+        rotulos_peca: {camada: "Textos", siglas: [CH, LV, VS, PIA, TLR, MLR]}
+        materiais: ["PEX monocamada + bainha (ø20, ø25)", "PVC rígido soldável (ø25, ø50, ø110)"]
+        fonte: "legenda de condutos e lista de materiais de cada planta (PJA-HID-PE-003…018)"
+      AL:
+        tubo: {camadas: ["AL-Condutos"], cor: [0.36, 0.72, 0.0], largura: 0.72, representacao: linha}
+        rotulos: ["AL-Textos conduto"]                  # sem isto o AL pegava os rótulos "ø25/ø50" da AF ao lado (14/10)
+        sentido: ["AL-Sentido conduto"]
+        colunas: ["AL-Colunas", "AL-Indicação coluna"]   # AL-1 ø85
+        simbolos: {registro: ["AL-Registro"], conexao: ["AL-Conexões"], bomba: ["AL-Bomba hidráulica"]}
+        materiais: ["PVC rígido soldável ø85 (prédio)", "PVC ø25/50/110 e aço galvanizado ø40/50 (implantação)"]
+        fonte: "lista 'Alimentação' (PJA-HID-PE-001/003/004…)"
+      ES: {tubo: {camadas: ["TQ-Condutos"], cor: [0.36, 0.72, 0.0], largura: 0.72}, nota: "só na legenda da 003; esgoto não está neste PE"}
+      EG: {tubo: {camadas: ["TQ-Condutos Gordura"], cor: [0.58, 0.0, 0.58], largura: 0.72}, nota: "só na legenda"}
+      AS: {tubo: {camadas: ["TQ-Condutos Serviço"], cor: [0.0, 0.72, 0.72], largura: 0.72}, nota: "só na legenda"}
+      AP: {tubo: {camadas: ["AP-Condutos"], cor: [0.0, 0.0, 0.72], largura: 0.72}, nota: "só na legenda"}
+      DR: {tubo: {camadas: ["AP-Condutos Dreno de Ar-Condicionado"], cor: [0.0, 0.54, 0.72], largura: 0.72}, nota: "só na legenda"}
+      VE: {tubo: {camadas: ["CV-Condutos"], cor: [0.72, 0.0, 0.0], largura: 0.72}, nota: "só na legenda"}
+
+  kit-projeto:                  # Obra P2 (4007.HID.EX.*), ZWCAD → PDF; texto real; sem lista de materiais
+    projetos: [construtora-i-obra-p]
+    reconhecer: {camada: "HI-TUB-AFR"}
+    escala_planta: 50           # "ESCALA 1:50" na 0202
+    escala_detalhe: 25
+    texto: real
+    rotulo_diametro: '[øØ∅]\s*(\d+)(?!\s*(?:cm|x))'      # "PVC Ø25", "Ø100" (exclui "Ø5cm," e "Ø150x185x75mm")
+    rotulo_material: '^(PVC|PVCR|CPVC|PEX|PEAD|PPR|AºCº)$'
+    camadas_tabela: ["KIT-FOLHA-HIDRÁULICA"]
+    sistemas:
+      AF:
+        tubo: {camadas: ["HI-TUB-AFR"], cor: [0.0, 1.0, 0.0], largura: 0.71, representacao: misto}   # faixa preenchida ~1,1 pt + linha/curva verde 0,71 (cinza 0,6 e preto 0,28 da mesma camada não são tubo)
+        rotulos: ["HI-TUB-AQT-TXT", "HI-TUB-AFR-TXT"]   # o projetista escreve o diâmetro da AF na camada AQT-TXT
+        colunas: ["HI-PRUMADA"]                           # AF.01, AFP.01
+        simbolos: {hidrometro: ["HI-HIDROMETRO"], caixa: ["HI-CXA-AF"]}
+        materiais: ["PVC soldável marrom (NBR 5648)"]
+        fonte: "4007.HID.EX.0001.LEG (legenda e especificação 02-ÁGUA FRIA); nota 1 da 0202: AF pelo teto (forro/sanca)"
+      AFP: {tubo: {camadas: ["HI-TUB-AFP"], cor: [0.0, 1.0, 0.5]}, nota: "inferido: água fria potável/pressurizada; quase vazia no tipo"}
+      AQ: {tubo: {camadas: []}, nota: "não há camada de tubo AQ no tipo; HI-TUB-AQT-TXT guarda rótulos da AF"}
+      INC: {tubo: {camadas: ["HI-TUB-INC"], cor: [1.0, 0.0, 0.0]}, materiais: ["aço carbono galvanizado"], fonte: "LEG 06-INCÊNDIO"}
+      AL: {tubo: {camadas: ["HI-TUB-REC"], cor: [0.0, 0.58, 0.0]}, fonte: "LEG 'REC RECALQUE'"}
+      ES: {tubo: {camadas: ["HI-TUB-ESG", "HI-TUB-ESG-CEN"], cor: [1.0, 0.0, 1.0], largura: 0.71}, rotulos: ["HI-TXT-ESG"], materiais: ["PVC esgoto série normal / reforçado"], fonte: "LEG 03-ESGOTO", nao_medido: "tubo desenhado com CONTORNO DUPLO (duas linhas) e conexões em curva: o traço conta ~2×; falta o modo contorno (par de paralelas → linha de centro). Não sai metro."}
+      EG: {tubo: {camadas: ["HI-TUB-GOR", "HI-TUB-GOR-CEN"], cor: [0.58, 0.44, 0.0], largura: 0.71}, fonte: "LEG 'ESGOTO DE GORDURA'", nao_medido: "tubo desenhado com CONTORNO DUPLO (duas linhas) e conexões em curva: o traço conta ~2×; falta o modo contorno (par de paralelas → linha de centro). Não sai metro."}
+      EE: {tubo: {camadas: ["HI-TUB-ESP"], cor: [0.72, 0.36, 0.0]}, nota: "inferido: ESP = esgoto de espuma (LEG 'EE ESGOTO DE ESPUMA')", nao_medido: "tubo desenhado com CONTORNO DUPLO (duas linhas) e conexões em curva: o traço conta ~2×; falta o modo contorno (par de paralelas → linha de centro). Não sai metro."}
+      AS: {tubo: {camadas: ["HI-TUB-AS"], cor: [0.75, 0.0, 1.0]}, fonte: "LEG 'TUBULAÇÃO DE ÁGUAS SERVIDAS'", nao_medido: "representação (linha simples × contorno duplo) NÃO verificada e rótulos sem camada própria (herdam diâmetro de outro sistema). Não sai metro até conferir."}
+      VE: {tubo: {camadas: ["HI-TUB-VEN"], cor: [0.45, 0.28, 0.22]}, fonte: "LEG 'VENTILAÇÃO'", nao_medido: "representação (linha simples × contorno duplo) NÃO verificada e rótulos sem camada própria (herdam diâmetro de outro sistema). Não sai metro até conferir."}
+      AP: {tubo: {camadas: ["HI-TUB-APL"], cor: [0.0, 0.58, 0.44]}, rotulos: ["HI-TUB-APL-TXT"], fonte: "LEG 05-ÁGUAS PLUVIAIS", nao_medido: "representação (linha simples × contorno duplo) NÃO verificada e rótulos sem camada própria (herdam diâmetro de outro sistema). Não sai metro até conferir."}
+      DR: {tubo: {camadas: ["HI-TUB-ACD"], cor: [0.6, 0.6, 0.6]}, nota: "inferido: ACD = dreno de ar-condicionado (0202 'DRENO AR CONDICIONADO')", nao_medido: "representação (linha simples × contorno duplo) NÃO verificada e rótulos sem camada própria (herdam diâmetro de outro sistema). Não sai metro até conferir."}
+      GAS: {tubo: {camadas: []}, nota: "LEG 07-GÁS: projeto específico de terceiros"}

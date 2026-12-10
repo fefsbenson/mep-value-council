@@ -1,0 +1,460 @@
+# MEP Value Council - Referencia Normativa Completa
+# Organizado por disciplina para consulta rapida durante analise
+
+disciplines:
+  electrical:
+    name: "Instalacoes Eletricas"
+    primary_norms:
+      - id: "NBR-5410"
+        title: "NBR 5410:2004 - Instalacoes eletricas de baixa tensao"
+        scope: "Projeto, execucao e manutencao de instalacoes eletricas de BT"
+        key_topics:
+          - "Dimensionamento de condutores"
+          - "Protecao contra choques eletricos"
+          - "Protecao contra sobrecorrentes"
+          - "Aterramento e equipotencializacao"
+          - "Quadros de distribuicao"
+          - "Esquemas de aterramento (TN-S, TN-C-S, TT, IT)"
+        value_engineering_targets:
+          - "Otimizacao de secao de condutores (balanco custo x perda)"
+          - "Reducao de circuitos por agrupamento adequado"
+          - "Especificacao de disjuntores (curva B vs C vs D)"
+          - "Layout otimizado de QDCs para reducao de infra"
+
+      - id: "NBR-14039"
+        title: "NBR 14039:2005 - Instalacoes eletricas de media tensao"
+        scope: "Instalacoes de 1kV a 36.2kV"
+        key_topics:
+          - "Subestacoes abaixadoras"
+          - "Cabines primarias"
+          - "Transformadores"
+          - "Protecao e seccionamento"
+        value_engineering_targets:
+          - "Analise de demanda vs capacidade de transformadores"
+          - "Otimizacao de fator de potencia"
+          - "Avaliacao de necessidade de cabine vs poste"
+
+      - id: "NBR-5444"
+        title: "NBR 5444:1989 - Simbolos graficos para instalacoes eletricas prediais"
+        scope: "Padronizacao de simbologia em projetos"
+
+    secondary_norms:
+      - "NBR 5413 - Iluminancia de interiores (substituida pela NBR ISO/CIE 8995-1)"
+      - "NBR ISO/CIE 8995-1:2013 - Iluminacao de ambientes de trabalho"
+      - "NBR 13570 - Instalacoes eletricas em locais de afluencia de publico"
+      - "NR-10 - Seguranca em instalacoes e servicos em eletricidade"
+      - "Normas concessionarias (CEMIG ND-5.1, ENEL GED-13, CPFL GED-2855)"
+
+    reference_prices:
+      source: "SINAPI/TCPO"
+      key_items:
+        - "Cabo flexivel 2.5mm2 750V: R$ 2.50-3.20/m"
+        - "Cabo flexivel 4.0mm2 750V: R$ 3.80-4.50/m"
+        - "Cabo flexivel 10mm2 750V: R$ 9.50-12.00/m"
+        - "Disjuntor monopolar 16-32A: R$ 18-35/un"
+        - "Disjuntor tripolar 50-100A: R$ 120-280/un"
+        - "QDC 12 disjuntores embutir: R$ 150-300/un"
+        - "Eletroduto PVC 3/4: R$ 2.80-4.50/m"
+        - "Eletroduto PVC 1: R$ 4.50-7.00/m"
+
+  spda:
+    name: "SPDA - Protecao contra Descargas Atmosfericas"
+    primary_norms:
+      - id: "NBR-5419-1"
+        title: "NBR 5419-1:2015 - Principios gerais"
+        scope: "Gerenciamento de risco, necessidade de SPDA"
+        key_topics:
+          - "Calculo de risco (R1, R2, R3, R4)"
+          - "Nivel de protecao (I, II, III, IV)"
+          - "Componentes do SPDA"
+
+      - id: "NBR-5419-2"
+        title: "NBR 5419-2:2015 - Protecao contra descargas atmosfericas - Protecao de estruturas"
+        scope: "Subsistema de captacao, descida e aterramento"
+        key_topics:
+          - "Metodos de captacao (Franklin, Faraday, esfera rolante)"
+          - "Subsistema de descidas"
+          - "Subsistema de aterramento"
+          - "Materiais e dimensoes minimas"
+        value_engineering_targets:
+          - "Metodo de captacao otimizado vs custo"
+          - "Aproveitamento de armaduras como descidas naturais"
+          - "Integracao com aterramento eletrico"
+
+      - id: "NBR-5419-3"
+        title: "NBR 5419-3:2015 - Danos fisicos a estruturas e perigos a vida"
+        scope: "MPS (Medidas de Protecao contra Surtos)"
+
+      - id: "NBR-5419-4"
+        title: "NBR 5419-4:2015 - Sistemas eletricos e eletronicos internos"
+        scope: "DPS, blindagem, roteamento de cabos"
+        value_engineering_targets:
+          - "Especificacao correta de DPS (classe I, II, III)"
+          - "Zonas de protecao (ZPR) vs necessidade real"
+
+    reference_prices:
+      source: "SINAPI/Fabricantes"
+      key_items:
+        - "Captor Franklin h=30cm: R$ 80-150/un"
+        - "Cabo de cobre nu 35mm2: R$ 28-38/m"
+        - "Conector de medicao: R$ 35-60/un"
+        - "Haste de aterramento cobreada 3m: R$ 55-90/un"
+        - "DPS Classe II 40kA: R$ 120-250/un"
+
+  hydraulic:
+    name: "Instalacoes Hidraulicas"
+    primary_norms:
+      - id: "NBR-5626"
+        title: "NBR 5626:2020 - Instalacao predial de agua fria e agua quente"
+        scope: "Sistema de distribuicao de agua em edificacoes"
+        key_topics:
+          - "Dimensionamento de tubulacoes"
+          - "Pressao minima e maxima nos pontos"
+          - "Reservatorios (inferior e superior)"
+          - "Sistemas de pressurizacao"
+          - "Materiais (PVC, PPR, CPVC, cobre, PEX)"
+        value_engineering_targets:
+          - "Otimizacao de diametros por simulacao hidraulica"
+          - "Material de tubulacao (PVC vs PPR vs PEX) custo-beneficio"
+          - "Volume de reservacao vs demanda real"
+          - "Pressurizacao: bomba vs gravidade"
+          - "Reducao de conexoes e curvas"
+
+      - id: "NBR-7198"
+        title: "NBR 7198:1993 - Projeto e execucao de instalacoes prediais de agua quente"
+        scope: "Sistema de agua quente (incorporada na NBR 5626:2020)"
+
+    reference_prices:
+      source: "SINAPI/TCPO"
+      key_items:
+        - "Tubo PVC soldavel 25mm: R$ 5.50-8.00/m"
+        - "Tubo PVC soldavel 32mm: R$ 8.00-12.00/m"
+        - "Tubo PVC soldavel 50mm: R$ 14.00-20.00/m"
+        - "Tubo PPR 25mm: R$ 8.00-14.00/m"
+        - "Tubo PEX 20mm: R$ 12.00-18.00/m"
+        - "Registro gaveta 3/4: R$ 25-60/un"
+        - "Registro de pressao 3/4: R$ 30-70/un"
+        - "Pressurizador: R$ 800-3000/un"
+
+  hydrosanitary:
+    name: "Instalacoes Hidrossanitarias"
+    primary_norms:
+      - id: "NBR-8160"
+        title: "NBR 8160:1999 - Sistemas prediais de esgoto sanitario"
+        scope: "Coleta e transporte de esgoto sanitario"
+        key_topics:
+          - "Dimensionamento por UHC (Unidades Hunter de Contribuicao)"
+          - "Ventilacao primaria e secundaria"
+          - "Caixas de inspecao e gordura"
+          - "Declividade minima"
+        value_engineering_targets:
+          - "Otimizacao de prumadas (reducao de tubulacao vertical)"
+          - "Ventilacao: primaria vs valvula de admissao de ar"
+          - "Layout de banheiros para minimizar tubulacao"
+
+      - id: "NBR-10844"
+        title: "NBR 10844:1989 - Instalacoes prediais de aguas pluviais"
+        scope: "Captacao e conducao de aguas de chuva"
+        key_topics:
+          - "Calculo de vazao (metodo racional)"
+          - "Calhas e condutores verticais"
+          - "Condutores horizontais"
+          - "Intensidade pluviometrica por regiao"
+        value_engineering_targets:
+          - "Dimensionamento de calhas (economia vs seguranca)"
+          - "Numero de condutores verticais"
+          - "Aproveitamento de agua de chuva (custo-beneficio)"
+
+    reference_prices:
+      source: "SINAPI/TCPO"
+      key_items:
+        - "Tubo PVC esgoto 50mm: R$ 8.00-12.00/m"
+        - "Tubo PVC esgoto 75mm: R$ 12.00-18.00/m"
+        - "Tubo PVC esgoto 100mm: R$ 16.00-24.00/m"
+        - "Caixa sifonada 150x150x50mm: R$ 15-30/un"
+        - "Caixa de gordura simples: R$ 40-80/un"
+        - "Caixa de inspecao 60x60cm: R$ 180-350/un"
+
+  fire_protection:
+    name: "Prevencao e Combate a Incendio"
+    primary_norms:
+      - id: "NBR-13714"
+        title: "NBR 13714:2000 - Sistemas de hidrantes e mangotinhos"
+        scope: "Projeto e instalacao de sistemas de combate por agua"
+        key_topics:
+          - "Tipos de sistema (1, 2, 3)"
+          - "Vazao e pressao minimas"
+          - "Reserva tecnica de incendio (RTI)"
+          - "Bombas de incendio"
+          - "Hidrantes de parede e coluna"
+        value_engineering_targets:
+          - "Tipo de sistema vs classificacao de risco"
+          - "Volume de RTI otimizado"
+          - "Bomba de incendio: dimensionamento adequado"
+
+      - id: "NBR-10897"
+        title: "NBR 10897:2020 - Sistemas de protecao por chuveiros automaticos (sprinklers)"
+        scope: "Projeto e instalacao de sprinklers"
+        key_topics:
+          - "Classificacao de risco (leve, ordinario, extraordinario)"
+          - "Densidade de aplicacao"
+          - "Tipos de sprinkler (pendente, upright, sidewall, ESFR)"
+          - "Area de operacao"
+        value_engineering_targets:
+          - "Classificacao de risco correta (evitar superdimensionamento)"
+          - "Tipo de sprinkler otimizado por ambiente"
+          - "Area de operacao vs custo de bomba e reservatorio"
+
+      - id: "NBR-12693"
+        title: "NBR 12693:2021 - Sistemas de protecao por extintores de incendio"
+        scope: "Dimensionamento e distribuicao de extintores"
+
+      - id: "NBR-17240"
+        title: "NBR 17240:2010 - Sistemas de deteccao e alarme de incendio (SDAI)"
+        scope: "Projeto de SDAI"
+        key_topics:
+          - "Tipos de detectores (optico, termico, linear)"
+          - "Central de alarme"
+          - "Sinalizacao audiovisual"
+          - "Integracao com outros sistemas"
+        value_engineering_targets:
+          - "Tipo de detector vs ambiente (evitar falsos alarmes)"
+          - "Enderecavel vs convencional (custo-beneficio por porte)"
+
+    secondary_norms:
+      - "IT do Corpo de Bombeiros (variam por estado)"
+      - "NBR 11742 - Porta corta-fogo"
+      - "NBR 9077 - Saidas de emergencia"
+      - "NBR 13434 - Sinalizacao de seguranca contra incendio e panico"
+
+    reference_prices:
+      source: "SINAPI/Fabricantes"
+      key_items:
+        - "Hidrante de parede completo (registro+mangueira+esguicho): R$ 800-1500/un"
+        - "Tubo aco galvanizado 2.5 pol: R$ 80-120/m"
+        - "Sprinkler pendente K80 68C: R$ 25-50/un"
+        - "Bomba de incendio 30m3/h 40mca: R$ 8000-15000/un"
+        - "Central de alarme enderecavel 2 lacos: R$ 3000-8000/un"
+        - "Detector optico de fumaca enderecavel: R$ 150-350/un"
+        - "Extintor PQS 6kg: R$ 120-200/un"
+        - "Extintor CO2 6kg: R$ 350-550/un"
+
+  special_systems:
+    name: "Sistemas Especiais"
+    primary_norms:
+      - id: "NBR-14565"
+        title: "NBR 14565:2019 - Cabeamento estruturado para edificacoes comerciais"
+        scope: "Infraestrutura de telecomunicacoes"
+        key_topics:
+          - "Topologia (hierarquica estrela)"
+          - "Sala de equipamentos, sala de telecomunicacoes"
+          - "Cabeamento horizontal e backbone"
+          - "Categorias (Cat5e, Cat6, Cat6A)"
+        value_engineering_targets:
+          - "Categoria de cabo vs necessidade real (Cat6 vs Cat6A)"
+          - "Quantidade de pontos por area"
+          - "Infraestrutura compartilhada com eletrica (cuidados EMI)"
+
+      - id: "NBR-16264"
+        title: "NBR 16264:2014 - Cabeamento estruturado residencial"
+        scope: "Infraestrutura de telecom em residencias"
+
+      - id: "NBR-IEC-62676"
+        title: "NBR IEC 62676 - Sistemas de vigilancia por video (CFTV)"
+        scope: "Projeto e instalacao de CFTV"
+        key_topics:
+          - "Classificacao de cameras (fixa, PTZ, dome)"
+          - "Resolucao e armazenamento"
+          - "Infraestrutura de cabeamento"
+        value_engineering_targets:
+          - "Resolucao de camera vs necessidade (2MP vs 4MP vs 8MP)"
+          - "Armazenamento local vs nuvem"
+          - "PoE vs fonte individual"
+
+    subsystems:
+      sdai:
+        name: "Sistema de Deteccao e Alarme de Incendio"
+        norm: "NBR 17240"
+        note: "Detalhado em fire_protection"
+
+      cftv:
+        name: "Circuito Fechado de TV"
+        norm: "NBR IEC 62676"
+
+      structured_cabling:
+        name: "Cabeamento Estruturado"
+        norm: "NBR 14565 / NBR 16264"
+
+      catv:
+        name: "TV a Cabo / Antena Coletiva"
+        references:
+          - "ANATEL - Regulamento de antenas"
+          - "Normas do provedor local"
+
+      intercom:
+        name: "Interfonia"
+        references:
+          - "Normas do fabricante"
+          - "NBR 5410 (alimentacao)"
+
+      telephony:
+        name: "Telefonia"
+        references:
+          - "Pratica TELEBRAS 220-300-703"
+          - "NBR 14565 (infraestrutura)"
+
+      data_networks:
+        name: "Dados e Redes"
+        references:
+          - "NBR 14565"
+          - "IEEE 802.3 (Ethernet)"
+          - "IEEE 802.11 (Wi-Fi)"
+
+      automation:
+        name: "Automacao Predial"
+        references:
+          - "ASHRAE - BACnet"
+          - "KNX Standard"
+          - "NBR 5410 (alimentacao)"
+
+      access_control:
+        name: "Controle de Acesso"
+        references:
+          - "NBR IEC 60839"
+          - "Normas do fabricante"
+
+    reference_prices:
+      source: "Fabricantes/Integradores"
+      key_items:
+        - "Cabo UTP Cat6 CMR: R$ 3.50-6.00/m"
+        - "Cabo UTP Cat6A blindado: R$ 8.00-15.00/m"
+        - "Patch panel 24 portas Cat6: R$ 250-500/un"
+        - "Rack 19pol 12U: R$ 600-1200/un"
+        - "Camera IP dome 2MP PoE: R$ 400-900/un"
+        - "Camera IP bullet 4MP PoE: R$ 600-1200/un"
+        - "NVR 16 canais: R$ 1500-4000/un"
+        - "Interfone IP: R$ 800-2500/un"
+        - "Controladora de acesso 4 portas: R$ 1500-4000/un"
+        - "Switch PoE 24 portas gerenciavel: R$ 2000-5000/un"
+        - "Access point Wi-Fi 6: R$ 800-2500/un"
+
+  hvac:
+    name: "Climatização, Ventilação, Exaustão e Pressurização (HVAC)"
+    agent: "hvac-specialist"
+    status_conferido_em: "2026-10-20"
+    nota: >
+      Vigência conferida no catálogo ABNT (campo Histórico) e nos textos oficiais de lei, portaria, IT e IN.
+      Conteúdo das normas ABNT veio de fonte secundária (as normas são pagas): item ou tabela só se citado como
+      confirmado. Guia completo, com fontes e confiança, em data/hvac-referencia.md.
+    primary_norms:
+      - id: "NBR-16401-1"
+        title: "NBR 16401-1:2024 - Condicionamento de ar, sistemas centrais e unitários - Parte 1: Projetos"
+        status: "Vigente (nova edição 11/2024)"
+        scope: "Projeto, instalação e comissionamento de sistemas centrais e unitários; dados climáticos de 52 localidades"
+        key_topics:
+          - "Comissionamento de projeto e instalação (seção nova)"
+          - "Documentos de entrega: manual de O&M e placa junto aos comandos (item 4.7 pela ABRAVA)"
+          - "Limites de vazamento de dutos (Anexo D)"
+          - "Havendo divergência entre normas, vale a mais restritiva"
+          - "COP de chiller remetido ao PBE Edifica"
+        value_engineering_targets:
+          - "Comissionamento, TAB e documentação são entregáveis com custo próprio: orçar à parte"
+      - id: "NBR-16401-2"
+        title: "NBR 16401-2:2024 - Parte 2: Parâmetros de conforto térmico"
+        status: "Vigente (nova edição 11/2024)"
+        scope: "Conforto por PMV/PPD (base ASHRAE 55-2017); sem binômio único de temperatura e umidade"
+      - id: "NBR-16401-3"
+        title: "NBR 16401-3 - Parte 3: Qualidade do ar interior"
+        status: "Edição 2024 CANCELADA sem substituição em 06/2025 (catálogo, Histórico); o CB-055 recomenda usar a edição 2008 e prepara adendo ou nova Consulta Nacional (ABRAVA mai/2025) — páginas salvas em $MVC_BIBLIOTECA/hvac/A-fontes/"
+        scope: "Vazão de ar exterior (V_ef = Pz·Fp + Az·Fa na edição 2008) e filtragem"
+        redacao_recomendada: "vazão de ar exterior conforme ABNT NBR 16401-3:2008 (referência indicada pelo ABNT/CB-055 após o cancelamento da edição 2024 em 06/2025)"
+        valores_2008_conferidos: "Cópia OCR pública, não oficial (confiança B): escritório e sala de reunião, nível 1 = 2,5 L/s·pessoa + 0,3 L/s·m²; nível 2 = 3,1 + 0,4; nível 3 = 3,8 + 0,5. Sanitário público: exaustão 35 L/s por bacia. Pré-filtro mínimo G4 no ar exterior. Tabela 5 de filtragem com extração desalinhada (B−): residência G3; loja/shopping/hotel G4; escritório, reunião, consultório e aula F5"
+        alerta: "Conferir na norma comprada antes de citar em laudo; dimensionar o ar exterior pelo MAIOR entre a NBR 16401-3:2008 e os 27 m³/h por pessoa da Portaria 3.523"
+      - id: "PORTARIA-MS-3523"
+        title: "Portaria GM/MS 3.523/1998 - Limpeza e manutenção de sistemas de climatização"
+        status: "Em vigor (revogação não localizada)"
+        key_topics:
+          - "Renovação mínima de 27 m³/h por pessoa (art. 5º f) — costuma superar a NBR 16401-3:2008"
+          - "Tomada de ar externo com filtro mínimo G1 (art. 5º e)"
+          - "Acima de 5 TR (60.000 BTU/h): responsável técnico habilitado (art. 6º)"
+      - id: "LEI-13589"
+        title: "Lei 13.589/2018 - PMOC"
+        status: "Em vigor"
+        key_topics:
+          - "PMOC obrigatório em todo edifício de uso público e coletivo climatizado (sem limiar de capacidade)"
+          - "Área comum climatizada de condomínio tende a ser 'uso coletivo' (interpretação)"
+      - id: "NBR-17037"
+        title: "NBR 17037:2023 - QAI em ambientes não residenciais climatizados - Padrões referenciais"
+        status: "Vigente; referência do PMOC desde a revogação da RE ANVISA 09/2003 (RDC 886/2024, DOU 12/07/2024)"
+        key_topics:
+          - "CO2 até 700 ppm acima do ar externo medido; PM10 ≤ 50 µg/m³; PM2,5 ≤ 25 µg/m³"
+          - "21–26 °C, 35–65 % UR, velocidade ≤ 0,20 m/s (critério de operação, não de projeto)"
+      - id: "NBR-13971"
+        title: "NBR 13971:2014 - Manutenção programada (base do PMOC)"
+        status: "Vigente (confirmada 08/2023)"
+      - id: "NBR-16655"
+        title: "NBR 16655-1/-2/-3 - Instalação de sistemas residenciais split e compacto (até 18 kW)"
+        status: "Vigentes (-1 e -2: 2018; -3: 2019)"
+        scope: "-1 projeto e instalação (inclui suportes da unidade externa); -2 estanqueidade, desidratação e carga; -3 carga térmica residencial"
+        alerta: "NÃO é norma de segurança de refrigerante (erro comum)"
+      - id: "NBR-16069"
+        title: "NBR 16069:2018 e NBR ISO 5149-1/-2/-3/-4 - Segurança em sistemas frigoríficos"
+        status: "Vigentes"
+        key_topics:
+          - "A menor sala não ventilada atendida pelo sistema determina a carga máxima de refrigerante (RENABRAVA 13)"
+          - "Referências práticas: R-410A 0,44 kg/m³ (EN 378); R-32 75 % do LFL = 230 g/m³ (IEC 60335-2-40); hi-wall R-32 sem restrição até 1,842 kg (manual LG)"
+          - "Alvo típico: VRF que atende dormitório, lavabo ou closet pequeno"
+      - id: "NBR-7541"
+        title: "NBR 7541:2004 - Tubo de cobre sem costura para refrigeração e ar-condicionado"
+        status: "Vigente (confirmada 07/2024)"
+      - id: "NBR-5410-9.5.3.1"
+        title: "NBR 5410:2004 item 9.5.3.1 - Circuito independente para equipamento acima de 10 A"
+        status: "Vigente (texto via fonte secundária)"
+        nota: "O manual do fabricante exige circuito exclusivo mesmo abaixo de 10 A; a garantia depende disso"
+      - id: "NBR-14880"
+        title: "NBR 14880:2014 - Escada de segurança - Controle de fumaça por pressurização"
+        status: "Vigente (confirmada 11/2023); obrigatória em SC (IN 9 art. 93 §2º); em SP prevalece a IT-13/2026"
+
+    corpo_de_bombeiros:
+      sp:
+        base: "Decreto 69.118/2024 (RSCI) + ITs 2026 (Portaria CCB-021/812/2026, DOE 07/12/2026, vigente na publicação); continuam a IT-01/2025 e a IT-34/2025; IT-46 (> 150 m) não publicada. ITs 2025 (Portaria CCB-003/800/2025), IT-13/2019 e Decreto 63.911/2018 revogados. Base completa: data/normas-sp-cbpmesp/ (LEIA-ME, INDICE, uma ficha por IT; PDF, texto e decreto em $MVC_BIBLIOTECA/normas/cbpmesp-it-2026/)"
+        pressurizacao: "IT-13/2026 (números iguais à 2025; antecâmara no residencial a partir de 120 m, 4.1.6.8 a; memória de perda de carga obrigatória, 4.1.6.10.1): 50 Pa (ou 15/50 Pa), máx. 60 Pa, ≥ 1 m/s na porta aberta; 1 porta aberta no residencial ≤ 80 m e no serviço profissional (D) ≤ 21 m, 2 nos demais; GMG dispensado no residencial ≤ 80 m, D ≤ 21 m com pavimento < 750 m² e E ≤ 30 m; ventilador reserva dispensado no residencial ≤ 80 m, escritório ≤ 60 m, escola ≤ 30 m; inversor é alternativa ao registro de sobrepressão; damper corta-fogo PROIBIDO na rede; vazão × 1,4 (chapa) ou × 1,5 (alvenaria); HVAC desliga com o mesmo comando (4.2.4)"
+        quando: "IT-11/2026 Tab. 3 (igual à 2025): A-2 acima de 30 m pede PF (EP até 50 m com pavimento ≤ 750 m²); a pressurizada 'pode sempre substituir' EP e PF (4.7.12) — é alternativa, não obrigação geral"
+        garagem: "IT-15/2026 Parte 9, 18.2 (mudou o enquadramento de subsolo e de pavimento sem janelas, 18.1; o controle simplificado 18.3 pede comando manual remoto): natural ≥ 0,006 m² por m³ em extremidades opostas, ou mecânica 5 renovações/h ininterruptas sem depender de detecção"
+        cozinha: "IT-38/2026: prumada de exaustão comum a mais de uma cozinha de apartamento entra na IT (duto aço ≥ 1,37 mm soldado, damper corta-fogo)"
+        compartimentacao: "IT-09/2026: damper corta-fogo EI ≥ 60 (NBR 17136) em travessia de compartimentação, fechado por fusível térmico OU detecção em qualquer ocupação (4.3.7.3; em 2025 era pela detecção fora de indústria e depósito); damper da prumada de banheiro EI-30 com parede EI-60 (5.4.2.6); no entrepiso, alternativa de duto protegido em toda a extensão com damper só nas derivações (5.3.5.2); prumada de ventilação de banheiro incombustível (5.3.9, aplicação a A-2 a confirmar)"
+      sc:
+        base: "IN 9/2024 (saídas de emergência, arts. 92–123) e IN 10/2024 (controle de fumaça), vigentes desde 24/04/2024"
+        pressurizacao: "Antecâmara pressurizada a 45 Pa em todos os pavimentos; escada 50 Pa; máx. 60 Pa; ≤ 100 N na porta; GMG sempre (3 h); 2 ventiladores com inversor 'fire mode'; 2 dampers de alívio se expostos ao vento; gradiente de pressão (smoke vents ou dutos 0,84 m²); central analógica e detector dentro de cada unidade; TRRF 180/90 min"
+        quando: "IN 9 Tab. 6, A-2: 21–30 m EEE; 30–75 m EEV; > 75 m EPF ×2 (EPF pode ser pressurizada ou ventilada para o exterior)"
+        garagem: "IN 10 art. 24: sem regra municipal, natural em lados opostos ou mecânica com sensor de CO a 40 ppm, ciclo de 15 min a cada 3 h (7h–20h); residencial 300 m³/h por vaga; comercial 8.000 m³/h por veículo em operação (5 % das vagas por pavimento); vazão no memorial e no PPCI"
+
+    codigos_de_obra:
+      sao_paulo: "Lei 16.642/2017 + Decreto 57.776/2017: sem número para garagem nem banheiro sem janela (vale a IT-15); Anexo I 7.1 proíbe transmitir ruído, vibração e temperatura ao vizinho ou ao passeio"
+      florianopolis: "LC 786/2026 (24/03/2026) revogou a LC 60/2000: sem tabelas; o RT dimensiona pelas normas. Projeto protocolado antes pode seguir a LC 60 (art. 129). Garagem cai na IN 10 art. 24"
+      sao_jose_palhoca: "Não verificados"
+
+    refrigerantes_e_eficiencia:
+      - "Kigali (Decreto 11.666/2023): HFC congelado 2024–2028; 90 % em 2029, 70 % em 2035, 50 % em 2040, 20 % em 2045 (em CO2 eq.). GWP: R-32 675; R-410A 2.088; R-454B ≈ 466"
+      - "R-22: importação termina em 2030; não orçar recarga de R-22 como solução"
+      - "INMETRO Portaria 550, de 10/09/2026 (DOU 11/09/2026; lida no DOU): revogou a 269/2021, 179/2022, 230/2022 e 672/2025. Escopo: split, janela e monobloco até 60.000 BTU/h — dutado, multi-split, portátil e VRF FORA da etiqueta compulsória. Etiqueta nova: fabricação desde 31/12/2025, venda pelo fabricante a partir de 31/12/2026, varejo a partir de 31/12/2027. Segurança: ensaios pela IEC 60335-2-40:2018 (ed. 6) — para área mínima com R-32, usar as tabelas dessa edição nos manuais brasileiros, não as UL. Tabela de classes por IDRS (imagem no DOU) e índice mínimo de venda (Resolução CGIEE 1/2022) não lidos"
+      - "INI-C: classe A de split sobe de 5,50 para 7,00 IDRS em 01/01/2028 — especificar o IDRS em número"
+      - "INI-C (Portaria 309/2022): isolamento de split individual 9 mm (d ≤ 10 mm), 13 mm (10–30 mm), 19 mm (> 30 mm) (Tab. 7.7/7.13); VRF e multi-split 15 mm (d < 40) e 25 mm (40–100) (Tab. 7.12) — condição do nível A, exigível onde houver ENCE"
+      - "NR-13: condensador e evaporador de chiller (P·V > 8 e Ø > 150 mm) entram; orçar prontuário e inspeção inicial"
+
+    secondary_norms:
+      - "NBR 14518:2020 - Ventilação de cozinhas profissionais"
+      - "NBR 7256:2021 - Tratamento de ar em EAS (RDC 50/2002)"
+      - "NBR 10152:2017 (errata 2020) - Níveis de pressão sonora em ambientes internos; NBR 10151 - externo"
+      - "NBR 15848:2024 - QAI na construção, reforma, operação e manutenção"
+      - "NBR 16235:2013 - Dutos em painéis pré-isolados"
+      - "NBR 16666:2025 - Classificação de segurança de refrigerantes"
+      - "NBR 17168:2024 - Medição de sistemas de ventilação em campo (base de TAB)"
+      - "NBR 17207:2025 - Ventilação e climatização de data center (substitui na prática a NBR 10080:1987)"
+      - "NBR 16983:2022 - Controle de fumaça e calor (preferencial em SC)"
+      - "NBR ISO 16890 - Filtros (ePM1/ePM2,5/ePM10); a NBR 16101 (G/M/F) foi descontinuada"
+      - "NBR 15575 e NBR 15220 - Desempenho térmico"
+      - "SMACNA HVAC Duct Construction Standards; ASHRAE 62.1/62.2/55/90.1 como referência internacional"
+
+    reference_prices:
+      source: "data/precos-hvac-referencia.yaml"

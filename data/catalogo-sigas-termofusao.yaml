@@ -1,0 +1,37 @@
+# Sigas Termofusão (Tecnofluidos) — catálogo de referência para levantamento de gás (GN e GLP)
+# Fonte: https://www.tecnofluidos.com.br/sigas-termofusao/ (páginas de cada família, consultadas em 15/10/2026)
+# Tubo: aço (≥ 0,8 mm) revestido de polietileno (≥ 2,3 mm); conexões socket com peça metálica interna; união por
+# termofusão a 260 °C (sem rosca, solda ou adesivo). Normas: ABNT NBR 17247-1 e -2; NAG E 210 (aprovado pelo Bureau Veritas).
+# Uso no levantamento (operador, 15/10/2026): gás do Obra P1 e Obra P2. Tubo em BARRA DE 4 m.
+diametros_mm: [20, 25, 32, 40, 50, 63, 75, 90, 110]
+familias:
+  tubo:            {nome: "SGT TUBO {d} mm 4 METROS", codigo: "601000{d:03d}000", diametros: [20, 25, 32, 40, 50, 63, 75, 90, 110]}
+  luva:            {nome: "SGT LUVA DE {d} mm", codigo: "603400{d:03d}000", diametros: [20, 25, 32, 40, 50, 63, 75, 90, 110]}
+  cap:             {nome: "SGT CAP DE {d} mm", codigo: "603000{d:03d}000", diametros: [20, 25, 32, 40, 50, 63, 75, 90, 110]}
+  niple_curto:     {nome: "SGT NIPLE CURTO c/ LIMITADOR {d} mm", codigo: "602800{d:03d}000", diametros: [20, 25, 32, 40, 50, 63, 75, 90, 110]}
+  cotovelo_90:     {nome: "SGT COTOVELO 90 x {d} mm", codigo: "60090090{d:03d}", diametros: [20, 25, 32, 40, 50, 63, 75, 90, 110]}
+  cotovelo_45:     {nome: "SGT COTOVELO 45 x {d} mm", codigo: "60090045{d:03d}", diametros: [20, 25, 32, 40, 50, 63, 75, 90, 110]}
+  cotovelo_mf_90:  {nome: "SGT COTOVELO MF 90º {d} mm", codigo: "60092090{d:03d}", diametros: [20, 25, 32, 40]}
+  cotovelo_mf_45:  {nome: "SGT COTOVELO MF 45º {d} mm", codigo: "60092045{d:03d}", diametros: [20, 25, 32, 40]}
+  curva_transposicao: {nome: "SGT CURVA DE TRANSPOSIÇÃO {d} mm", codigo: "600850{d:03d}000", diametros: [20, 25, 32]}
+  te:              {nome: "SGT TÊ DE {d} mm", codigo: "601300{d:03d}000", diametros: [20, 25, 32, 40, 50, 63, 75, 90, 110]}
+  valvula_esferica: {nome: "SGT VÁLVULA ESFÉRICA DE {d} mm", codigo: "601610{d:03d}000", diametros: [20, 25, 32, 40]}
+  luva_eletrofusao: {nome: "SGT LUVA DE ELETROFUSÃO {d} MM", codigo: "602700{d:03d}000", diametros: [20, 25, 32, 40, 50, 63, 75, 90, 110]}
+  sela_reparacao:  {nome: "Sela de reparação de {d} mm", codigo: "603610{d:03d}000", diametros: [20, 25, 32, 40, 50, 63, 75, 90, 110]}
+# reduções e transições (pares disponíveis; código = prefixo + D maior + d menor/rosca)
+reducoes:
+  bucha_reducao:   {prefixo: "60241", pares: ["40x25", "40x32", "50x32", "50x40", "63x40", "63x50", "75x50", "75x63", "90x63", "90x75", "110x75", "110x90"]}
+  luva_reducao:    {prefixo: "60240", pares: ["25x20", "32x20", "32x25", "40x25", "40x32", "50x32", "50x40", "63x40", "63x50", "75x50", "75x63", "90x63", "90x75", "110x75", "110x90"]}
+  redutor_central: {prefixo: "60243", pares: ["32-20", "40-20", "40-25", "50-25", "50-32", "63-32", "63-40", "75-32", "75-40", "75-50"]}
+  te_reducao_central: {prefixo: "60133", pares: ["25x20", "32x20", "32x25", "40x25", "40x32", "50x32", "50x40", "63x40", "63x50", "75x50", "75x63", "90x63", "90x75", "110x75", "110x90"]}
+  te_reducao_rosca_femea: {prefixo: "60131", pares: ["20 x 1/2", "25 x 1/2", "32 x 3/4", "32 x 1"]}
+transicao:         # PE → rosca metálica (BSP)
+  adaptador_femea: {prefixo: "60271", pares: ["20 x 1/2", "25 x 1/2", "25 x 3/4", "32 x 1", "40 x 1.1/4", "50 x 1.1/2", "63 x 2", "75 x 2.1/2", "90 x 3", "110 x 4"]}
+  adaptador_macho: {prefixo: "60272", pares: ["20 x 1/2", "25 x 1/2", "25 x 3/4", "32 x 1", "40 x 1.1/4", "50 x 1.1/2", "63 x 2", "75 x 2.1/2", "90 x 3", "110 x 4"]}
+  cotovelo_90_rosca_femea: {prefixo: "60091", pares: ["20 x 1/2", "25 x 1/2", "25 x 3/4", "32 x 3/4", "32 x 1", "40 x 1", "40 x 1 1/4", "50 x 1.1/4", "50 x 1.1/2", "63 x 1 1/2", "63 x 2", "75 x 2 1/2", "90 x 3", "110 x 4"]}
+  valvula_esferica_bronze: {pares: ["50 x 1 1/2 fêmea", "63 x 2 fêmea"]}
+regras_levantamento:
+  - "Tubo em barras de 4 m (+5% de perda); uma luva a cada barra emendada."
+  - "Mudança de direção: cotovelo 90° (ou 45°); derivação: tê (tê de redução central quando o ramal é menor)."
+  - "Troca de diâmetro na linha: luva de redução / bucha de redução; ligação a registro, regulador ou medidor roscado: adaptador macho/fêmea (transição)."
+  - "Linha que muda de cota sem conexão: curva de transposição (só até 32 mm)."

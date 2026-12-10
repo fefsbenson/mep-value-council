@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mep-value-council/cartao",
+  "title": "Cartão da análise crítica (um elemento da lista «cartoes» do JSON da obra)",
+  "description": "Contrato do cartão da análise crítica, que antes vivia espalhado em cartoes.py, c_*.py, r01.py e crivo.py de cada obra. O esquema recusa: cartão mantido sem prova (citação literal com folha e recorte, R58.5 · R10.1); divergência com menos de duas fontes do projeto, ou só com a lista do projetista (R58.9 · R58.2); crivo sem as 4 respostas (R59.4); retirada ou ajuste sem a marca do operador (R61.2). O que o esquema não alcança (sequência dos códigos, arquivo do recorte existente, citação presente no texto, régua de 1.600 px) é conferido por scripts/motor/cartoes/esquema.py. Gerador: scripts/motor/cartoes/gerar.py.",
+  "type": "object",
+  "required": ["id", "disciplina", "decisao"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 3,
+      "description": "AC-<DISCIPLINA>-<NN> no cartão que vai ao documento; no retirado, o id de origem (ex.: ELE-IMPL-02), que nunca aparece ao cliente"
+    },
+    "disciplina": {
+      "type": "string",
+      "pattern": "^[A-Z]{2,5}$",
+      "description": "chave da seção do documento (ELE, HID, PCI, CLI, URB, GER...); a configuração da obra dá o título e o nome"
+    },
+    "origens": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 2},
+      "description": "ids dos cartões das frentes fundidos neste (o primeiro é o principal). Rastreio interno: o gerador recusa o texto ao cliente que cite um deles"
+    },
+    "pranchas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 3},
+      "description": "folhas do projeto em que o assunto está (código e revisão)"
+    },
+    "titulo": {"type": "string", "minLength": 10},
+    "texto": {
+      "type": "object",
+      "required": ["constatacao", "onde", "por_que_importa", "entrega"],
+      "properties": {
+        "constatacao": {"type": "string", "minLength": 10},
+        "onde": {"type": "string", "minLength": 3},
+        "por_que_importa": {"type": "string", "minLength": 10},
+        "entrega": {"type": "string", "minLength": 5, "description": "o que o projetista devolve para encerrar o item"}
+      },
+      "additionalProperties": false
+    },
+    "efeito_levantamento": {
+      "type": "object",
+      "required": ["classe", "texto", "registro"],
+      "properties": {
+        "classe": {"enum": ["bloqueia", "imprecisao", "confirmacao", "sem_efeito"]},
+        "texto": {"type": "string", "minLength": 10},
+        "registro": {"type": "string", "minLength": 3, "description": "planilha e consideração ou exclusão em que a premissa está escrita (já resolvidas em número)"}
+      },
+      "additionalProperties": false
+    },
+    "prova": {
+      "type": "object",
+      "required": ["citacoes", "recortes"],
+      "properties": {
+        "citacoes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["texto", "folha"],
+            "properties": {
+              "texto": {"type": "string", "minLength": 2, "description": "trecho literal do projeto, como está na prancha"},
+              "folha": {"type": "string", "minLength": 3}
+            },
+            "additionalProperties": false
+          }
+        },
+        "recortes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["caminho", "folha", "legenda", "regiao"],
+            "properties": {
+              "caminho": {"type": "string", "minLength": 5, "description": "imagem do recorte (relativo à raiz da squad, ou absoluto)"},
+              "folha": {"type": "string", "minLength": 3},
+              "legenda": {"type": "string", "minLength": 10},
+              "largo": {"type": "boolean", "description": "ocupa a largura toda da página"},
+              "regiao": {
+                "description": "de onde o recorte saiu (scripts/motor/cartoes/recorte.py); null só no recorte herdado de obra antiga, sem a janela registrada",
+                "oneOf": [
+                  {"type": "null"},
+                  {
+                    "type": "object",
+                    "required": ["pdf", "modo", "janela"],
+                    "properties": {
+                      "pdf": {"type": "string", "minLength": 5},
+                      "pagina": {"type": "integer", "minimum": 0},
+                      "modo": {"enum": ["pt", "pt_sem_giro", "fracao", "mm", "palavra", "centro", "desenho"]},
+                      "janela": {"type": "array", "minItems": 2, "maxItems": 4, "items": {"type": ["number", "string"]}},
+                      "transformacao": {"type": "object"},
+                      "largura_px": {"type": "integer", "minimum": 1600}
+                    }
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "fontes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tipo", "documento"],
+        "properties": {
+          "tipo": {"enum": ["planta", "corte", "detalhe", "vista", "esquema", "diagrama", "isometrico", "perfil", "tabela", "legenda",
+                            "nota", "especificacao", "memorial", "lista_mestra", "lista_projetista", "certidao", "norma", "outro"]},
+          "documento": {"type": "string", "minLength": 3, "description": "folha e vista, nota ou tabela"}
+        },
+        "additionalProperties": false
+      },
+      "uniqueItems": true,
+      "description": "documentos que sustentam o cartão; na divergência, os que dizem coisas diferentes"
+    },
+    "crivo": {
+      "type": "object",
+      "required": ["escopo", "falha", "leitura", "efeito", "tipo"],
+      "properties": {
+        "escopo": {"type": "string", "pattern": "^(?i:sim)", "description": "é do nosso escopo? diga por quê"},
+        "falha": {"type": "string", "pattern": "^(?i:falha|diverg)", "description": "falha do projeto (não premissa nossa nem escolha legítima do projetista)"},
+        "leitura": {"type": "string", "minLength": 5, "description": "o que foi lido para afirmar: folha e vista"},
+        "efeito": {"type": "string", "pattern": "^(?i:material|execu[çc][ãa]o|compatibiliza)", "description": "o que muda no material, na execução ou na compatibilização"},
+        "tipo": {"enum": ["falta_no_desenho", "documento_ausente", "divergencia", "especificacao"]},
+        "prova": {"type": "string", "description": "documento ausente: a remissão no desenho e a ausência na lista mestra"}
+      },
+      "additionalProperties": false
+    },
+    "pacote": {"type": "string", "minLength": 2, "description": "chave do pacote de entrega (projetista) na configuração da obra"},
+    "decisao": {
+      "type": "object",
+      "required": ["acao", "anotacao"],
+      "properties": {
+        "acao": {"enum": ["mantem", "retira", "ajusta"]},
+        "marca": {"type": ["string", "null"], "description": "marca do operador (A07, r23, s21, p08...); obrigatória para retirar ou ajustar"},
+        "anotacao": {"type": "string", "minLength": 5, "description": "de onde veio a decisão: documento, data e a frase ou o voto do operador"}
+      },
+      "additionalProperties": false
+    },
+    "motivo": {"type": "string", "description": "retirado: por que saiu (interno)"},
+    "registro_retirada": {
+      "type": "object",
+      "required": ["tipo", "chave"],
+      "properties": {
+        "tipo": {"enum": ["consideracao", "premissa"]},
+        "chave": {"type": "string"}
+      },
+      "description": "retirado cujo motivo promete «na consideração» ou «premissa»: onde o registro está"
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"decisao": {"properties": {"acao": {"const": "retira"}}}}},
+      "then": {
+        "required": ["motivo"],
+        "properties": {"decisao": {"required": ["marca"], "properties": {"marca": {"type": "string", "minLength": 2}}}}
+      },
+      "else": {
+        "required": ["pranchas", "titulo", "texto", "efeito_levantamento", "prova", "fontes", "crivo", "pacote"],
+        "properties": {"id": {"pattern": "^AC-[A-Z]{2,5}-\\d{2}$"}}
+      }
+    },
+    {
+      "if": {"properties": {"decisao": {"properties": {"acao": {"const": "ajusta"}}}}},
+      "then": {"properties": {"decisao": {"required": ["marca"], "properties": {"marca": {"type": "string", "minLength": 2}}}}}
+    },
+    {
+      "if": {"required": ["crivo"], "properties": {"crivo": {"properties": {"tipo": {"const": "divergencia"}}}}},
+      "then": {
+        "required": ["fontes"],
+        "properties": {
+          "fontes": {
+            "minItems": 2,
+            "contains": {"properties": {"tipo": {"not": {"const": "lista_projetista"}}}},
+            "minContains": 2
+          }
+        }
+      }
+    },
+    {
+      "if": {"required": ["crivo"], "properties": {"crivo": {"properties": {"tipo": {"const": "documento_ausente"}}}}},
+      "then": {"properties": {"crivo": {"required": ["prova"], "properties": {"prova": {"minLength": 5}}}}}
+    }
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,60 @@
+# MEP Value Council — Infrastructure Map
+
+schema_version: "1.0"
+last_updated: "2026-05-06"
+
+systems:
+  state_management:
+    type: file_persistence
+    description: "Multi-project state management com persistencia em arquivo"
+    base_path: "data/projects"
+    structure:
+      project_dir: "{base_path}/{project-slug}/"
+      state_file: "state.json"
+      briefing_file: "briefing.md"
+      reengineerings_dir: "reengineerings/"
+      reports_dir: "reports/"
+    capabilities:
+      - "Multiplos projetos em paralelo"
+      - "Resume/continue por projeto"
+      - "Cada reengenharia salva incrementalmente"
+      - "Relatorio final consolidado"
+    concurrency: "Single-user (file-based, no locking)"
+
+  mcp_dependencies:
+    pdf-vision:
+      scope: "user (global, instalado via npm)"
+      usage: "Carregar e analisar PDFs de pranchas tecnicas"
+      tools_used: [load_pdf, get_current_page, go_to_page, next_page, previous_page]
+      required_for: ["tasks/analyze-discipline.md (Step 2 Opcao A)"]
+      fallback: "Opcao B (imagens) ou Opcao C (descricao textual)"
+
+  data_sources:
+    static:
+      - { id: norms-reference, path: "data/norms-reference.yaml", token_id: TK-NORMATIVE }
+      - { id: design-system, path: "data/design-system.yaml", token_id: TK-DESIGN }
+      - { id: lessons-learned, path: "data/lessons-learned.md", token_id: TK-LESSONS }
+      - { id: ev-reference-guide, path: "data/eletromibilidade/compass_artifact_wf-f169290d-90c1-4a2b-a918-d8510261d15d_text_markdown.md" }
+    dynamic:
+      - { id: project-state, path: "data/projects/{slug}/state.json", token_id: TK-STATE }
+      - { id: project-briefing, path: "data/projects/{slug}/briefing.md", token_id: TK-BRIEFING }
+      - { id: reengineering-items, path: "data/projects/{slug}/reengineerings/RE-{NNN}.md", token_id: TK-REENGINEERING }
+      - { id: final-report, path: "data/projects/{slug}/reports/final-report.html", token_id: TK-REPORT }
+
+  templates:
+    - { id: reengineering-item-tmpl, path: "templates/reengineering-item-tmpl.md", used_by: [save-reengineering, analyze-discipline] }
+    - { id: project-briefing-tmpl, path: "templates/project-briefing-tmpl.md", used_by: [briefing-project] }
+    - { id: final-report-tmpl, path: "templates/final-report-tmpl.html", used_by: [generate-report] }
+    - { id: pipeline-execution-log-tmpl, path: "templates/pipeline-execution-log-tmpl.yaml", used_by: [briefing-project, generate-report] }
+
+  external_dependencies: []
+
+  workspace_integration:
+    level: none
+    rationale: "Squad self-contained. Projetos importados via briefing."
+
+gaps: []
+
+reuse_ratio:
+  shared_infrastructure: 0
+  squad_specific: 100

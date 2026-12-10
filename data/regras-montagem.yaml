@@ -1,0 +1,92 @@
+# Origem: cad-ia/montagem/saber-montagem.yaml (sessão Mega Brain, 14/10/2026), integrado na squad. "felipe" = regra do operador como instalador.
+# Atualizado 14/10/2026 (manhã) com as respostas do operador 1.1–1.5. Marca da squad: `so_quadro_metalico: true` nos itens
+# que só entram em quadro METÁLICO (lido pelo scripts/levantamento-acessorios.py).
+# Saber de montagem: o que vai em cada ponto do 3D (a "malícia" que a planta não desenha).
+# Cada receita diz QUANDO vale (situação no modelo 3D), O QUE entra e DE ONDE veio a regra.
+# fonte:
+#   felipe     = regra dita pelo senhor (instalador), vale como gabarito de obra
+#   altoqi     = inferida da lista de materiais do AltoQi Hydros (projetista PJA, Obra A) — é como o software conta
+#   inferido   = dedução minha, A CONFIRMAR com o senhor antes de usar em orçamento
+# Formato versão 1. Acrescentar receita é livre; mudar receita com fonte felipe só com o ok dele.
+
+versao: 1
+
+hidraulica:
+  pex:
+    # bitola do PEX → rosca da base do registro de pressão
+    base_registro_pressao: {16: '1/2"', 20: '3/4"'}
+    fonte_base_registro: felipe   # 14/10/2026: "PEX de 16 é base de registro de pressão de meia; PEX de 20, de 3/4"
+
+    receitas:
+      registro_pressao:
+        situacao: "registro de pressão no meio da subida (chuveiro)"
+        itens:
+          - {peca: "base de registro de pressão {rosca}", n: 1}
+          - {peca: "conector macho PEX {bitola} x {rosca}", n: 2, porque: "um em cada ponta do registro, para dar rosca no PEX"}
+        fonte: felipe
+        varia_por_projeto: true   # 14/10: "depende, não é tão simples; existem regras universais e regras que variam conforme projeto" — ler o projeto (detalhe/lista) antes; esta receita é o padrão do instalador, não universal
+        nota_altoqi: "a lista do AltoQi conta 'Registro de pressão 20 mm' + 'Conexão fixa macho 20 mm x 1/2\"' (11 de cada para 11 chuveiros): 1 conector por registro e rosca 1/2. Diverge da regra do senhor (2 por registro, 3/4 no PEX 20)."
+
+      te:
+        situacao: "nó de grau 3 (o ramal se divide)"
+        itens: [{peca: "tê PEX {bitolas}", n: 1}]
+        fonte: altoqi    # lista: 'Tê 20 x 20 x 20 mm'
+
+      ponta_peca:
+        situacao: "ponta do ramal que sobe até a peça de utilização"
+        itens: [{peca: "joelho 90 rosca fêmea PEX {bitola} x {rosca_peca}", n: 1}]
+        rosca_peca: {tanque: '3/4"', maquina_lavar_roupa: '3/4"', padrao: '1/2"'}
+        fonte: altoqi    # lista: 42 joelhos 20x1/2 = CH+LV+VS+PIA; 18 joelhos 20x3/4 = TLR+MLR
+
+      mudanca_direcao:
+        situacao: "o tubo muda de direção sem dividir (nó de grau 2 com ângulo, ou horizontal → vertical)"
+        itens: []        # PEX curva no próprio tubo
+        porque: "PEX é flexível: a curva é feita no tubo (com curvador), sem conexão"
+        fonte: felipe    # 14/10: "normalmente sim; em raros casos usamos conexões 90° para fazer as curvas" (antes: inferido)
+        excecao: "conexão 90° PEX só quando o projeto desenhar/listar a conexão"
+
+  pvc_soldavel:
+    receitas:
+      registro_gaveta:
+        situacao: "registro de gaveta no ramal de PVC"
+        itens: [{peca: "adaptador soldável curto c/ bolsa-rosca {bitola} x {rosca}", n: 2, porque: "um em cada ponta do registro"}]
+        fonte: altoqi    # 36 adaptadores = 2 x 18 registros; mesma lógica do senhor (uma conexão em cada ponta)
+      mudanca_direcao:
+        situacao: "o tubo de PVC muda de direção"
+        itens: [{peca: "joelho 90 soldável {bitola}", n: 1}]
+        fonte: inferido
+
+eletrica:
+  receitas:
+    chegada_quadro_pelo_teto:
+      situacao: "eletroduto que corre no teto e chega ao quadro (na planta é uma linha reta terminando no quadro)"
+      itens:
+        - {peca: "curva 90 do eletroduto OU condulete", n: 1, porque: "o eletroduto desce do teto até o quadro"}
+        - {peca: "bucha", n: 1, so_quadro_metalico: true}
+        - {peca: "arruela", n: 1, so_quadro_metalico: true}
+        - {peca: "unidut cônico", n: 1, porque: "para entrar dentro do quadro", so_quadro_metalico: true}
+      fonte: felipe     # 14/10/2026
+      vale_para: "eletroduto metálico ou de PVC rígido chegando a quadro METÁLICO; bucha + arruela + unidut são o conjunto completo, entram juntos"
+      nao_vale_para: "QD-Tipo (quadro do apartamento): não leva o conjunto"   # resposta do senhor, 14/10
+      vale_tambem_para_piso: true   # 14/10, resposta 1.3: eletroduto que SOBE do piso para entrar no quadro leva o mesmo conjunto ("sim, mesma coisa")
+
+  eletrocalha:
+    receitas:
+      chegada_quadro_no_piso:
+        situacao: >-
+          eletrocalha que corre alta (teto/forro) e chega a um quadro ou rack apoiado no piso (comum em automação).
+          Na planta é um trecho reto terminando no quadro; no 3D tem descida.
+        itens:
+          - {peca: "curva vertical externa de eletrocalha {largura} (45 ou 90 graus)", n: 1, porque: "vira da horizontal para a descida"}
+          - {peca: "eletrocalha {largura} (trecho vertical)", metros: "cota da eletrocalha - topo do quadro/rack", porque: "a descida não aparece na planta"}
+        depende_de: "altura do quadro (no piso x na parede) e cota da eletrocalha; sem essas duas, marcar e perguntar"
+        fonte: felipe     # 14/10/2026: "vai ter uma descida vertical da eletrocalha até esse rack e uma curva vertical externa, normalmente de 45 ou 90"
+        varia_por_projeto: true   # 14/10: 45 x 90 e peças extras "dependem do projeto" — ler o detalhe/corte; sem fonte, marcar e perguntar
+
+# Regra geral de abstração (o que a squad tem de fazer em TODA ponta da planta, não só no banheiro):
+# 1. A planta é 2D. Toda linha que termina num quadro, rack, shaft, peça ou caixa liga DUAS alturas.
+# 2. Antes de contar, perguntar a altura das duas pontas (modelo do edifício, tabela de alturas, nota, corte, detalhe).
+# 3. Se as alturas diferem: existe um trecho vertical (metros) e uma mudança de direção vertical (peça). A peça vem
+#    das receitas acima pelo sistema e material; o metro vem da diferença de cotas.
+# 4. Sem fonte para a altura: marcar como INFERIDO, usar a regra do instalador se houver, e listar a pergunta.
+#    Nunca deixar a ponta "reta" calada (é o erro que conta o trecho e esquece a descida e a curva).

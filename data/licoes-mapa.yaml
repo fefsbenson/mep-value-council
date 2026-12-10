@@ -1,0 +1,78 @@
+# Mapa das lições: categoria → fases e disciplinas (Onda 1, item 1.3 do PLANO-SQUAD-10X, 30/11/2026).
+# Lido por scripts/licoes.py (pacote --fase … --disciplina …). Classificação por leitura do título e das regras de cada
+# categoria, não por palavra-chave. linha_inicio = linha do cabeçalho "## Categoria N" em data/lessons-learned.md.
+# Ao escrever categoria nova: acrescentar a entrada aqui e rodar `python scripts/licoes.py indice`.
+#
+# fases: abertura, levantamento, integracao, preco, eap, analise, reengenharia, entrega, revisao, projeto-eletrico, quadro,
+#        provisoria, laudo, proposta, operacao  (relatório/PDF → entrega; operação de agentes → operacao)
+# disciplinas: eletrica (inclui cabos), telecom, spda, luminotecnico, hidraulica, esgoto (sanitário/drenagem), incendio (PCI,
+#              sprinkler), gas, climatizacao, fotovoltaico, urbana (viário), geral
+
+categorias:
+  1: {titulo: "Leitura visual de pranchas", obra: "Obra L", data: "2026-04-07", linha_inicio: 149, fases: [levantamento, analise, reengenharia], disciplinas: [geral, eletrica]}
+  2: {titulo: "Cálculo e sanidade dimensional", obra: "Obra L", data: "2026-04-07", linha_inicio: 194, fases: [levantamento, preco, reengenharia], disciplinas: [geral, eletrica]}
+  3: {titulo: "Premissa e contexto", obra: "Obra L", data: "2026-04-07", linha_inicio: 256, fases: [abertura, preco, reengenharia], disciplinas: [geral]}
+  4: {titulo: "Comunicação e postura", obra: "Obra L", data: "2026-04-07", linha_inicio: 311, fases: [operacao, reengenharia], disciplinas: [geral]}
+  5: {titulo: "Estrutura de análise (material × MO, card de RE)", obra: "Obra L", data: "2026-04-07", linha_inicio: 358, fases: [reengenharia, entrega], disciplinas: [geral]}
+  6: {titulo: "Linguagem e postura de relatório", obra: "Condomínio Exemplo (eletromobilidade); R6.11 Obra T", data: "", linha_inicio: 689, fases: [laudo, entrega, analise], disciplinas: [geral, eletrica]}
+  7: {titulo: "Cálculo técnico de eletromobilidade", obra: "Condomínio Exemplo", data: "", linha_inicio: 803, fases: [laudo], disciplinas: [eletrica]}
+  8: {titulo: "Gestão de contexto na análise de PDFs", obra: "Obra M", data: "2026-05-06", linha_inicio: 3241, fases: [operacao, levantamento, reengenharia], disciplinas: [geral]}
+  9: {titulo: "Laudo com registro fotográfico (estanqueidade de gás)", obra: "Obra I Campus Obra I", data: "2026-06-02", linha_inicio: 3198, fases: [laudo, entrega], disciplinas: [gas]}
+  10: {titulo: "Fragilidade de reengenharias (estado presumido, valor inflado)", obra: "Obra M", data: "2026-06-10", linha_inicio: 3298, fases: [reengenharia], disciplinas: [geral]}
+  11: {titulo: "Conceitos elétricos fundamentais (polos × corrente × carga)", obra: "Obra T", data: "2026-06-18", linha_inicio: 3168, fases: [analise, reengenharia, projeto-eletrico], disciplinas: [eletrica]}
+  12: {titulo: "Eletromobilidade (energia → demanda, multi-UC, tom de laudo)", obra: "Obra H", data: "2026-06-21", linha_inicio: 851, fases: [laudo, entrega], disciplinas: [eletrica]}
+  13: {titulo: "Geração de PDF pela skill, sem improviso", obra: "Obra H R01", data: "2026-07-02", linha_inicio: 2963, fases: [entrega, laudo], disciplinas: [geral]}
+  14: {titulo: "Laudo de continuidade de SPDA", obra: "Obra I Campus Obra I", data: "2026-07-05", linha_inicio: 3087, fases: [laudo, entrega], disciplinas: [spda]}
+  15: {titulo: "Precificação de levantamento por matriz de complexidade", obra: "Construtora I Obra P1 + Obra P2", data: "2026-07-24", linha_inicio: 977, fases: [proposta], disciplinas: [geral]}
+  16: {titulo: "Escopo do pedido e inferência não autorizada", obra: "Obra S", data: "2026-07-30", linha_inicio: 1094, fases: [operacao], disciplinas: [geral]}
+  17: {titulo: "Orçamento de execução de obra e planilha do operador", obra: "Obra E / NOAH", data: "2026-08-02", linha_inicio: 1198, fases: [proposta, integracao], disciplinas: [geral]}
+  18: {titulo: "Texto truncado e margem nos componentes do motor de PDF", obra: "Obra N", data: "2026-08-24", linha_inicio: 1316, fases: [entrega], disciplinas: [geral]}
+  19: {titulo: "Rateio de infraestrutura comum entre beneficiários", obra: "Obra N", data: "2026-08-31", linha_inicio: 3427, fases: [proposta], disciplinas: [eletrica]}
+  20: {titulo: "Documento agnóstico (mérito de custo × responsabilidade)", obra: "Obra N", data: "2026-08-31", linha_inicio: 3493, fases: [proposta, entrega], disciplinas: [geral]}
+  21: {titulo: "Planilha construída pelo conselho", obra: "Obra N", data: "2026-08-31", linha_inicio: 3560, fases: [proposta, integracao], disciplinas: [geral]}
+  22: {titulo: "Análise de reengenharias — método Obra A", obra: "Construtora V Obra A (Construtora C)", data: "2026-10-05", linha_inicio: 1557, fases: [reengenharia, analise, entrega, operacao], disciplinas: [geral]}
+  23: {titulo: "Leitura de DWG", obra: "", data: "2026-10-09", linha_inicio: 1643, fases: [abertura, levantamento], disciplinas: [geral]}
+  24: {titulo: "Levantamento de kit polvo", obra: "Construtora V Obra A (Construtora C)", data: "2026-10-12", linha_inicio: 1695, fases: [levantamento, integracao], disciplinas: [eletrica]}
+  25: {titulo: "Motor de revisão de levantamento", obra: "Obra T (Construtora I)", data: "2026-10-12", linha_inicio: 1720, fases: [revisao, integracao], disciplinas: [geral]}
+  26: {titulo: "Precificação de quadros elétricos", obra: "Obra T", data: "2026-10-12", linha_inicio: 1775, fases: [quadro, preco], disciplinas: [eletrica]}
+  27: {titulo: "Levantamento de cabos por circuito (e motor de leitura de PDF/DWG, viário, drenagem,\
+  \ gás)", obra: "Obra T e obras seguintes", data: "2026-10-12", linha_inicio: 1810, fases: [abertura, levantamento, integracao, operacao], disciplinas: [eletrica, urbana, esgoto, hidraulica, gas]}
+  28: {titulo: "Projeto de quadro para o fabricante", obra: "Obra N", data: "2026-10-14", linha_inicio: 2242, fases: [quadro, entrega], disciplinas: [eletrica]}
+  29: {titulo: "Complemento depois da entrega e pendências ao projetista", obra: "Obra S (Construtora C)", data: "2026-10-15", linha_inicio: 2296, fases: [revisao, eap, analise, entrega], disciplinas: [esgoto]}
+  30: {titulo: "Perdas de material na EAP", obra: "Obra S (Construtora C)", data: "2026-10-16", linha_inicio: 2340, fases: [eap], disciplinas: [geral]}
+  31: {titulo: "Levantamento elétrico completo com frentes e conferente", obra: "Obra M (Vekso)", data: "2026-10-18", linha_inicio: 2375, fases: [abertura, levantamento, integracao, preco, eap, operacao], disciplinas: [eletrica, luminotecnico]}
+  32: {titulo: "Conexões de água fria pela lógica de compra", obra: "Construtora V Obra A", data: "2026-10-18", linha_inicio: 2515, fases: [levantamento], disciplinas: [hidraulica]}
+  33: {titulo: "Levantamento de projeto Revit, 10 disciplinas, conferente às cegas", obra: "Obra V", data: "2026-10-19", linha_inicio: 2553, fases: [abertura, levantamento, integracao, operacao], disciplinas: [geral, eletrica, hidraulica, esgoto]}
+  34: {titulo: "Disciplina nova por pesquisa (base de HVAC)", obra: "", data: "2026-10-20", linha_inicio: 2603, fases: [abertura, preco, operacao], disciplinas: [climatizacao]}
+  35: {titulo: "Pacote de cotação de climatização e estudo ao cliente", obra: "Obra G", data: "2026-10-21", linha_inicio: 2638, fases: [proposta, entrega], disciplinas: [climatizacao]}
+  36: {titulo: "Precificação, dashboards e EAP multitorre no padrão Construtora C", obra: "Construtora V Obra A", data: "2026-10-24", linha_inicio: 2739, fases: [integracao, preco, eap, analise, entrega], disciplinas: [geral]}
+  37: {titulo: "Síntese do Obra A para o próximo levantamento", obra: "Construtora V Obra A", data: "2026-10-24", linha_inicio: 2812, fases: [levantamento, analise, revisao, entrega, operacao], disciplinas: [geral]}
+  38: {titulo: "Relatório final a partir da validação", obra: "Obra V (Construtora C)", data: "2026-10-27", linha_inicio: 3620, fases: [reengenharia, analise, entrega], disciplinas: [geral, eletrica]}
+  39: {titulo: "Quantitativos em planilha Construtora I a partir de DWG (gás)", obra: "Obra F Jardins", data: "", linha_inicio: 3685, fases: [levantamento, integracao], disciplinas: [gas]}
+  40: {titulo: "Revisão R+1 com projeto reemitido, precificação e conferência externa", obra: "Obra V R01", data: "2026-10-30", linha_inicio: 3706, fases: [revisao, integracao, preco, eap], disciplinas: [geral, eletrica]}
+  41: {titulo: "Documento único de pendências e checklist", obra: "Obra V", data: "2026-10-31", linha_inicio: 3742, fases: [analise, entrega], disciplinas: [geral]}
+  42: {titulo: "Validação com o operador e qualidade do que vai ao cliente", obra: "Obra V R01", data: "2026-10-31", linha_inicio: 3775, fases: [levantamento, eap, analise, entrega, operacao], disciplinas: [geral, eletrica, hidraulica]}
+  43: {titulo: "Projeto elétrico autoral de reforma, F1 a F8 com portões", obra: "Apto 2703 (Obra G)", data: "2026-11-04", linha_inicio: 3866, fases: [projeto-eletrico], disciplinas: [eletrica, luminotecnico]}
+  44: {titulo: "Coerência de preço da lista entregue e guarda de índices", obra: "Obra S R05→R06 e Obra D R00", data: "2026-11-03", linha_inicio: 4090, fases: [levantamento, preco, eap, entrega], disciplinas: [geral]}
+  45: {titulo: "Caixas por tipo de parede pelas camadas do PDF", obra: "Obra F Jardins (casas)", data: "2026-11-06", linha_inicio: 4269, fases: [levantamento], disciplinas: [eletrica]}
+  46: {titulo: "Validação das reengenharias pelo operador", obra: "Obra D", data: "2026-11-10", linha_inicio: 4299, fases: [reengenharia, eap, revisao], disciplinas: [geral, climatizacao, hidraulica, esgoto]}
+  47: {titulo: "Revisão de projeto elétrico por exigência de fornecedor, com aditivo", obra: "Apto 2703 (adega climatizada)", data: "2026-11-10", linha_inicio: 4352, fases: [projeto-eletrico, proposta], disciplinas: [eletrica]}
+  48: {titulo: "Proposta de comissionamento e Padrão Visual v2", obra: "Obra L2", data: "2026-11-10", linha_inicio: 4388, fases: [proposta, entrega], disciplinas: [geral]}
+  49: {titulo: "Correções do operador no relatório de reengenharias", obra: "Obra D", data: "2026-11-11", linha_inicio: 4442, fases: [reengenharia, analise, entrega], disciplinas: [geral]}
+  50: {titulo: "Planilhas alteradas pelo operador e EAP R03", obra: "Obra D", data: "2026-11-11", linha_inicio: 4497, fases: [integracao, eap, revisao, entrega], disciplinas: [geral]}
+  51: {titulo: "Retrofit de quadro com fabricante terceiro", obra: "Obra N", data: "2026-11", linha_inicio: 4537, fases: [quadro, proposta, entrega], disciplinas: [eletrica]}
+  52: {titulo: "Proposta emitida pela Empresa P no Padrão Visual v2", obra: "Obra L2", data: "2026-11-13", linha_inicio: 4589, fases: [proposta, entrega], disciplinas: [geral]}
+  53: {titulo: "Revisão R+1 de levantamento gerado pela squad", obra: "Construtora V Obra A", data: "2026-11-13", linha_inicio: 4611, fases: [revisao, integracao, eap], disciplinas: [geral, eletrica]}
+  54: {titulo: "Nome padronizado das planilhas entregues", obra: "Construtora V Obra A R+1", data: "2026-11-14", linha_inicio: 4640, fases: [entrega], disciplinas: [geral]}
+  55: {titulo: "Fechamento e entrega da R+1 (coerência entre documentos e e-mail)", obra: "Construtora V Obra A", data: "2026-11-14", linha_inicio: 4672, fases: [revisao, analise, entrega], disciplinas: [geral]}
+  56: {titulo: "Multidisciplinar com Projeto Legal, equalização e muitas frentes", obra: "Obra U (Construtora C)", data: "2026-11-16", linha_inicio: 4721, fases: [abertura, levantamento, integracao, analise, reengenharia, operacao], disciplinas: [geral, eletrica, incendio, gas, hidraulica]}
+  57: {titulo: "Cinco disciplinas com análise crítica e reengenharias em um dia", obra: "Obra P2 (Construtora I/Construtora Z2)", data: "2026-11-17", linha_inicio: 4799, fases: [abertura, levantamento, integracao, analise, reengenharia, entrega, operacao], disciplinas: [geral, eletrica, hidraulica, climatizacao]}
+  58: {titulo: "Revisão do operador na análise crítica e no relatório de reengenharias", obra: "Obra U (Construtora C)", data: "2026-11-26", linha_inicio: 4861, fases: [analise, reengenharia], disciplinas: [geral, eletrica, hidraulica]}
+  59: {titulo: "Trava confere consistência, não verdade", obra: "Obra P2 (Construtora I/Construtora Z2)", data: "2026-11-26", linha_inicio: 4935, fases: [levantamento, integracao, preco, analise, entrega, operacao], disciplinas: [geral]}
+  60: {titulo: "Projeto da instalação provisória de canteiro", obra: "Obra U (Construtora C)", data: "2026-11-28", linha_inicio: 5045, fases: [provisoria, projeto-eletrico, entrega], disciplinas: [eletrica]}
+  61: {titulo: "O processo por trás dos erros do Obra P2", obra: "Obra P2 (Construtora I/Construtora Z2)", data: "2026-11-17", linha_inicio: 5215, fases: [operacao, preco, analise, entrega], disciplinas: [geral]}
+  62: {titulo: "Proposta de projeto autoral de casa, preço pelo custo medido e assinatura única", obra: "Casa da Cliente F", data: "2026-12-01", linha_inicio: 5319, fases: [proposta], disciplinas: [geral]}
+  63: {titulo: "EAP entregue revista para a estrutura de locais do cliente e perguntas do orçamento", obra: "Obra U (Construtora C)", data: "2026-12-02", linha_inicio: 5402, fases: [eap, revisao, entrega], disciplinas: [geral, eletrica]}
+  64: {titulo: "Reengenharia que muda rota ou montagem, explicada em 3D, em corte e sobre a arquitetura", obra: "Residencial Obra D (Construtora C)", data: "2026-12-04", linha_inicio: 5491, fases: [reengenharia, entrega, analise], disciplinas: [geral, eletrica, telecom]}
+  65: {titulo: "Cadastro do cliente e conferência de mercado antes de fechar a EAP; resposta do operador pela página", obra: "Residencial Obra D e Obra U (Construtora C)", data: "2026-12-07", linha_inicio: 5578, fases: [eap, levantamento, revisao, entrega, analise], disciplinas: [geral, eletrica, hidraulica, esgoto, gas]}
+  66: {titulo: "ITs 2026 do Corpo de Bombeiros de SP como base da squad (incêndio, SAVE, GMG, gás, fumaça)", obra: "todas as obras em SP", data: "2026-12-09", linha_inicio: 5693, fases: [projeto-eletrico, levantamento, analise, reengenharia, revisao, entrega], disciplinas: [incendio, eletrica, gas, climatizacao, hidraulica, geral]}

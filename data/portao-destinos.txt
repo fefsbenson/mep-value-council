@@ -1,0 +1,3 @@
+# Trechos de caminho que identificam uma pasta de entrega ao cliente (hook-portao-entrega.py)
+Obras Ganhas - Em andamento
+Levantamento Final

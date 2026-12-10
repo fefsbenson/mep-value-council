@@ -1,0 +1,50 @@
+# Altura de tomada/interruptor por USO do cômodo — tabela para a conferência "altura do nó × uso do cômodo"
+# (scripts/levantamento-comodos.py --alturas data/alturas-por-uso.yaml --projetista <bloco>).
+#
+# NÃO É PADRÃO DA SQUAD. Cada bloco vem de uma fonte escrita (tabela do projetista) e é o OPERADOR quem valida.
+# Valor vazio (null) = não há fonte; o operador decide. Nada aqui foi inventado: o que não está na tabela do projetista
+# fica em `nao_tabelado`, com a origem.
+#
+# Formato de um bloco:
+#   fonte: de onde saiu cada valor
+#   status: a_validar_pelo_operador | validado (data, por quem)
+#   usos: {USO: {comodo: regex sobre o nome do cômodo SEM acento e em maiúsculas, tomada: [alturas aceitas],
+#                interruptor: [alturas aceitas]}}
+#   padrao: alturas aceitas fora dos usos listados
+# A conferência só AVISA: altura lida fora da lista do uso = "conferir (aviso, não erro)" (R27.16).
+
+generico:
+  fonte: null
+  status: a_decidir_pelo_operador
+  usos:
+    BANHO: {comodo: "BANH|LAVABO|\\bWC\\b|SANIT", tomada: null, interruptor: null}
+    COZINHA: {comodo: "COZINHA|COPA|GOURMET", tomada: null, interruptor: null}
+    A.S: {comodo: "^A\\.?S\\b|SERVICO|LAVANDERIA", tomada: null, interruptor: null}
+  padrao: {tomada: null, interruptor: null}
+
+projetistas:
+  hpf:   # Obra T (HPF), pranchas de apartamento 011–017
+    fonte: >-
+      GDL-ELE-EX-011 R02, tabela "POSICIONAMENTO DOS INTERRUPTORES E TOMADAS", transcrita em
+      data/projects/obra-t/building.yaml (alturas_tabela_apartamento) e citada no cabeçalho do legenda-hpf.yaml
+    status: a_validar_pelo_operador
+    usos:
+      BANHO:
+        comodo: "BANH|LAVABO|\\bWC\\b|SANIT"
+        tomada: [1.05, 2.25]          # tomada_banheiro 1,05 · chuveiro 2,25
+        interruptor: [1.05]
+      COZINHA:
+        comodo: "COZINHA|COPA|GOURMET"
+        tomada: [1.15, 0.65, 1.17, 2.25, 0.35]   # uso geral alta 1,15 · cooktop/forno 0,65 · geladeira 1,17 · depurador 2,25 · MLL 0,35
+        interruptor: [1.05]
+      A.S:
+        comodo: "^A\\.?S\\b|SERVICO|LAVANDERIA"
+        tomada: [1.15]                # tomada_cozinha_servico_uso_geral_alta
+        interruptor: [1.05]
+    padrao:
+      tomada: [0.25, 1.45, 1.85]      # uso geral 0,25 · TV média 1,45 · alta TV/FMO 1,85
+      interruptor: [1.05]
+    nao_tabelado:                     # adotado pelo agente na R01 (building.yaml), NÃO está na tabela — operador decide
+      MLS: "1,15 adotado (mesma caixa da tomada (3))"
+      AC_terraco: "0,30 adotado"
+      forro_banho: "2,40 adotado"

@@ -1,0 +1,19 @@
+# PJA (Obra A) — legenda "Fiação do circuito": neutro = tique com bandeira; fases = tique inteiro;
+# terra = T verde (só de um lado); retorno = meio tique; campainha = meio tique com bolinha.
+convencao_tracinhos:
+  inteiro: F
+  inteiro+bandeira: N
+  meio+T: T
+  inteiro+T: T
+  meio: R
+  meio+ponto: R
+parametros_sobre:
+  cores_extra: [[0, 0.58, 0.15]]
+  toque_pt: 2.5
+  descartar_meio_sem_comando: true   # AltoQi: retorno sempre tem letra; meio tique sem letra com nº = vizinho
+  margem_ponta_pt: 0      # era 9 (cruz da luminária); o grafo agora termina o trecho na BORDA do círculo, e os 9 pt
+                          # cortavam tiques reais encostados nele (Obra A tipo A, R267: par "5 ‖ 2.5" perdido) — R27.23
+  base_qualquer_largura: true
+  tiques_minimo: 1
+  cores_eletroduto: [[1, 0.5, 0], [0.87, 0, 0], [0, 0.5, 1], [0, 0.58, 0.15], [0.87, 0.87, 0], [0.46, 0.46, 0.46]]   # legenda de condutos (0,72 pt): chamada sobre eletroduto que o C2 descartou fica sem aresta
+  inteiro_pelo_comprimento: 0.8   # tique de 11 pt ao lado do eletroduto CURVO = inteiro deslocado (meio tique real ≈ 6 pt); 008 chuveiro

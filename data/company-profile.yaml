@@ -1,0 +1,23 @@
+# Tecnnika Sistemas Prediais — Perfil da Empresa
+# Usado por agentes do squad para preencher propostas, relatorios e documentos tecnicos.
+# Atualizar conforme necessario.
+
+company:
+  name: "Tecnnika Sistemas Prediais"
+  contact_email: "contato@exemplo.com.br"
+
+team:
+  - name: "Responsável Técnico (exemplo)"
+    role: "Responsavel Tecnico"
+    crea: "CREA-SP 5070833518"
+    primary: true
+  - name: "Sócio da Empresa R"
+    role: "Socio Diretor"
+    crea: "CREA-SP 0601710665"
+
+brand:
+  logos:
+    horizontal_white: "data/brand/Tecnnika Logo Horizontal Branco.png"
+    horizontal_color: "data/brand/Tecnnika Logo Horizontal Cor .png"
+    horizontal_black: "data/brand/Tecnnika Logo Horizontal Preto.png"
+  design_system: "data/design-system.yaml"

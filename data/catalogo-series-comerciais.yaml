@@ -1,0 +1,158 @@
+# Séries comerciais conferidas no fabricante — base da conferência de cadastro e mercado (tasks/montar-eap.md, R65.6).
+# Uma peça cuja família está aqui e cuja medida NÃO está na série «não existe no mercado» até prova em contrário.
+# Cada família traz a fonte e a data da consulta. Família nova entra só com fonte (catálogo ou site do fabricante).
+# Lido por scripts/conferir-cadastro.py (a família de cada linha sai da categoria e das palavras da descrição, no script).
+
+familias:
+  - chave: esgoto_sn
+    nome: Tubo e conexão PVC esgoto série normal
+    diametros_mm: [40, 50, 75, 100, 150, 200]
+    fonte: "Tigre, linha Esgoto Série Normal (NBR 5688): DN 40, 50, 75, 100, 150 e 200 — aecweb.com.br/produto/linha-tigre-infrafort/84591; Wavin, ficha técnica Esgoto SN (mediahub.wavin.com/m/7995c83fae479437/original/FT-Esgoto-SN.pdf)"
+    consultado: 2026-12-07
+  - chave: esgoto_sr
+    nome: Tubo e conexão PVC esgoto série reforçada
+    diametros_mm: [40, 50, 75, 100, 150]
+    fonte: "Tigre, linha Esgoto Série Reforçada: DN 40, 50, 75, 100 e 150 (sem DN 200) — aecweb.com.br/produto/conexoes-de-pvc-esgoto-serie-reforcada-tigre/55653; Wavin FT Linha Esgoto SR (mediahub.wavin.com/m/1eb846476e17e767/original/FT-Linha-Esgoto-SR.pdf)"
+    consultado: 2026-12-07
+  - chave: soldavel
+    nome: Tubo e conexão PVC soldável (água fria, marrom)
+    diametros_mm: [20, 25, 32, 40, 50, 60, 75, 85, 110]
+    fonte: "Tigre, linha Soldável água fria (NBR 5648): 20, 25, 32, 40, 50, 60, 75, 85 e 110 mm — aecweb.com.br/produto/linha-soldavel-tigre/35458; telhanorte.com.br/tubo-soldavel-6-00m-20mm-tigre-101168/p"
+    consultado: 2026-12-07
+  - chave: cpvc
+    nome: Tubo e conexão CPVC (água quente, Aquatherm)
+    diametros_mm: [15, 22, 28, 35, 42, 54, 73, 89, 114]
+    fonte: "Tigre, tabela da Bucha de Redução Aquatherm (diâmetros da linha) — tigre.com.br/bucha-de-reducao-aquathermr"
+    consultado: 2026-12-07
+
+# Peças que existiram e saíram de linha: na EAP viram o substituto indicado (com a fonte).
+descontinuadas:
+  - peca: Bucha de redução CPVC Aquatherm 73 x 35
+    reconhece: '(?i)bucha.*(cpvc|aquatherm).*73\s?[x×]\s?35'
+    codigo_fabricante: "Tigre 22850270 — Descontinuado = Sim"
+    substituto: "bucha 73 x 54 (Tigre 37424668) + bucha 54 x 35 (Tigre 22850385), as duas em linha"
+    fonte: "tigre.com.br/bucha-de-reducao-aquathermr (coluna Descontinuado)"
+    consultado: 2026-12-07
+  - peca: Bucha de redução CPVC Aquatherm 73 x 22
+    reconhece: '(?i)bucha.*(cpvc|aquatherm).*73\s?[x×]\s?22'
+    codigo_fabricante: "Tigre 22850261 — Descontinuado = Sim"
+    substituto: "bucha 73 x 54 + 54 x 35 + 35 x 22 (Tigre 37424668, 22850385, 22850229)"
+    fonte: "tigre.com.br/bucha-de-reducao-aquathermr"
+    consultado: 2026-12-07
+  - peca: Bucha de redução CPVC Aquatherm 35 x 15
+    reconhece: '(?i)bucha.*(cpvc|aquatherm).*35\s?[x×]\s?15'
+    codigo_fabricante: "Tigre 22850210 — Descontinuado = Sim"
+    substituto: "bucha 35 x 22 + 22 x 15 (Tigre 22850229, 22850300)"
+    fonte: "tigre.com.br/bucha-de-reducao-aquathermr"
+    consultado: 2026-12-07
+  - peca: Bucha de redução CPVC Aquatherm 28 x 15
+    reconhece: '(?i)bucha.*(cpvc|aquatherm).*28\s?[x×]\s?15'
+    codigo_fabricante: "Tigre 22850202 — Descontinuado = Sim"
+    substituto: "bucha 28 x 22 + 22 x 15 (Tigre 22850350, 22850300)"
+    fonte: "tigre.com.br/bucha-de-reducao-aquathermr"
+    consultado: 2026-12-07
+
+# Combinações que não existem (derivação fora do que o fabricante faz). A peça certa vem ao lado.
+  - peca: Adaptador soldável com flanges livres para caixa d'água 60 × 2" (curto e longo) — Tigre
+    reconhece: '(?i)flange[s]? livre.*60\s?mm?\s?[x×]\s?2"'
+    codigo_fabricante: "Tigre 22028022 e 22048023 — Descontinuado = Sim"
+    substituto: "adaptador soldável com flange e anel (fixo) 60 × 2\" (Tigre; Amanco PL ADAPT CX DAGUA SOLD DN60X2) ou flange livre 75 × 2.1/2\" com bucha"
+    fonte: "tigre.com.br/adaptador-soldavel-com-flanges-livres-para-caixa-dagua e .../adaptador-soldavel-longo-com-flanges-livres-para-caixa-dagua; Construtora V Obra A EAP R01, Construtora C"
+    consultado: 2026-12-08
+
+combinacoes_inexistentes:
+  - peca: Junção ou tê de esgoto com derivação de 40 em tubo de 75 ou maior
+    reconhece: '(?i)(jun[çc][ãa]o|t[êe]e?\b).*(75|100|150|200)\s?[x×]\s?40(?!\d)'
+    substituto: "junção/tê com derivação de 50 + bucha de redução longa 50 x 40"
+    fonte: "nenhuma junção ou tê de esgoto x 40 nas linhas Série Normal e Série Reforçada da Tigre (aecweb.com.br/produto/linha-esgoto-serie-normal-tigre/12826); Obra D EAP R03, Construtora C 07/12/2026"
+    consultado: 2026-12-07
+  - peca: Junção ou tê de esgoto com derivação de 25 ou 32
+    reconhece: '(?i)(jun[çc][ãa]o|t[êe]e?\b).*\d+\s?[x×]\s?(25|32)(?!\d)'
+    substituto: "a derivação de dreno (25/32 soldável) entra por junção x 50 + bucha 50 x 40 + adaptador/bucha soldável para o dreno"
+    fonte: "séries comerciais acima (esgoto começa em DN 40)"
+    consultado: 2026-12-07
+
+# Medidas que não existem no catálogo, de qualquer família (não só esgoto): a peça de linha vem ao lado. Vieram da busca de
+# mercado refeita no Obra U (R65.12, DO-139); cada uma com a fonte. Lido por scripts/conferir-cadastro.py como K4.
+  - peca: Redução excêntrica de esgoto série reforçada 100 × 50
+    reconhece: '(?i)redu[çc][ãa]o.*(s[ée]rie refor|\bsr\b).*100\s?[x×]\s?50(?!\d)'
+    substituto: "redução SR 100 × 75 + redução SR 75 × 50 (Tigre 26752205 e 26752183); ou a 100 × 50 de série normal, se a obra aceitar no trecho"
+    fonte: "Tigre, Wavin e Krona sem redução 100 × 50 na série reforçada (frente A1, Construtora V Obra A EAP R01, Construtora C)"
+    consultado: 2026-12-08
+
+medidas_inexistentes:
+  - peca: Eletroduto de PVC corrugado acima de 1" (1.1/4", 1.1/2", 2")
+    reconhece: '(?i)^(?!.*(pead|kana))(?=.*corrugado)(?=.*(\bpvc\b|laranja|amarel)).*(ø|Ø)\s?(1[ .]?1/4|1[ .]?1/2|2|2[ .]?1/2|3)"'
+    substituto: "eletroduto corrugado de PEAD (tipo Kanalex) ou rígido de PVC roscável na mesma bitola"
+    fonte: "Tigre, Amanco, Krona, Apoloplast e Adtex: corrugado de PVC só até 32 mm (1\") — busca de 08/12/2026, obra-u/reports/revisao-cadastro-mercado/busca-mercado-0812.json"
+    consultado: 2026-12-08
+  - peca: Caixa de passagem de alumínio com 15 cm de profundidade (15×15×15, 20×20×15)
+    reconhece: '(?i)caixa.*alum[íi]nio.*\b(15|20)\s?x\s?(15|20)\s?x\s?15\b'
+    substituto: "caixa de alumínio 15×15×10 ou 20×20×10 cm (Tramontina 56123002/56123003, Elecon CP-1515/CP-2020)"
+    fonte: "telhanorte.com.br (Tramontina 15×15 e 20×20, altura 10 cm); aecweb.com.br/produto/caixas-de-passagem/138763 — busca de 08/12/2026"
+    consultado: 2026-12-08
+  - peca: Barra chata de cobre de 25 mm²
+    reconhece: '(?i)barra chata de cobre\s+25\s?mm'
+    substituto: "barra chata de cobre 1/2\" × 1/8\" (40 mm², Termotécnica TEL-783), a menor de catálogo"
+    fonte: "tel.com.br/product/barra-chata-em-cobre — busca de 08/12/2026"
+    consultado: 2026-12-08
+  - peca: Fusível HH de 32 A
+    reconhece: '(?i)fus[íi]vel\s+hh.*\b32\s?A\b'
+    substituto: "fusível HH 31,5 A, classe 17,5 kV para rede de 13,8 kV (IEC 60282-1; vendido como «32», ex. Mersen 45DB175V32PT)"
+    fonte: "mersen.com (item L1006122, 45DB175V32PT: 17,5 kV / 31,5 A) — busca de 08/12/2026"
+    consultado: 2026-12-08
+  - peca: Válvula UGV-1 3/4" × 3/8"
+    reconhece: '(?i)ugv-?1.*3/4"?\s?[x×]\s?3/8'
+    substituto: "UGV-1 3/4\" NPT × 5/8\" UNC (rosca P-13), ex. Henval LT-01.D.1"
+    fonte: "sougas.com.br (válvula UGV1 3/4\" NPT × 5/8\" UNC); henval.com.br — busca de 08/12/2026"
+    consultado: 2026-12-08
+  - peca: Conector de gás para tubo multicamada com rosca NPT
+    reconhece: '(?i)multicamada.*\bNPT\b'
+    substituto: "conector de transição macho para gás multicamada com rosca BSP (Amanco 97612/98547; Emmeti)"
+    fonte: "Amanco e Emmeti: conector multicamada para gás só com rosca BSP — busca de 08/12/2026"
+    consultado: 2026-12-08
+  - peca: Registro de fecho rápido «Jack Wall» de 3/4"
+    reconhece: '(?i)jack\s?wal+.*3/4'
+    substituto: "registro de fecho rápido de latão 3/4\" (esfera, 1/4 de volta); a Jackwal só fabrica até 1/2\""
+    fonte: "busca de 08/12/2026 (busca-mercado-0812.json, item 392)"
+    consultado: 2026-12-08
+  - peca: Regulador de pressão Aliança 76506/5
+    reconhece: '(?i)alian[çc]a.*76506'
+    substituto: "Aliança 76511/05 ou 506/27 (fora do catálogo atual o 76506/5)"
+    fonte: "catálogo Aliança — busca de 08/12/2026 (busca-mercado-0812.json, item 396)"
+    consultado: 2026-12-08
+  - peca: Canhão de hidromassagem Tholz em ABS
+    reconhece: '(?i)tholz.*\babs\b'
+    substituto: "Tholz só em inox 316; em ABS, equivalente de outro fabricante (Sodramar Pratic 018243)"
+    fonte: "tholz.com.br (sem linha de piscina em ABS); climap.com.br (Sodramar 018243) — busca de 08/12/2026"
+    consultado: 2026-12-08
+  - peca: Bucha de redução soldável LONGA 32 × 25 (PVC água fria)
+    reconhece: '(?i)bucha.*sold.*longa.*32\s?[x×]\s?25(?!\d)'
+    substituto: "bucha de redução soldável CURTA 32 × 25 (Tigre 22066765; Amanco PL BUCHA RED SOLD CTA DN32XDN25)"
+    fonte: "tigre.com.br/bucha-de-reducao-soldavel-longa (longas: 32×20, 40×25, 50×25, 50×32, 60×25, 60×32, 60×50, 75×50, 85×60); Amanco FTC000066 (longa sem 32×25) — Construtora V Obra A, Construtora C"
+    consultado: 2026-12-08
+  - peca: Cotovelo (joelho) PEX de redução 25 × 20, anel deslizante
+    reconhece: '(?i)(cotovelo|joelho).*pex.*25\s?[x×]\s?20(?!\d)'
+    substituto: "união de redução PEX 25 × 20 (Amanco 97450; AVA/Astra KMR 2520) + cotovelo PEX 20"
+    fonte: "Amanco (joelhos DN16/20/25/32, sem redução); catálogo AVA/Astra (KC 16/20/25/32); Tigre ClicPEX — Construtora V Obra A, Construtora C"
+    consultado: 2026-12-08
+  - peca: Torneira ou válvula de boia mecânica de 3"
+    reconhece: '(?i)(torneira|v[áa]lvula).*b[oó]ia.*\b3"'
+    substituto: "em 3\" (DN 80) só válvula hidráulica de controle de nível com piloto (Bermad 450-80 / 750-80); boia mecânica até 2\"–2.1/2\""
+    fonte: "Wavin FT torneira de boia (½\" e ¾\", NBR 14534); bermad.com fichas 450-80 e 750-80 — Construtora V Obra A, Construtora C"
+    consultado: 2026-12-08
+  - peca: Bainha de PVC corrugado para PEX DN 25 (o PEX DE 25 não passa no corrugado de 1", e corrugado de PVC acima de 1" não existe)
+    reconhece: '(?i)^(?!.*pead).*bainha.*pex.*\b25\s?mm'
+    substituto: "duto corrugado de PEAD DN 40 (DI ≥ 30 mm)"
+    fonte: "corrugado de PVC só até 1\" (item acima); TechDuto catálogo técnico (PEAD 40 mm, DI 30,3 mm) — Construtora V Obra A, Construtora C"
+    consultado: 2026-12-08
+  - peca: Sifão de copo 1" × 2" (entrada 1", saída 50)
+    reconhece: '(?i)sif[ãa]o de copo.*\b1"\s?[-x×]\s?2"'
+    substituto: "sifão universal de PVC sanfonado com copo, entrada 1\" (aceita 7/8\" a 1.1/2\"), saída DN 50; ou sifão de copo 1\" × 40 mm (Astra SC6)"
+    fonte: "Tigre, Astra, Krona e Wavin: sifão de copo com entrada 7/8\" ou 1.1/2\" e saída DN 40/50; Astra só 1\" × 40 mm (SC6) e 1.1/2\" × 40 mm — Construtora V Obra A, Construtora C"
+    consultado: 2026-12-08
+  - peca: Extintor portátil de CO2 com capacidade extintora 20-B:C
+    reconhece: '(?i)extintor.*co2.*\b20-?b:?c'
+    substituto: "CO2 4 kg ou 6 kg: 5-B:C, o mínimo da IN 6 do CBMSC para CO2 (Kidde KB-CO2-4; Alto Nível)"
+    fonte: "aecweb.com.br/produto/extintor-portatil-com-carga-de-co/38683 (Kidde 5-B:C); aecweb.com.br/produto/extintor-com-co-classe-bc/58222 (Alto Nível 5-B:C) — Construtora V Obra A, Construtora C"
+    consultado: 2026-12-08

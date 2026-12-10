@@ -1,0 +1,141 @@
+# =============================================================================
+# Multi-split e mini-VRF residencial por marca — o que existe no Brasil, limites e códigos
+# =============================================================================
+# Origem: obra Obra G 2703/2603 (Empresa R, 21/10/2026), pesquisas R1 (multi-split e mini-VRF) e R4 (equipamentos
+# por marca) em data/projects/reforma-cliente-a-2703/reports/climatizacao/pesquisa/. Catálogos baixados na biblioteca
+# ($MVC_BIBLIOTECA/projetos/gran-alpha-2703-2603-climatizacao/pesquisa/downloads-r*).
+# Consumidores: tasks/cotar-climatizacao.md (lista de equipamentos por marca) e agents/hvac-specialist.md.
+#
+# VALIDADE: limites de manual mudam pouco; CÓDIGOS, GERAÇÃO e ESTOQUE mudam a cada safra. Antes de emitir lista para
+# distribuidor, reconfirmar código e disponibilidade de cada linha (R35.7). Linha sem fonte A vai com "confirmar".
+# Confiança: A = manual ou catálogo oficial BR · B = loja/distribuidor ou 2 fontes · C = fonte única, inferência ou cálculo.
+
+meta:
+  data_base: "2026-10-21"
+  praca: "SP (varejo nacional)"
+  config_de_teste: "5 evaporadoras: HW 9k + HW 9k + cassete 1 via 24k + cassete 1 via 12k + HW 7k (61k, 72,8 m de linha); e 4 (54k, 57,2 m)"
+
+# -----------------------------------------------------------------------------
+# 1. Conferência de compatibilidade — rodar por marca, nesta ordem. Uma falha = "não atende" ou "atende com troca".
+# -----------------------------------------------------------------------------
+conferencia:
+  - {id: portas,        regra: "nº de evaporadoras ≤ saídas da condensadora"}
+  - {id: tipo,          regra: "o TIPO pedido existe na linha MULTI da marca (cassete 1 via, parede 7k...). Linha de split avulso não vale para multi"}
+  - {id: nominal,       regra: "nome comercial ≠ capacidade nominal: cassete 'LG 24k' entrega 22.500; cassete 'Gree 22' entrega 20.000. Usar o nominal na soma"}
+  - {id: combinacao,    regra: "soma ≤ máximo conectável (%) E a combinação consta da TABELA OFICIAL do fabricante — a soma sozinha não basta (Daikin 5 portas só até 9+9+12+12+12)"}
+  - {id: por_evap,      regra: "capacidade máxima por evaporadora (LG 24k; Midea 24k só de parede; Daikin com 5 internas só até 18k cada)"}
+  - {id: linha_total,   regra: "soma das linhas (com verticais e sobras) ≤ total da condensadora"}
+  - {id: linha_por_evap, regra: "maior linha ≤ limite por linha; conferir também a linha mínima (Samsung 3 m)"}
+  - {id: desnivel,      regra: "externa–interna e interna–interna"}
+  - {id: minimo,        regra: "capacidade mínima da condensadora × carga do menor ambiente (adega ≈ 0,15–0,66 kW contra 2,05 kW da LG 48k: liga-desliga)"}
+  - {id: area_r32,      regra: "R-32: carga TOTAL do sistema (fábrica + g/m × metros além da pré-carga) contra a área de piso do MENOR ambiente servido, pela tabela IEC 60335-2-40 do manual. Abaixo de 1,842 kg não há limite. R-410A: 0,44 kg/m³ do menor ambiente"}
+  - {id: eletrica,      regra: "MCA, disjuntor e cabo da condensadora contra o ponto existente"}
+  - {id: modo,          regra: "multi-split = um modo por vez (frio OU calor) para todas as internas — LG, Samsung, Midea, Daikin e Fujitsu (A). Informar ao operador; não é argumento de documento ao cliente (R35.13)"}
+  - {id: disponibilidade, regra: "fluido, geração vigente, estoque, e se é vendido avulso ou só em kit (multi quase sempre só em kit no varejo)"}
+
+regras_de_troca:
+  - "Capacidade IGUAL OU MAIOR, mesmo tipo: o distribuidor pode oferecer, destacando a troca."
+  - "Capacidade MENOR, ou mudança de TIPO (cassete → parede; 1 via → 4 vias): só com aprovação do operador (mexe em arquitetura, forro e conforto)."
+  - "Item fora da multi (split à parte): 2ª condensadora, circuito próprio, espaço no nicho e linha ≤ limite do split avulso (9k Samsung e Daikin: 15 m)."
+  - "Mini-VRF é outro sistema (derivadores, brasagem, instalador credenciado, outro escopo de instalação): entra como alternativa separada, nunca como 'equivalente'."
+
+# -----------------------------------------------------------------------------
+# 2. Condensadoras multi-split vendidas no Brasil
+# -----------------------------------------------------------------------------
+condensadoras_multi:
+  - {marca: LG, modelo: Z5UW48GFB1, fluido: R-32, ciclo: quente/frio, portas: 5, nominal_btu: 47800, faixa_btu: "7.000–50.000", max_conectavel: "72.000 (150 %); mín. ≈ 40 % com 2 internas", max_por_evap: 24000, linha_total_m: 85, linha_por_evap_m: 25, desnivel_m: "15 ext–int / 7,5 int–int", portas_diam: "1/4 × 5 / 3/8 × 5 (adaptador para 1/2 nas de 18–24k)", gas: "2,75 kg de fábrica; 45 m sem adicional; 20 g/m", eletrica: "220 V · MCA 29,1 A · disjuntor 32 A · cabo 3 × 4 mm²", fonte: "PDB LG Multi Outdoor Unit BR MFL67502717 (20/11/2024) pp. 1-12, 1-13, 8-1, 8-7 a 8-12", conf: A}
+  - {marca: LG, modelo: Z5UW36GFB1, fluido: R-32, ciclo: quente/frio, portas: 5, nominal_btu: 36000, faixa_btu: "6.500–38.000", max_conectavel: "57.000 (158 %)", max_por_evap: 24000, linha_total_m: 75, linha_por_evap_m: 25, desnivel_m: "15 / 7,5", gas: "2,20 kg; 40 m; 20 g/m", eletrica: "220 V · MCA 20,4 A · disjuntor 22 A", fonte: "idem pp. 1-10, 1-11", conf: A}
+  - {marca: LG, modelo: Z5UQ48GFB1, fluido: R-32, ciclo: "SÓ FRIO", obs: "aparece nos kits de loja com a cassete AMNW24GTTC0; não confundir com a Z5UW (quente/frio)", conf: B}
+  - {marca: Midea, modelo: 38MBMPA42M5, linha: "Springer Midea FreeMatch", fluido: R-410A, portas: 5, nominal_btu: 42000, max_conectavel: "tabela de 21k a 69k (164 %); aceita uma só interna", max_por_evap: "24k, só de parede", linha_total_m: 80, linha_por_evap_m: 35, desnivel_m: "15 / 10", portas_diam: "1/4 × 5 / 3/8 × 4 + 1/2 × 1", gas: "3,60 kg", eletrica: "220 V · corrente máx. 22,0 A", fonte: "IOM Midea FreeMatch 25608876 (abr/2024) pp. 41, 91, 93, 95", conf: A}
+  - {marca: Midea, modelo: 38MBMMA36M5, fluido: R-410A, portas: 4, nominal_btu: 36000, max_conectavel: "até 57k (158 %)", max_por_evap: "24k, só de parede", linha_total_m: 80, linha_por_evap_m: 35, gas: "3,00 kg", eletrica: "220 V · corrente máx. 21,5 A", fonte: "idem pp. 41, 90, 94", conf: A}
+  - {marca: Samsung, modelo: "AJ140DXJ5KH/AZ (geração atual; anterior AJ140AXJ5KH/AZ)", linha: "Free Joint Multi (FJM)", fluido: R-410A, portas: 5, nominal_btu: 48000, max_conectavel: "até 60k (índice de busca; CONFIRMAR na tabela da geração atual)", linha_total_m: 70, linha_por_evap_m: 25, linha_min_m: 3, desnivel_m: "15 / 7,5", gas: "3,80 kg; 50 m sem adicional; 10 g/m", eletrica: "220 V · MCA 34 A · disjuntor 40 A", disponibilidade: "'indisponível' em todas as lojas em 21/10/2026", fonte: "IM DB68-12962A-00 (A); página Samsung BR (B)", conf: "A/B"}
+  - {marca: Daikin, modelo: 5MXS38PMVM, linha: "Multi Split Advance", fluido: R-410A, portas: 5, nominal_btu: 38000, max_conectavel: "54.000 (142 %); mín. 2 internas; com 5 internas só combinações da tabela, até 18k cada", linha_total_m: 80, linha_por_evap_m: 30, desnivel_m: "15 / 7,5", portas_diam: "gás A/B até 5/8, C 1/2, D/E 3/8 — redutores fornecidos", gas: "40 m sem adicional; 20 g/m", eletrica: "220 V · MCA 24 A · disjuntor 25 A", fonte: "folheto Daikin 09/2025 p. 8; INS 3P318011-5B", conf: A}
+  - {marca: Gree, modelo: "5GWHD(48)ND6BO", linha: "G-Max", fluido: R-32, portas: 5, nominal_btu: 48000, faixa_btu: "8.900–51.200", max_conectavel: "72k (150 %)", linha_total_m: 100, linha_por_evap_m: "NÃO PUBLICADO no BR (equivalente EUA MUL42HP230V1R32AO: 25 m) — confirmar", desnivel_m: 25, portas_diam: "1/4 × 5 / 3/8 × 5 (adaptador 3/8–5/8 para HW 24k)", fonte: "Catálogo Gree Brasil 2026 pp. 32–35", conf: "A (dados) / C (limite por linha)"}
+  - {marca: Fujitsu, modelo: AOBG45LBLA6, linha: "General Multiflexível", fluido: R-410A, portas: 6, nominal_btu: 45000, faixa_btu: "12.000–47.800", max_conectavel: "34k–62k (76–138 %)", max_por_evap: 24000, linha_total_m: 80, linha_por_evap_m: "25 (equivalente europeu)", desnivel_m: "15 / 10", fonte: "Catálogo Fujitsu jan/2024", conf: "A/B"}
+
+# -----------------------------------------------------------------------------
+# 3. Evaporadoras de multi por marca (o que existe e o que NÃO existe)
+# -----------------------------------------------------------------------------
+evaporadoras_multi:
+  LG:
+    parede: {7k: AMNW07GSAA1, 9k: AMNW09GSAA1, dados: "754 × 308 × 189 mm · 6,8 kg · 1/4 + 3/8 · dreno 21,5/16 mm · cabo H07RN-F 4 × 1,0 mm² (página LG BR, 23/10/2026, A)"}
+    cassete_1via: {12k: "AMNW12GTUC0 + painel PT-UAHG0 (chassi TU, abertura no forro 1.065 × 466 mm)", 24k: "AMNW24GTTC0 + painel PT-TAHG0 (chassi TT, abertura 1.385 × 466 mm; 22.500 nominais; gás 1/2 com adaptador 3/8→1/2 na condensadora; em kit de revenda com a Z5UW36GFB1 quente/frio)"}
+    cassete_fluido: "ATENÇÃO: a página oficial LG declara R410A para AMNW12GTUC0 e AMNW24GTTC0, e as condensadoras Z5UW são R-32. Revendas vendem em kit com a Z5UW36GFB1 e uma diz 'intercambiável R410A/R32' (B). Confirmar por escrito com a LG antes de especificar (R35.16)"
+    cassete_instalacao: "laje → forro ≥ 200 mm; forro a 2,5–3,3 m; laterais ≥ 500 mm; frente ≥ 1.000 mm; dreno sobe no máx. 700 mm a até 300 mm da unidade (manuais LG 2022/2023)"
+    controle_com_fio: "PREMTB001 aceito pela cassete 1 via (A); na HW multi não confirmado"
+    conf: "A (dados) / B (códigos de kit)"
+  Midea:
+    parede: "42EZMSA09/12/18/24M5 (brancas); 42MGMSB…M5 (Black). NÃO há 7k: usar 9k"
+    cassete_1via: "40KVAQB12M5 e 40KVAQB18M5 — NÃO há 24k (sala: 1 via 18k com aprovação, ou parede 24k)"
+    lacunas: "conexão de transferência para a HW 24k (gás 5/8) nas portas de 1/2; grelha do 40KVAQB"
+    fonte: "folder Midea fev/2026 (A)"
+  Samsung:
+    parede: {7k: "AJ020ANTDKH1AZ / AJ020ANAPKH1AZ", 9k: "AJ025ANAPKH/AZ", 24k: "AJ068ANAPKH/AZ"}
+    cassete_1via: {12k: "AJ035DN1DKH2AZ + PC1NWFMAN", 22k: "AJ065DN1DKH2AZ + PC1BWFMAN (maior 1 via; NÃO há 24k)"}
+    conf: "A/B"
+  Daikin:
+    parede: {9k: CTXS09PMVM, 24k: CTXS24PMVM, nota: "NÃO há 7k na multi"}
+    cassete_1via: {12k: CCXS12PVM, 18k: "CCXS18PVM (maior 1 via)", painel: "BC50P-WF (confirmar para o de 18k)"}
+    conf: A
+  Gree:
+    parede: {9k: "GWH(09)ATB-D6DNA1A/I", 12k: "GWH(12)ATC-D6DNA1A/I", 18k: "GWH(18)ATD-D6DNA1A/I", 24k: "GWH(24)ATE-D6DNA1A/I", nota: "NÃO há 7k"}
+    cassete_1via: "GKH(09/12/18/22)DA-D6DNA1A/I — o '22' entrega 20.000"
+    conf: A
+  Fujitsu:
+    parede: "ASBG07LMCA, ASBG09LMCA, ASBG24LFCA (tem 7k)"
+    cassete: "AUBG12LVLA (4 vias compacto) — NÃO há 1 via"
+    conf: "A/B"
+
+# -----------------------------------------------------------------------------
+# 4. Split avulso de menor capacidade (item tirado da multi, ex.: adega)
+# -----------------------------------------------------------------------------
+split_avulso_menor:
+  modelos:
+  - {marca: Samsung, interna: AR60H09C1AWNAZ, externa: AR60H09C1AWXAZ, linha: "WindFree AI Pro", btu: 9000, faixa_resfr_btu: "3.800–12.000", fluido: "R-32 (0,70 kg)", tubos: "1/4 + 3/8", linha_max_m: 15, desnivel_m: 8, eletrica: "220 V · 3,1 A", preco_out26: "R$ 2.556–3.332", conf: "A (dados) / B (par de códigos)"}
+  - {marca: Daikin, interna: FTHC09T5VL, externa: RHC09T5VL, linha: "Hi Wall Full Inverter", btu: 9000, fluido: R-32, linha_max_m: 15, desnivel_m: 12, eletrica: "220 V · 650 W · 3,7 A", preco_out26: "R$ 3.382–4.063", conf: "A (dados) / B (par)"}
+  nota: "Samsung e Daikin não vendem split avulso de 7k; o menor é 9k. Os dois limitam a linha a 15 m — conferir a distância real até a 2ª condensadora antes de oferecer."
+
+# -----------------------------------------------------------------------------
+# 5. Mini-VRF residencial (alternativa, não equivalente)
+# -----------------------------------------------------------------------------
+mini_vrf:
+  - marca: Daikin
+    linha: "VRV FIT (R-410A)"
+    condensadoras: "RXYMQ6BVM (6 HP, índice 150, 220 V mono, MCA 27 A, disj. 30 A) · RMXYQ5AVL (5 HP, índice 125)"
+    combinacao: "50–130 % em índices (classe 20 = 20; 25 = 25; 32 = 31,25; 63 = 62,5). 7+9+9+12+24 = 163,75 → 109 % na 6 HP; 131 % na 5 HP (não serve)"
+    internas: "parede FXAQ20AVM (7.500) e FXAQ25AVM (9.600); cassete 1 via FXEQ32AVE (12.300) e FXEQ63AVE (24.200)"
+    linhas: "70 m reais por linha; 300 m no total"
+    lacunas: "códigos completos BR inferidos pela série (C); refnet a indicar; folheto de 04/2023"
+    fonte: "folheto VRV FIT BR 04/2023 pp. 6, 8 (A)"
+  - marca: Hitachi
+    linha: "air365 Mini Lite RAS-4,0/5,0/6,0FSLN3QE (R-410A, 220–240 V mono, até 150 %, até 9 internas)"
+    internas: "parede RPK (menor 9,6k; RPK1,3HNBUSQ configurável em 1 HP); cassete 1 via RCIS2,5FSKDNQ (24.200) + PN71SNKQAE, RCIS1,6FSKDNQ (15.400; não há 12k; painel a indicar)"
+    lacunas: "limites de tubulação, MCA/MFA e derivadores não publicados; regra de soma (HP ou kW)"
+    fonte: "catálogos Hitachi BR jan/2026 e jun/2026 (A)"
+  - marca: LG
+    linha: "Multi V S 5–6 HP"
+    obs: "linha completa (1 via 12/24k, HW 7k); sem preço público; instalador credenciado"
+    conf: B
+  - marca: "Midea / Carrier"
+    linha: "Atom (38ATQA48M5; cassete 1 via 24k 40ATAQA24M5)"
+    obs: "sem ficha técnica BR; taxa 130 %; sem HW 7k nem 1 via 12k confirmados. Só entra com ficha do fabricante"
+    conf: B
+
+# -----------------------------------------------------------------------------
+# 6. Marcas sem multi que sirva (out/2026)
+# -----------------------------------------------------------------------------
+sem_multi:
+  Carrier: "Não há multi-split com a marca Carrier no Brasil; o multi do grupo Midea Carrier é vendido como Springer Midea. Com a marca Carrier só o mini-VRF Atom."
+  Elgin: "Só bi 18k e tri 27k (45MTQE18C2CB / 45MTQE27C2CB), evaporadoras de parede, sem cassete; estoque 0 na loja oficial."
+  Hitachi: "Sem multi residencial atual (Multizone de 2019 saiu de linha); só mini-VRF air365."
+
+# -----------------------------------------------------------------------------
+# 7. Lacunas abertas (pedir ao distribuidor; nunca fechar por inferência)
+# -----------------------------------------------------------------------------
+lacunas:
+  - "Samsung AJ140DXJ5KH: tabela oficial de combinações (teto de 60k conflita com o kit F-FJM140DJ5DN1), portas, prazo e estoque; substituto R-32 não encontrado"
+  - "LG AMNW24GTTC0: operação com a Z5UW48GFB1 (quente/frio) e se o adaptador 3/8 → 1/2 acompanha"
+  - "Gree 5GWHD(48)ND6BO: limite por linha no Brasil"
+  - "Daikin VRV FIT: códigos completos BR, diâmetros e refnet"
+  - "Hitachi air365: limites de tubulação, elétrica, derivadores, painel do RCIS1,6"
+  - "Preços: nenhum preço público para Hitachi, Daikin VRV FIT ou kit Atom na combinação; multi é vendido em kit (comparar kit com kit)"

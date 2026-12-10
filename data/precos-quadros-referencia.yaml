@@ -1,0 +1,461 @@
+# =============================================================================
+# BASE DE PREÇOS: COMPONENTES DE QUADROS ELÉTRICOS DE BAIXA TENSÃO
+# Squad MEP Value Council (Tecnnika). Base PERMANENTE, reaproveitável entre projetos.
+# Convenção: chave numérica = corrente (A), potência (cv), módulos DIN ou VA; valor = R$.
+# Cada família pode ter também `fontes`, `criterio` e `confianca` (alta/media/baixa).
+# =============================================================================
+meta:
+  data_base: "2026-10"      # coleta em 12/10/2026
+  praca: "São Paulo (SP)"
+  criterio: >
+    Preço unitário de MATERIAL para revenda/construtora (distribuidor ou atacado), com
+    impostos, sem frete e sem instalação na obra. Linha comercial de construtora (Steck,
+    Schneider Easy9/Acti9/GoPact, WEG, Siemens 5SL/3RV/3NP, Soprano, ABB SJ/S200,
+    Cemar/Pial Legrand, Luk, Lumibrás, Brum, Metaltex). Premium (Rittal, Eaton NZM,
+    Legrand XL3/Atlantic, Acti9 iC60H/L, Siemens 3VA/3RW5) fica fora da mediana e entra só
+    como teto. Método: (1) coleta de 15.495 ofertas pela API pública VTEX de Dimensional,
+    Andra, Copafer, Telhanorte e Obramax (todas em SP); (2) filtro por marca e
+    especificação (polos, corrente, kA, curva C, bobina 220 V, gL/gG); (3) MEDIANA de SP por
+    célula; (4) checagem com SINAPI (SP set/2026 e nacional 07/2026), ORSE (SE 07/2026) e
+    GOINFRA (GO 04/2026). Marcas no texto do `criterio` de cada família: "interpolado" =
+    sem oferta para o tamanho; "suavizado" = mediana bruta não monotônica, ajustada;
+    "estimado" = sem cotação direta. Preço de vitrine: o fabricante compra de 5% a 25%
+    abaixo (ver margem_fabricante.fator_compra_fabricante).
+  como_atualizar: >
+    Semestral (abril e outubro); cobre e caixa moldada, trimestral.
+    (1) Distribuidores VTEX: GET https://{loja}/api/catalog_system/pub/products/search?ft={termo}&_from=0&_to=49
+    nas lojas www.dimensional.com.br, www.andra.com.br, www.copafer.com.br,
+    www.telhanorte.com.br e www.obramax.com.br; usar items[].sellers[].commertialOffer.Price;
+    refazer as medianas com o mesmo filtro. (2) SINAPI: https://orcamentor.com/insumo/{codigo}/
+    (nacional) e https://buscadorsinapi.com.br/sp/insumo/{codigo} (SP). (3) ORSE e GOINFRA:
+    https://orcamentor.com/orse/materiais/?page=N e https://orcamentor.com/goinfra/materiais/?page=N.
+    (4) Cobre: reajustar barras pelo R$/kg do SINAPI 12329 SP ou por LME × PTAX × 2,1.
+    (5) Mercado Livre, Leroy Merlin e Magazine Luiza bloqueiam consulta automática (403).
+    Reajuste rápido sem nova coleta: INCC-M materiais (FGV), exceto cobre (LME).
+
+# =============================================================================
+# 1. DISJUNTOR DIN, CURVA C
+# =============================================================================
+disjuntor_din:
+  curva_C_3kA:
+    1P: {6: 28.40, 10: 11.90, 16: 11.96, 20: 11.40, 25: 11.90, 32: 11.40, 40: 14.88, 50: 15.90, 63: 17.84}
+    2P: {6: 95.00, 10: 46.90, 16: 46.73, 20: 46.73, 25: 46.90, 32: 46.90, 40: 47.63, 50: 51.99, 63: 62.90}
+    3P: {6: 130.00, 10: 59.28, 16: 60.66, 20: 60.66, 25: 61.84, 32: 61.84, 40: 65.44, 50: 73.90, 63: 79.40, 70: 142.40, 80: 199.90, 100: 208.94}
+  curva_C_10kA:
+    1P: {6: 83.49, 10: 39.49, 16: 39.49, 20: 39.99, 25: 39.99, 32: 40.00, 40: 50.99, 50: 50.99, 63: 92.99}
+    2P: {6: 152.99, 10: 100.49, 16: 87.77, 20: 87.77, 25: 94.99, 32: 114.99, 40: 129.49, 50: 141.10, 63: 156.05}
+    3P: {6: 201.99, 10: 206.99, 16: 137.99, 20: 137.99, 25: 142.21, 32: 142.21, 40: 173.32, 50: 180.49, 63: 180.49, 80: 257.00, 100: 258.00, 125: 355.00}
+  fontes:
+    - {site: "dimensional.com.br, andra.com.br, copafer.com.br, telhanorte.com.br, obramax.com.br (API VTEX)", data: "2026-10-12", faixa: "3 kA, 10–63 A: 1P R$ 5,90–20,99 · 2P R$ 31,90–72,90 · 3P R$ 40,90–121,90 (11 a 15 ofertas por célula)"}
+    - {site: "dimensional.com.br (10 kA: Steck SDA, WEG MDWH, Siemens 5SL6; teto Acti9 iC60N, ABB S200)", data: "2026-10-12", faixa: "3P 16–63 A R$ 131–300 (construtora); premium até R$ 729"}
+    - {site: "andra / telhanorte / copafer (Steck SDD e Legrand RX2 10 kA, 80–125 A)", data: "2026-10-12", faixa: "3P 80–125 A R$ 170–494"}
+    - {site: "SINAPI 34653/34686/34688/34616/34623/34628/34709/34714 (orcamentor.com)", data: "2026-07", faixa: "1P 8,41–15,25 · 2P 47,50–68,04 · 3P 59,10–70,59"}
+    - {site: "pesquisa interna TNK-202609-068 (Dimensional, Andra)", data: "2026-09-24", faixa: "3P 40 A 10 kA R$ 49,99–307,99; Easy9 1P 16 A R$ 11,50"}
+  criterio: >
+    3 kA (NBR NM 60898): mediana das ofertas de SP das marcas de construtora. 2P/3P 20 e
+    32 A suavizados. 6 A custa de 2 a 3 vezes o 10 A (nicho, confirmado em 4 lojas).
+    10 kA (IEC 60947-2): mediana por linha (Steck SDA/SDD, WEG MDWH-C, Siemens 5SL6) e
+    depois mediana entre linhas; 1P 10/25/32 A, 2P 20 A, 3P 32/63 A suavizados ou
+    interpolados; 3P 80/100/125 A com Steck SDD, Legrand RX2, ABB SH800 e WEG MDWH.
+  confianca: "3 kA alta; 10 kA media"
+
+# =============================================================================
+# 2. DISJUNTOR CAIXA MOLDADA, TERMOMAGNÉTICO, 25–36 kA
+# =============================================================================
+disjuntor_caixa_moldada:
+  3P: {100: 500, 125: 550, 160: 800, 200: 1000, 250: 1300, 320: 1600, 400: 1900, 500: 2400, 630: 2800, 800: 3400}
+  fontes:
+    - {site: "dimensional / andra / telhanorte / copafer (Steck SDJS/SDLS, WEG DWP/DWB, Schneider GoPact/EasyPact, Siemens 3VJ/3VM)", data: "2026-10-12", faixa: "100 A R$ 320–1.050 · 160 A R$ 342–1.730 · 250 A R$ 342–3.380 · 400 A R$ 1.048–4.515 · 630 A R$ 1.807–7.011 · 800 A R$ 2.270–3.428. Mediana bruta 25–50 kA: 100: 559 · 125: 589 · 160: 1.123 · 200: 1.466 · 250: 1.638 · 400: 1.980 · 500: 2.128 · 630: 2.898 · 800: 3.270"}
+    - {site: "SINAPI 2391/2374/2377/34705/2393/34729/34707/34544/34734/2376/34738/2394", data: "2026-07", faixa: "125 A 25 kA R$ 322 · 150 A R$ 366 · 200 A R$ 513 · 250 A R$ 752–860 · 350–400 A R$ 1.181–1.393 · 600 A R$ 1.945 · 800 A R$ 4.157"}
+    - {site: "gov.br/cbtu, pregão 90012/2025 (WEG DWB160 3P 125 A)", data: "2025", faixa: "R$ 976"}
+  criterio: >
+    Faixa 25–50 kA, térmico e magnético fixos. A mediana bruta inclui GoPact, EasyPact e
+    Siemens 3VM; o adotado fica entre o p25 do distribuidor e a mediana, ancorado na linha
+    de construtora (Steck SDJS, WEG DWP/DWB) e no SINAPI. 320 e 500 A interpolados.
+    Ajustável custa de 1,3 a 1,8 vez o fixo do mesmo frame. Steck SDJS 100–250 A aparece
+    a R$ 342–396 (Andra, Dimensional) e a R$ 703 (Copafer): piso real, mas volátil.
+  confianca: media
+
+# =============================================================================
+# 3. IDR 30 mA TIPO AC
+# =============================================================================
+idr:
+  2P: {25: 162.19, 40: 182.40, 63: 182.40, 80: 221.94}
+  4P: {25: 186.14, 40: 219.90, 63: 229.90, 80: 282.40, 100: 290.00}
+  fontes:
+    - {site: "dimensional / andra / copafer / telhanorte / obramax", data: "2026-10-12", faixa: "2P R$ 83,90–496,99 · 4P R$ 122,21–371,99 (25–63 A; 12 a 21 ofertas)"}
+    - {site: "SINAPI 39445–39459", data: "2026-07", faixa: "2P 25/40/63/80/100 A: 129,58/131,89/141,04/240,50/258,09 · 4P 25/40/63/80/100 A: 147,64/147,75/161,07/300,57/298,38"}
+    - {site: "telhanorte.com.br (Steck 4P 40 A)", data: "2026-10-12", faixa: "R$ 264,90 (Pix R$ 211,92)"}
+  criterio: >
+    Mediana de SP, só 30 mA tipo AC (excluídos 100/300 mA, tipo A e DDR). 2P 63 A
+    suavizado (bruto R$ 181,90). 4P 100 A ajustado entre a mediana (R$ 279,90, n=5) e o
+    SINAPI (R$ 298). O SINAPI fica de 15% a 30% abaixo do distribuidor de 25 a 63 A.
+  confianca: alta
+
+# =============================================================================
+# 4. DPS 275 V (por polo)
+# =============================================================================
+dps:
+  classe_II_20kA: 52.00
+  classe_II_40kA: 80.00
+  classe_I_II_12_5kA: 137.00
+  fontes:
+    - {site: "andra / dimensional (Clamper, Steck, Schneider Easy9, WEG SPW)", data: "2026-10-12", faixa: "20 kA R$ 31,80–100,99 · 40/45 kA R$ 37,25–137,21 · I+II 12,5 kA R$ 109,99–203,99"}
+    - {site: "SINAPI 39469/39470/39471/39472", data: "2026-07", faixa: "20 kA 65,61 · 30 kA 80,62 · 45 kA 96,88 · 90 kA 168,34"}
+    - {site: "kabum.com.br / pontofrio.com.br (Clamper Front V 20 kA)", data: "2026-10", faixa: "R$ 32,99–60,53"}
+  criterio: "Mediana de distribuidor por polo; classe II 40 kA inclui ofertas de 40 e 45 kA; ABB OVR e Siemens 5SD fora."
+  confianca: alta
+
+# =============================================================================
+# 5. COMANDO E FORÇA
+# =============================================================================
+comando:
+  contator: {9: 112.30, 12: 120.59, 18: 157.56, 25: 176.76, 32: 255.00, 40: 331.91, 50: 489.26, 65: 613.65, 80: 918.76, 95: 1254.00}
+  rele_termico: {9: 120.00, 12: 131.00, 18: 131.00, 25: 131.00, 32: 160.00, 40: 160.00, 50: 220.00, 65: 220.00, 80: 320.00, 95: 320.00}
+  disjuntor_motor: {2.5: 310.00, 4: 310.00, 6.3: 310.00, 10: 330.00, 16: 345.00, 25: 360.00, 32: 600.00}
+  rele_nivel: 250.00
+  rele_falta_fase: 220.00
+  temporizador: 210.00
+  alternador: 320.00
+  botoeira: 35.00
+  sinaleiro: 25.00
+  chave_seletora: 96.00
+  transformador_comando: 300.00
+  fusivel_comando: 52.00
+  soft_starter: {5: 2700, 7.5: 2850, 10: 2950, 15: 3700, 20: 4800, 30: 5000}
+  chave_transferencia: {63: 5500, 100: 8600, 125: 10000, 160: 10600, 250: 24000}
+  multimedidor: 2500.00
+  tc: 200.00
+  horimetro: 270.00
+  voltimetro: 160.00
+  amperimetro: 135.00
+  seccionadora_fusivel_nh: {63: 400, 125: 410, 160: 410, 250: 720, 400: 1050, 630: 1200}
+  seccionadora_fusivel_nh_tamanho: {63: "NH00", 125: "NH00", 160: "NH00", 250: "NH1", 400: "NH2", 630: "NH3"}
+  seccionadora_unipolar_nh: {preco: 48.00}
+  fusivel_nh: {20: 28.00, 63: 35.00, 125: 35.00, 160: 38.00, 250: 70.00, 315: 125.00, 400: 160.00, 630: 280.00}
+  fusivel_nh_tamanho: {20: "NH00", 63: "NH00", 125: "NH00", 160: "NH00", 250: "NH1", 315: "NH2", 400: "NH2", 630: "NH3"}
+  seccionadora_rotativa: {32: 220, 63: 450, 125: 750}
+  sirene_buzzer_22mm: {preco: 35.00}
+  chave_2_posicoes_22mm: {preco: 22.00}
+  contator_alta_corrente:   # AC-3, bobina 220 V
+    precos: {150: 2200, 185: 2600, 225: 4800, 265: 6400}
+  controlador_transferencia_automatica: {preco: 3000.00}
+  # complementos (mesmo critério)
+  botao_emergencia: 85.00
+  botoeira_dupla_liga_desliga: 60.00
+  eletrodo_nivel: 36.00
+  chave_boia: 65.00
+  chave_comutadora_medidor: 100.00
+  intertravamento_mecanico: 45.00
+  transformador_comando_por_VA: {100: 250, 150: 300, 200: 345, 250: 400}
+  fontes:
+    - {item: contator, site: "dimensional / andra (WEG CWM/CWB, Schneider LC1D/LC1E, Siemens 3RT)", data: "2026-10-12", faixa: "9 A R$ 91–301 · 25 A R$ 128–385 · 65 A R$ 514–1.471"}
+    - {item: contator, site: "SINAPI 1612–1627", data: "2026-07", faixa: "9 A 121,01 · 12 A 128,50 · 22 A 157,56 · 25 A 176,76 · 32 A 273,56 · 38 A 331,91 · 45 A 489,26 · 65 A 634,43 · 75 A 918,76 · 95 A 1.262,52"}
+    - {item: contator, site: "GOINFRA 3212–4048", data: "2026-04", faixa: "9 A 112,30 · 12 A 120,57 · 17 A 163,29 · 25 A 166,15 · 40 A 280,30 · 50 A 397,07 · 65 A 613,65 · 80 A 851,87"}
+    - {item: rele_termico, site: "dimensional / andra (WEG RW17/RW27, Steck SRT, Schneider LRE/LRD, Siemens 3US); SINAPI 12359 (até 22 A) R$ 130,80", data: "2026-07 a 2026-10", faixa: "até 25 A R$ 84–182 · 23–40 A R$ 101–206 · 40–80 A R$ 194–225"}
+    - {item: disjuntor_motor, site: "dimensional / andra (WEG MPW18/MPW40, Steck SLS, Schneider GZ1E/GV2, Siemens 3RV2, ABB MS116); ORSE 11936 R$ 193,50", data: "2026-07 a 2026-10", faixa: "até 10 A R$ 175–564 · 10–25 A R$ 210–587 · 25–32 A R$ 419–628"}
+    - {item: rele_nivel, site: "dimensional (Altronic, WEG RNW, ABB, Schneider RM22, Siemens 3UG, Coel); ORSE 13818 R$ 209,30; pontofrio/ML Coel NI35W R$ 246,59–275,90", data: "2026-07 a 2026-10", faixa: "R$ 146,99–417,88"}
+    - {item: "eletrodo_nivel / chave_boia", site: "dimensional (eletrodo pendular Altronic/Coel/WEG); andra/dimensional/copafer (Margirius, Fame)", data: "2026-10-12", faixa: "eletrodo R$ 26–43 · boia R$ 38–96"}
+    - {item: rele_falta_fase, site: "dimensional / andra (Altronic, Coel, ABB, Schneider, Siemens); GOINFRA 3751 R$ 133,16; ORSE 11933 R$ 110,30", data: "2026-04 a 2026-10", faixa: "R$ 109,66–445,99"}
+    - {item: temporizador, site: "dimensional / andra (WEG RTW, Altronic, Coel); magazineluiza Coel AEGM R$ 210,51", data: "2026-10", faixa: "R$ 149,54–243,99"}
+    - {item: alternador, site: "dimensional (relé de impulso Finder 27) / rspsupply.com (Littelfuse ALT230)", data: "2026-10", faixa: "Finder R$ 88,99–108,99 · ALT230 US$ 98–118"}
+    - {item: "botoeira / sinaleiro / chave_seletora / chave_2_posicoes / botao_emergencia", site: "dimensional / andra (Schneider XA2/XB2/XB5, Siemens 3SB7/3SU1, WEG CSW, Steck SL, BHS, ACE); GOINFRA 3042 R$ 44,00; ORSE 12379/12405 R$ 18,40–33,60", data: "2026-04 a 2026-10", faixa: "pulsador R$ 17–65 · emergência R$ 34–153 · sinaleiro R$ 11–76 · seletora 3 pos. R$ 34–219 · 2 pos. R$ 10–33"}
+    - {item: transformador_comando, site: "dimensional (Minuzzi TMC, Siemens 4AM)", data: "2026-10-12", faixa: "100 VA R$ 220–329 · 200 VA R$ 314–377 · 300 VA R$ 476"}
+    - {item: fusivel_comando, site: "dimensional / andra (Phoenix, Weidmuller, Conexel, Dekfuse, Legrand); ORSE 4858 R$ 46,55", data: "2026-07 a 2026-10", faixa: "borne porta-fusível 5x20 R$ 29,54–117,99 · fusível R$ 5,29–12,99"}
+    - {item: soft_starter, site: "dimensional / andra (WEG SSW05/07/08, Siemens 3RW30/40, ABB PSR/PSE, Schneider ATS01); ORSE 12390 SSW07 61 A R$ 3.166,54; magazineluiza SSW07 17–30 A R$ 4.084–4.384", data: "2026-07 a 2026-10", faixa: "17–30 A R$ 2.040–3.720 · 45 A R$ 3.010–4.696 · 60–63 A R$ 3.580–5.331 · 85–106 A R$ 4.120–7.156"}
+    - {item: chave_transferencia, site: "dimensional (Siemens 3KC); one-elec.com (Schneider TransferPacT Active 100 A 4P €1.492–1.739); ORSE 11658/4969 (QTA completo 50/40 kVA R$ 12.728/11.926)", data: "2026-07 a 2026-10", faixa: "3KC 63 A 5.210 · 80 A 6.410 · 100 A 8.610 · 3KC0332 10.600 · 250 A 24.400"}
+    - {item: multimedidor, site: "dimensional / andra (ABB M1M30, Schneider PM2110/2130/3250, WEG MMW04, Siemens 7KM); ML Kron Mult-K R$ 1.846–2.069; ORSE 9147 R$ 2.499", data: "2026-07 a 2026-10", faixa: "R$ 1.846–7.034"}
+    - {item: tc, site: "GOINFRA 3953/3843/3848; ORSE 11932/4497/4496; dimensional Siemens 250/5", data: "2026-04 a 2026-10", faixa: "200:5 R$ 94,17 · 400:5 R$ 120,92–265 · 100/5 R$ 335 · 250/5 R$ 309,99"}
+    - {item: horimetro, site: "andra / dimensional (Altronic THA, Coel DH, Siemens 7KT)", data: "2026-10-12", faixa: "R$ 118,16–356,99"}
+    - {item: "voltimetro / amperimetro / chave_comutadora_medidor", site: "dimensional (Altronic 96x96 e 72x72, ABB 72x72); ORSE 11944/4495/11934/11941/11942/4491/4492", data: "2026-07 a 2026-10", faixa: "voltímetro R$ 59,99–190 · amperímetro R$ 56,99–433,99 · comutadora R$ 56,99–230,99"}
+    - {item: seccionadora_fusivel_nh, site: "dimensional / andra / obramax (WEG FSW, Siemens 3NP1, THS, JNG, ABB XLP)", data: "2026-10-12", faixa: "NH00 160 A R$ 150,66–439,99 · NH1 250 A R$ 544,90–964,99 · NH2 400 A R$ 708,90–1.681,95 · NH3 630 A R$ 919,34–1.510"}
+    - {item: seccionadora_fusivel_nh, site: "ORSE 3360/601/596/602 (Siemens S-32 com carga, teto)", data: "2026-07", faixa: "160 A 1.359 · 250 A 1.608,58 · 400 A 2.481,33 · 630 A 4.357"}
+    - {item: seccionadora_unipolar_nh, site: "dimensional (base/seccionador NH00 monopolar Bussmann, WEG, Siemens)", data: "2026-10-12", faixa: "R$ 21,99–56,66"}
+    - {item: fusivel_nh, site: "dimensional / copafer / andra (Negrini, Bussmann, WEG, Siemens 3NA, ABB) gL/gG 500 V", data: "2026-10-12", faixa: "NH00 10–160 A R$ 20,99–68,99 · NH1 250 A R$ 40,99–143,99 · NH2 315–400 A R$ 93,99–198,99 · NH3 630 A R$ 110,99–282,99"}
+    - {item: fusivel_nh, site: "SINAPI 3292/3302/3297/3294/3298", data: "2024-08", faixa: "20 A 25,90 · 100 A 25,44 · 125 A 27,15 · 160 A 27,57 · 200–250 A 60,70"}
+    - {item: seccionadora_rotativa, site: "dimensional / andra (Metaltex KP, WEG MSW, ABB 1SCA, Schneider Vario, Siemens 3LD/5TW); ORSE 10235 (2 pos. 63 A sob carga) R$ 157,40; ORSE 599 (80 A) R$ 241,58", data: "2026-07 a 2026-10", faixa: "20–32 A R$ 76–544 · 40–80 A R$ 157–631"}
+    - {item: sirene_buzzer_22mm, site: "dimensional (Metaltex BZ209 22 mm) / telhanorte, obramax (cigarra modular)", data: "2026-10-12", faixa: "R$ 17,90–39,90"}
+    - {item: intertravamento_mecanico, site: "andra / dimensional (Siemens 3MT7, Eaton)", data: "2026-10-12", faixa: "R$ 25,09–72,21"}
+    - {item: contator_alta_corrente, site: "dimensional / andra, bobina 220 V (ABB AX, Steck Challenger, WEG CWM, Cemar CTX3, Eaton DILM, Siemens 3RT/3TS, Schneider LC1F)", data: "2026-10-12", faixa: "150 A R$ 1.180–3.310 · 170–185 A R$ 2.243–3.980 · 225 A R$ 3.220–6.510 · 265 A R$ 7.060–9.160"}
+    - {item: contator_alta_corrente, site: "SINAPI 1613/1626/1622/1616", data: "2026-07", faixa: "110 A 1.508,30 · 185 A 2.255,84 · 265 A 5.090,52 · 300 A 5.985,67"}
+    - {item: controlador_transferencia_automatica, site: "kingfahad.sa / w11stop.com / indiamart (Deep Sea DSE334/335)", data: "2026-10", faixa: "DSE335 US$ 502–1.254; DSE334 sem preço público"}
+    - {item: controlador_transferencia_automatica, site: "composição por relés desta base (rele_falta_fase + 2 temporizadores + relés auxiliares)", data: "2026-10-12", faixa: "≈ R$ 790 (alternativa sem controlador dedicado)"}
+  criterio: >
+    Mediana de distribuidor de SP por item/tamanho, cruzada com SINAPI, ORSE e GOINFRA.
+    contator: mediana entre 3 fontes por tamanho (18 A ↔ SINAPI 22 A/GOINFRA 17 A; 40 A ↔
+    SINAPI 38 A; 50 A ↔ SINAPI 45 A; 80 A ↔ SINAPI 75 A). rele_termico: faixa de ajuste que
+    cobre a corrente do contator; 80–95 A interpolado. disjuntor_motor: pela faixa de ajuste
+    que contém a corrente. botoeira = pulsador 22 mm completo (frontal + contato).
+    transformador_comando = 150 VA 220/24 V (100 e 250 VA em transformador_comando_por_VA,
+    150 e 250 VA interpolados). fusivel_comando = borne porta-fusível 5x20 (R$ 44) +
+    fusível (R$ 8). soft_starter: menor classe de corrente que atende o motor em 220 V
+    (5 cv ≈ 15 A, 7,5 ≈ 22 A, 10 ≈ 28 A, 15 ≈ 42 A, 20 ≈ 55 A, 30 ≈ 80 A), sem SSW900,
+    3RW5 e PSTX. chave_transferencia = ATS motorizada 4P; só a Siemens 3KC tem preço em
+    reais, 125 e 160 A interpolados. Alternativa usual até 250 A: 2 × contator(I) +
+    intertravamento (45) + rele_falta_fase + 2 × temporizador + R$ 150 de relés
+    auxiliares (≈ R$ 3.343 em 100 A). tc = unidade 100/5 a 400/5 BT. voltimetro e
+    amperimetro = analógicos 72/96 mm; comutadora à parte. seccionadora_fusivel_nh =
+    tripolar com abertura sob carga, sem fusíveis; 400 e 630 A suavizados; ORSE (Siemens
+    S-32) é teto. seccionadora_unipolar_nh = base/seccionador NH00 unipolar sem fusível.
+    fusivel_nh = gL/gG 500 V (ultrarrápido aR e 690 V fora). seccionadora_rotativa =
+    interruptor-seccionador tripolar rotativo de fundo de painel; 63 A por média de 4 ofertas
+    (40–80 A); 125 A interpolado. alternador ESTIMADO: nenhum preço brasileiro público para
+    relé alternador dedicado (Coel/Altronic/Digimec); faixa R$ 180–450; alternativa relé de
+    impulso Finder 27 + contator auxiliar. sirene_buzzer_22mm com só 1 oferta de linha de
+    painel (Metaltex R$ 22,99); cigarras modulares R$ 17,90–39,90.
+    seccionadora_fusivel_nh_3P, fusivel_nh_gG e seccionadora_rotativa_3P repetem os
+    valores de seccionadora_fusivel_nh, fusivel_nh e seccionadora_rotativa no formato do
+    motor. contator_alta_corrente: mediana por marca (uma oferta por marca) entre WEG,
+    Steck, ABB, Cemar, Eaton, Siemens e Schneider, com bobina 220 V, cruzada com o SINAPI;
+    150 e 185 A ficam na mediana do distribuidor (≈ SINAPI 185 A R$ 2.256); 225 e 265 A
+    ficam entre o distribuidor (R$ 5.860 e R$ 7.690 por marca) e o SINAPI (225 A
+    interpolado ≈ R$ 3.670; 265 A R$ 5.091). controlador_transferencia_automatica
+    ESTIMADO: módulo dedicado rede-gerador (Deep Sea DSE334/335, ComAp) sem preço
+    público em reais; faixa R$ 800–5.000. A solução só com relés desta base sai por
+    ≈ R$ 790 (rele_falta_fase + 2 × temporizador + R$ 150 de relés auxiliares).
+  confianca: >
+    alta: contator, rele_nivel. media: rele_termico, disjuntor_motor, rele_falta_fase,
+    temporizador, botoeira, sinaleiro, chave_seletora, chave_2_posicoes_22mm,
+    transformador_comando, fusivel_comando, soft_starter, multimedidor, tc, horimetro,
+    voltimetro, amperimetro, seccionadora_fusivel_nh, seccionadora_unipolar_nh, fusivel_nh.
+    baixa: alternador, chave_transferencia, seccionadora_rotativa (63/125 A),
+    sirene_buzzer_22mm, contator_alta_corrente (225/265 A), controlador_transferencia_automatica.
+
+# =============================================================================
+# 6. CAIXAS
+# =============================================================================
+caixas:
+  embutir_din:   # módulos DIN; metálico, porta com fechadura, barramento trifásico 100 A (≤48 mód.) ou 150–225 A
+    12: {sem_barramento: 300, com_barramento: 400}
+    18: {sem_barramento: 340, com_barramento: 480}
+    24: {sem_barramento: 355, com_barramento: 515}
+    36: {sem_barramento: 420, com_barramento: 660}
+    48: {sem_barramento: 476, com_barramento: 915}
+    56: {sem_barramento: 890, com_barramento: 1350}
+    72: {sem_barramento: 1325, com_barramento: 2100}
+  sobrepor_din:
+    12: {sem_barramento: 300, com_barramento: 435}
+    18: {sem_barramento: 330, com_barramento: 480}
+    24: {sem_barramento: 357, com_barramento: 560}
+    36: {sem_barramento: 476, com_barramento: 785}
+    48: {sem_barramento: 612, com_barramento: 930}
+    56: {sem_barramento: 1200, com_barramento: 1650}
+    72: {sem_barramento: 1790, com_barramento: 2400}
+  armario_sobrepor:   # quadro de comando IP54, porta com fecho, placa de montagem; L x A x P (mm)
+    "400x300x200": 220
+    "500x400x200": 380
+    "600x400x200": 420
+    "700x500x250": 580
+    "800x600x250": 700
+    "1000x800x300": 1250
+    "1200x800x300": 1450
+  auto_sustentavel:
+    "2000x800x600": 6500
+  fontes:
+    - {item: "embutir_din / sobrepor_din", site: "SINAPI 13393/13395/12039/39762/39763 (embutir) e 39756–39761 (sobrepor), aço galvanizado com barramento trifásico", data: "2026-07", faixa: "embutir 12: 331,78 · 18: 464,95 · 24: 488,62 · 36: 563,18 · 48: 962,31; sobrepor 12: 344,39 · 18: 430,33 · 30: 579,91 · 36: 716,19 · 42: 959,14 · 48: 860,88"}
+    - {item: "embutir_din / sobrepor_din", site: "dimensional (Cemar/Pial Legrand QDETN/QDSTN 100 A e QDETG/QDSTG 150–225 A)", data: "2026-10-12", faixa: "embutir com barr.: 16: 481 · 28: 589–670 · 34: 753 · 44: 866 · 56: 1.820 · 70: 2.410; sem barr.: 16: 306 · 28: 369 · 34: 354 · 44: 476 · 56: 800–978 · 70: 1.300–1.350. Sobrepor com barr.: 16: 526–542 · 28: 641–670 · 34: 853 · 44: 1.000 · 56: 2.040 · 70: 2.730; sem barr.: 16: 273–332 · 28: 357 · 34: 431–522 · 44: 612 · 56: 1.200 · 70: 1.680–1.910"}
+    - {item: embutir_din, site: "GOINFRA 072190–072206 (metálico embutir instalado, inclui MO)", data: "2026-04", faixa: "24: 1.324 · 34: 1.482 · 44: 1.669 · 56: 1.685 · 70: 2.219"}
+    - {item: armario_sobrepor, site: "andra (Luk, Lumibrás, Cemar CE)", data: "2026-10-12", faixa: "400x300x200: 158–348 · 500x400x200: 221–521 · 600x400x200: 277–562 · 800x600x250: 532–1.051 · 1000x600: 763–1.302 · 1200x800: 1.250–1.288"}
+    - {item: armario_sobrepor, site: "dimensional (Cemar Legrand CE; teto Schneider NSYCRN, Rittal AX, Legrand Atlantic)", data: "2026-10-12", faixa: "STD 700x500x250: 736 · Rittal AX 1000x800x300: 2.090 · Legrand 1000x800x300: 2.700"}
+    - {item: armario_sobrepor, site: "GOINFRA 3140/3142/3144/4017; ORSE 3836", data: "2026-04 / 2026-07", faixa: "40x30x20: 219,62 · 40x40x20: 250,66 · 60x60x20: 498,27 · 80x60x25: 697,57 · 60x50x20: 423,02"}
+    - {item: auto_sustentavel, site: "catalogo.bticino.it (Legrand Blizzard Pro 2000x800x600 IP55); ORSE 14189 (QG 900x800x200 c/ barramento 300 A R$ 3.857,56); ORSE 12874 (QG 1800x1000x600 c/ barramento 800 A R$ 22.271,27)", data: "2026-07", faixa: "Blizzard Pro € 2.003,41 sem IVA"}
+  criterio: >
+    Módulos DIN pela nomenclatura Cemar "xx/yy" = xx DIN / yy UL. Caixas DIN: média
+    SINAPI × distribuidor (linha N/G Cemar-Pial) para módulos equivalentes; interpolados:
+    embutir com barramento 18/56/72 e sem barramento 18/36; sobrepor com barramento
+    24/56/72 e sem barramento 18. 56 e 72 módulos usam a linha G (225 A) como teto.
+    QD em PVC custa de 25% a 50% do metálico (SINAPI 39794–39807: R$ 35,37 a R$ 550,10).
+    armario_sobrepor: mediana entre linha econômica (Luk/Lumibrás), Cemar CE e GOINFRA,
+    premium fora; 700x500x250 e 1000x800x300 interpolados. auto_sustentavel ESTIMADO:
+    invólucro vazio com placa e porta, linha nacional (Taunus/Cemar/Lukma), sem
+    barramento; faixa R$ 4.500–12.000.
+  confianca: "embutir_din/sobrepor_din/armario_sobrepor media; auto_sustentavel baixa"
+
+# =============================================================================
+# 7. BARRAMENTOS
+# =============================================================================
+barramentos:
+  cobre_kg: 156.00
+  barra_m:   # cobre eletrolítico, densidade 8,9 kg/dm³
+    "1/2x1/8": 56
+    "3/4x1/8": 81
+    "1x1/8": 107
+    "1x1/4": 224
+    "2x1/4": 445
+    "80x10mm": 1110
+  pente_trifasico_12p: 48.89
+  isolador: 9.00
+  regua_neutro_terra: {12: 35.00, 24: 65.00}
+  fontes:
+    - {item: cobre_kg, site: "SINAPI 12329 (buscadorsinapi SP R$ 156,31; orcamentor nacional R$ 155,96); ORSE vergalhão de cobre R$ 160/kg", data: "2026-07 a 2026-09", faixa: "R$ 155,96–160,00/kg"}
+    - {item: cobre_kg, site: "reporteminero.cl / Cochilco (LME) e PTAX média set/2026 ≈ 5,11", data: "2026-09-01", faixa: "US$ 14.395,50/t → metal ≈ R$ 73,6/kg; barra ≈ 2,1 × metal"}
+    - {item: barra_m, site: "GOINFRA 3011–3021 / 3966", data: "2026-04", faixa: "3/4x1/8 R$ 78,40 · 1x1/8 R$ 102,53 · 1.1/4x3/16 R$ 220,33 · 2x1/4 R$ 441,38"}
+    - {item: pente_trifasico_12p, site: "dimensional / andra / telhanorte (Steck S3F210B, Schneider EZ9X33312, Brum BRT12D)", data: "2026-10-12", faixa: "R$ 32,90–54,53 (mono 12p R$ 19,99–25,37; bif 12p R$ 36,00–46,41; trif 57p/1 m R$ 198,88–289,90)"}
+    - {item: isolador, site: "dimensional (Steck, Cebel, Siemens); GOINFRA 3341–3346; ORSE 3449/3841/4942/4945/9600", data: "2026-04 a 2026-10", faixa: "R$ 4,50–21,75 (30x30 ≈ R$ 7–10; 40x40/50x40 ≈ R$ 15–18; 60x50 ≈ R$ 22)"}
+    - {item: regua_neutro_terra, site: "dimensional / andra / copafer (Steck SBN/SBT, Schneider EZ9E33)", data: "2026-10-12", faixa: "6–12 furos R$ 13,64–39,99; Cemar 12 furos 100 A R$ 112,77"}
+  criterio: >
+    Barra por metro = kg/m × R$/kg (156), conferida com GOINFRA (diferença menor que 8%);
+    3/4x1/8, 1x1/8 e 2x1/4 = média entre cálculo e GOINFRA. 80x10 mm pode sair de 5% a 10%
+    abaixo. isolador = epóxi BT M8 30x30 (o mais usado). Régua de 24 furos interpolada.
+  confianca: media
+
+# =============================================================================
+# 8. MIUDEZAS DE MONTAGEM
+# =============================================================================
+miudezas:
+  trilho_din_m: 22.00
+  canaleta_m: 28.00
+  borne: 7.00
+  terminal_un: 0.20
+  cabo_flex_m: {1.5: 1.80, 2.5: 2.70, 4: 4.50, 6: 6.60, 10: 12.40, 16: 17.80, 25: 25.00}
+  identificacao_por_circuito: 2.50
+  plaqueta: 25.00
+  porta_documento: 55.00
+  fechadura: 35.00
+  ventilacao_kit: 760.00
+  barreira_policarbonato_m2: 290.00
+  barreira_policarbonato_R_m2: 450.00   # 4–6 mm, cortada e furada, barreira IP2X
+  fontes:
+    - {item: trilho_din_m, site: "dimensional (Cemar 2 m R$ 42,99; Schneider R$ 112–114); GOINFRA 3481 R$ 11,38/m; ORSE 9602 R$ 30/un", data: "2026-04 a 2026-10", faixa: "R$ 11,38–56/m"}
+    - {item: canaleta_m, site: "dimensional / obramax (Steck, Hellermann, Ilumi); ORSE 11471/14135/11731", data: "2026-07 a 2026-10", faixa: "30x50 R$ 18,90 · 50x50 R$ 12,77–30,00 · 50x80 R$ 33,50 · 80x80 R$ 49 por m"}
+    - {item: borne, site: "GOINFRA 3032/3035 (SAK 2,5 R$ 6,24; 4 R$ 8,51); andra/dimensional (Conexel, Phoenix PT, Metaltex, Wago); ORSE 4863 R$ 8,95", data: "2026-04 a 2026-10", faixa: "2,5–4 mm² R$ 3,98–12,21 (6 mm² ≈ 10; 10 ≈ 11,80; 16 ≈ 14,60)"}
+    - {item: terminal_un, site: "dimensional (Weidmuller, Magnet, Phoenix) / andra (Eletrokit cento); SINAPI 1570–1578 (compressão estanhado)", data: "2026-07 a 2026-10", faixa: "ilhós/olhal pré-isolado R$ 0,07–0,27/un · compressão 10–50 mm² R$ 1,76–5,67/un"}
+    - {item: cabo_flex_m, site: "SINAPI 1013/1014/981/982/980/979 (450/750 V)", data: "2026-07", faixa: "1,5: 1,73 · 2,5: 2,74 · 4: 4,54 · 6: 6,53 · 10: 12,47 · 16: 17,82"}
+    - {item: cabo_flex_m, site: "dimensional / copafer / telhanorte / andra (Cabos NBR, Cobrecom, SIL, Prysmian; m e rolos de 100 m)", data: "2026-10-12", faixa: "1,5: 1,49–2,52 · 2,5: 2,21–3,79 · 4: 3,54–5,37 · 6: 5,21–8,10 · 10: 8,88–15,80 · 25: 21,10–27,21 por m"}
+    - {item: identificacao_por_circuito, site: "andra (Hellermann Millenium 100 un R$ 19,54–25,67); GOINFRA 3898 R$ 0,23; ORSE 3875 R$ 0,10", data: "2026-04 a 2026-10", faixa: "anilha R$ 0,10–0,26/un"}
+    - {item: plaqueta, site: "ORSE 13473 (acrílico 15x25 gravado R$ 46,30) / TRE-PR dispensa 92/2025 (plaqueta 2x6 gravada R$ 27,90–28,04)", data: "2025–2026", faixa: "R$ 27,90–46,30"}
+    - {item: porta_documento, site: "dimensional (Schneider NSYDPA, Cemar Legrand, Tasco)", data: "2026-10-12", faixa: "R$ 45,99–78,88"}
+    - {item: fechadura, site: "dimensional (Cemar Legrand fecho lingueta R$ 10,99; Rittal Comfort R$ 433–555)", data: "2026-10-12", faixa: "R$ 10,99–554,99"}
+    - {item: ventilacao_kit, site: "dimensional (Tasco grelha+filtro R$ 63,99–146,99; ventilador c/ filtro Tasco R$ 370,99, Pfannenberg R$ 698,99, Cemar R$ 1.019,99)", data: "2026-10-12", faixa: "R$ 435–1.167 por kit"}
+    - {item: barreira_policarbonato_m2, site: "ORSE 13716 (policarbonato cristal 3 mm R$ 286,45/m²), 14713 (branco 3 mm R$ 187,53/m²), 13513 (fumê 8 mm R$ 371,07/m²)", data: "2026-07", faixa: "R$ 187,53–371,07/m²"}
+  criterio: >
+    canaleta_m = recortada 50x50 (30x50 ≈ 19; 50x80 ≈ 34; 80x80 ≈ 49). borne = SAK
+    2,5–4 mm². terminal_un = ilhós ou olhal pré-isolado até 6 mm² (cento ≈ R$ 10–25).
+    cabo_flex_m: média SINAPI × distribuidor; 25 mm² só distribuidor (750 V).
+    identificacao_por_circuito = 4 anilhas (2 condutores × 2 pontas) + legenda/etiqueta
+    do circuito ≈ R$ 1,50. ventilacao_kit = ventilador 120–150 mm com filtro (≈ 700) +
+    grelha de saída com filtro (≈ 64). barreira_policarbonato_m2 = chapa compacta 3 mm
+    (barreira IP2X), só material; corte e fixação entram na montagem.
+    barreira_policarbonato_R_m2 = policarbonato ou acrílico 4–6 mm CORTADO e furado:
+    chapa ≈ R$ 320/m² (interpolada entre ORSE 3 mm R$ 286,45 e 8 mm R$ 371,07) + ≈ 40%
+    de corte, furação e acabamento com perda; faixa R$ 300–700/m²; estimado. fechadura, plaqueta
+    e barreira com poucas fontes. Atalho para o motor: miudezas ≈ 4% a 8% do material
+    ativo em QD e 8% a 12% em quadro de comando.
+  confianca: "media; fechadura, plaqueta e barreira_policarbonato_m2 baixa"
+
+# =============================================================================
+# 9. MONTAGEM, ENSAIO E MARGEM DO FABRICANTE
+# =============================================================================
+montagem:
+  rh: 52.00
+  h_por_polo_din: 0.10
+  h_por_componente_comando: 0.35
+  h_por_caixa_moldada: 1.5
+  h_fixa:
+    apartamento: 1.5
+    distribuicao: 3.0
+    comando_bomba: 4.0
+    qta: 5.0
+    geral: 8.0
+  ensaio_documentacao_por_quadro: 170.00
+  # complementos
+  rh_engenharia: 120.00
+  h_item_de_porta: 0.25
+  h_borne: 0.05
+  h_soft_starter: 1.5
+  h_ats_motorizada: 4.0
+  h_multimedidor_com_3tc: 1.5
+  h_barramento_fabricado_m: 1.0
+  ensaio_documentacao_por_tipo: {apartamento: 56, distribuicao: 112, comando_bomba: 292, qta: 464, geral: 636}
+  fontes:
+    - {site: "buscadorsinapi.com.br SP: 34761 montador eletroeletrônicos R$ 34,12/h onerado; 88264 eletricista c/ encargos complementares R$ 45,13/h; 88247 auxiliar R$ 35,30/h", data: "2026-09", faixa: "R$ 31,59–45,13/h"}
+    - {site: "orcamentor.com SINAPI: 2438 eletrotécnico R$ 40,70/h; 40924 montador mensalista R$ 5.986,40; 34783 engenheiro eletricista R$ 107,99/h (ago/2024)", data: "2026-07", faixa: "R$ 34,16–107,99/h"}
+    - {site: "SINAPI composições 93653–93671 (disjuntor DIN instalado em quadro)", data: "2026-07", faixa: "eletricista + auxiliar: 1P 0,035–0,064 h · 2P 0,071–0,094 h · 3P 0,106–0,260 h"}
+    - {site: "ORSE 13341 (quadro 2 bombas 15 cv Y-Δ, fornecimento e montagem)", data: "2026-07", faixa: "3 h eletricista + 3 h servente apropriadas (instalação; montagem embutida no material)"}
+  criterio: >
+    rh = montador SINAPI SP (R$ 34,12/h, já com encargos sociais) + ≈ R$ 11/h de
+    encargos complementares (EPI, ferramentas, alimentação, transporte, exames, seguro) +
+    15% de encarregado/supervisão de bancada; faixa R$ 45–65/h. h_por_polo_din = média de
+    0,08 h por dispositivo + 0,06 h por polo (1P ≈ 0,14 h; 3P ≈ 0,26 h; IDR 4P ≈ 0,32 h),
+    incluindo fixação, pente/fiação até o borne e anilha. h_por_componente_comando vale
+    para contator, relé, temporizador, disjuntor-motor e trafo. h_por_caixa_moldada: 1,0 h
+    até 250 A e 2,5 h de 320 a 800 A (1,5 = média). h_fixa = preparo de caixa (furação,
+    placa, trilhos, canaletas, aterramento da porta) + embalagem. Total típico em horas:
+    apartamento 12–24 polos 3–6; distribuição 30–60 polos 8–16; comando 2 bombas 10–16;
+    QTA por contatores 14–24; geral com caixa moldada 24–60; QGBT autoportante 60–120.
+    ensaio_documentacao_por_quadro = verificação de rotina NBR IEC 61439-1/-2 cl. 11
+    (inspeção, continuidade da proteção, isolamento/tensão aplicada, funcional, placa) +
+    diagrama as-built; R$ 170 = quadro médio (1 h montador + 1 h engenharia); por tipo em
+    ensaio_documentacao_por_tipo. A verificação de projeto (tipo) vem do sistema do
+    fabricante da caixa. As composições SINAPI de instalação de disjuntor são o piso. Horas
+    são estimativa técnica: calibrar com o QDC-15 (TAG); se o erro passar de 20%, ajustar
+    primeiro h_por_polo_din e h_por_componente_comando.
+  confianca: baixa
+
+margem_fabricante:
+  adotada: 0.35
+  faixa: [0.25, 0.50]
+  composicao: >
+    preço = custo_direto × (1 + DI) × (1 + L) / (1 − T), com DI = 0,10 (despesas
+    indiretas, administração e comercial), L = 0,08 (lucro) e T = 0,12 (tributos sobre a
+    venda): 1,10 × 1,08 / 0,88 = 1,350. Custo direto = materiais × fator_compra_fabricante
+    + montagem + ensaio/documentação + miudezas. Tributos: Simples Nacional Anexo II
+    (indústria) com alíquota efetiva de 8% a 13% na faixa típica de montadora de painéis;
+    Lucro Presumido com ICMS líquido de créditos, 12% a 16%. Referência TCU Acórdão
+    2622/2013: BDI de FORNECIMENTO de materiais/equipamentos pela construtora de 11,10% a
+    16,80% (piso do repasse, não a margem de quem fabrica). Markup bruto de montadoras de
+    pequeno e médio porte: 30% a 45%. Por tipo: lote de QD de apartamento 0,25–0,30;
+    distribuição e comando 0,35; QTA e QGBT sob medida 0,40–0,50.
+  fator_compra_fabricante: 0.90   # multiplica os preços de vitrine desta base; faixa 0,75–1,00
+  confianca: media
+
+# =============================================================================
+# 10. REFERÊNCIAS DE QUADROS MONTADOS (CALIBRAÇÃO)
+# =============================================================================
+referencias_quadros_montados:
+  - {descricao: "Quadro de comando 2 bombas 7,5 cv, 220 V 3F, seletora man/aut, relé de sobrecarga e contatora (material, SE)", preco: 2382.30, fonte: "ORSE 14017", data: "2026-07"}
+  - {descricao: "Idem, composição montada (SE)", preco: 2642.44, fonte: "ORSE 13321", data: "2026-07"}
+  - {descricao: "Quadro de comando 2 bombas de recalque 5 cv, 220 V 3F, seletora man/aut (SE)", preco: 3546.68, fonte: "ORSE 7402", data: "2026-07"}
+  - {descricao: "Quadro de comando 2 bombas de recalque 1/3 a 2 cv, 220 V 3F (SE; composição ORSE 7826 = R$ 3.498,48)", preco: 3238.34, fonte: "ORSE 7538", data: "2026-07"}
+  - {descricao: "Quadro de comando 2 bombas 15 cv estrela-triângulo, chapa 60x50x20, com disjuntores, relés, contatores, seletora, botões, sinaleiros e bornes; fornecimento e montagem (SE)", preco: 4628.00, fonte: "ORSE 13341", data: "2026-07"}
+  - {descricao: "Quadro de partida direta 5 cv 220 V, chapa 50x40x20 (SE)", preco: 1846.77, fonte: "ORSE 13340", data: "2026-07"}
+  - {descricao: "Painel p/ bomba, partida direta man/aut, 15 cv 3F (SE)", preco: 1850.00, fonte: "ORSE 10252", data: "2026-07"}
+  - {descricao: "Chave de partida de motor 3F com relé de falta de fase, 2 cv, instalada (GO)", preco: 783.04, fonte: "GOINFRA 070778", data: "2026-04"}
+  - {descricao: "Chave de partida de motor 3F com relé de falta de fase, 10 cv, instalada (GO)", preco: 951.96, fonte: "GOINFRA 070777", data: "2026-04"}
+  - {descricao: "QBR: quadro 2 bombas de recalque 220 V, alternância por contator de reversão, caixa 380x320x170, 0,5–7,5 cv, sem boias (MG; variações R$ 2.508 / 2.677 / 2.887 à vista)", preco: 2677.00, fonte: "lojarst.com.br", data: "2026-10-12"}
+  - {descricao: "Quadro de força e comando 2 bombas 10 cv, fornecimento e instalação (SP; material R$ 5.676,17 + MO R$ 1.425,54)", preco: 7101.71, fonte: "TCE-SP, anexo ao contrato 05/24", data: "2024"}
+  - {descricao: "QD tipo armário 30 espaços com disjuntores (SE)", preco: 2784.40, fonte: "ORSE 9532", data: "2026-07"}
+  - {descricao: "QD tipo armário 50 espaços com disjuntores, 800x600x200 (SE)", preco: 3027.43, fonte: "ORSE 9530", data: "2026-07"}
+  - {descricao: "QD tipo armário 80 espaços com disjuntores, 1000x600x250 (SE)", preco: 3988.10, fonte: "ORSE 9529", data: "2026-07"}
+  - {descricao: "QD tipo armário 90 espaços com disjuntores, 1200x800x250 (SE)", preco: 5368.99, fonte: "ORSE 9528", data: "2026-07"}
+  - {descricao: "Quadro de transferência automática p/ grupo gerador até 40 kVA (SE)", preco: 11925.50, fonte: "ORSE 4969", data: "2026-07"}
+  - {descricao: "Quadro de transferência automática p/ grupo gerador até 50 kVA (SE)", preco: 12773.14, fonte: "ORSE 10796", data: "2026-07"}
+  - {descricao: "Quadro geral de sobrepor 900x800x200, barramento 300 A, sem disjuntores (SE)", preco: 3958.46, fonte: "ORSE 13463", data: "2026-07"}
+  - {descricao: "QGF 800 A sobrepor, chapa 14 USG, barramento Cu, 1 disjuntor 3P 400 A + saídas (SE)", preco: 29243.65, fonte: "ORSE 6565", data: "2026-07"}
+  - {descricao: "Troca de quadro residencial de 12 circuitos com DR e DPS, instalado (materiais R$ 900–2.200 + MO R$ 800–1.600; faixa total R$ 1.700–3.800; valor = ponto médio)", preco: 2750.00, fonte: "canalrural.com.br", data: "2026"}
+  - {descricao: "Quadro metálico de embutir com barramento trifásico, 12 DIN, fornecimento e instalação, só caixa (nacional)", preco: 458.06, fonte: "SINAPI 101875", data: "2026-07"}
+  - {descricao: "Quadro metálico de embutir com barramento trifásico, 24 DIN, fornecimento e instalação, só caixa (nacional)", preco: 633.63, fonte: "SINAPI 101879", data: "2026-07"}
+
+# Checagem do motor com esta base (fator de compra 0,90; BDI 0,35). Não são preços de mercado.
+calibracao_motor:
+  qd_apartamento_18_polos_metalico:
+    bom: "caixa embutir 24 mód. com barramento + geral 3P 63 A 3 kA + IDR 4P 63 A + 3 DPS II 20 kA + 10 × 1P + 3 × 2P + neutro/terra + miudezas"
+    material: 1370
+    horas: 4.4
+    preco_esperado: [1900, 2300]
+  comando_2_bombas_7_5cv_alternancia:
+    bom: "caixa 500x400x200 + geral 3P 63 A + 2 contatores 25 A + 2 relés térmicos + alternador + relé de nível + falta de fase + 2 seletoras + 4 sinaleiros + emergência + 20 bornes + miudezas"
+    material: 2550
+    horas: 12
+    preco_esperado: [3900, 4500]
+    nota: "ORSE e QBR ficam de 30% a 40% abaixo porque não têm relé de nível, falta de fase nem alternador dedicado. Comparar BOM com BOM, não preço com preço."
+
+# Calibração do operador (Obra T, out/2026) — preço de quadro de apartamento comprado EM SÉRIE
+calibracao_operador:
+  qd_apartamento_serie:
+    descricao: "QD de apartamento de embutir, 9–13 polos, IDR 63 A + IDR 25 A, sem DPS, lote de 200+ unidades iguais"
+    preco_unitario: [800, 1000]
+    motor_avulso: [2150, 2360]
+    fator_serie_observado: 0.40
+    fonte: "operador (planilha Final Cliente R01, Obra T, 12/10/2026)"
+    nota: "R26.8 — acima de ~50 unidades iguais, apresentar avulso e série; o operador decide"

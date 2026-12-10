@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mep-value-council/item",
+  "title": "Item de levantamento gravado por uma frente (itens.json)",
+  "description": "Contrato que as frentes já seguiam no BRIEF-COMUM (Obra P2, Obra U, PM, Obra A, Obra V), agora verificado na hora da gravação. As listas fechadas de cada obra (disciplinas, locais, zonas, métodos, regex da prancha) vêm do bloco `contrato` da configuração da obra e são somadas a este esquema pelo scripts/motor/modelo.py.",
+  "type": "object",
+  "required": [
+    "disciplina",
+    "sistema",
+    "local",
+    "prancha",
+    "folha_titulo",
+    "mult",
+    "item",
+    "unid",
+    "qtd",
+    "metodo",
+    "confianca",
+    "evidencia"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "identificador estável do item (opcional nas obras antigas; obrigatório para o livro de correções apontar o item)"
+    },
+    "disciplina": {
+      "type": "string",
+      "minLength": 2
+    },
+    "sistema": {
+      "type": "string",
+      "minLength": 2
+    },
+    "local": {
+      "type": "string",
+      "minLength": 2
+    },
+    "torres": {
+      "type": "string"
+    },
+    "zona": {
+      "type": "string"
+    },
+    "pavimento": {
+      "type": "string"
+    },
+    "prancha": {
+      "type": "string",
+      "minLength": 3
+    },
+    "folha_titulo": {
+      "type": "string",
+      "minLength": 2
+    },
+    "mult": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "repetições da folha (o integrador multiplica)"
+    },
+    "item": {
+      "type": "string",
+      "minLength": 3,
+      "description": "descrição; com `codigo`, o motor gera o nome pelo catálogo e este texto vira conferência"
+    },
+    "codigo": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}-[0-9a-f]{6}$",
+      "description": "família do data/catalogo/materiais.yaml"
+    },
+    "atributos": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "contexto": {
+      "type": "string",
+      "description": "o que vem depois de ' — ' no nome: a linha, não o material"
+    },
+    "unid": {
+      "type": "string",
+      "minLength": 1
+    },
+    "qtd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "metodo": {
+      "type": "string",
+      "minLength": 3
+    },
+    "confianca": {
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "evidencia": {
+      "type": "string",
+      "description": "a prova: onde na prancha a quantidade foi lida (R10.1: sem prova não sai). Vazia ou só traço é recusada pelo validador."
+    },
+    "prova": {
+      "type": "object",
+      "properties": {
+        "prancha": {
+          "type": "string"
+        },
+        "recorte": {
+          "type": "string"
+        },
+        "citacao": {
+          "type": "string"
+        }
+      },
+      "description": "prova visual do item (recorte da prancha, ≥ 1.600 px no menor lado, e a citação literal)"
+    },
+    "ref_qtd": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "ref_fonte": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dif_pct": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "lista_qtd": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "lista_dif_pct": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "explicacao": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "obs": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

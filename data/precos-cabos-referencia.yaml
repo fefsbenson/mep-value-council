@@ -1,0 +1,79 @@
+# =============================================================================
+# BASE DE PREÇOS: CABOS DE COBRE FLEXÍVEIS DE BAIXA TENSÃO (R$/m)
+# Squad MEP Value Council (Tecnnika). Base PERMANENTE, reaproveitável entre projetos.
+# Chave numérica = seção em mm²; valor = R$ por METRO (rolo de 100 m dividido por 100).
+# =============================================================================
+meta:
+  data_base: "2026-10"      # coleta em 12/10/2026
+  praca: "São Paulo (SP)"
+  criterio: >
+    Preço de material para revenda/construtora, com impostos, sem frete. Coleta pela API
+    pública VTEX de Dimensional, Andra, Copafer, Telhanorte e Obramax (todas em SP).
+    Ofertas em rolo (10, 15, 25, 50 ou 100 m) foram divididas pelo comprimento. Ficaram
+    fora os multipolares (PP, 2x, 3x, 4x), os de média tensão (EPR 8,7/15 kV ou mais) e os
+    preços evidentemente de rolo anunciados como "por metro" (ex.: Afumex 1 kV 2,5 mm² a
+    R$ 425, lido como R$ 4,25/m). Por bitola, adotada a MEDIANA de SP, conferida com o
+    SINAPI (nacional 07/2026). "Não halogenado" = isolação ou cobertura LSZH/LSHF/BPE/HF,
+    nas linhas Prysmian Afumex/Afumex Green, SIL e Induscabos Atox, Cobrecom Atox, Nexans
+    LSHF/A e HEPR-SHF1 e Cabos NBR LSZH. Onde não houve oferta, o valor foi interpolado e
+    a regra está no `criterio` da família.
+  cor: "preço independe da cor"
+  como_atualizar: >
+    Semestral, ou quando o cobre na LME variar mais de 10%. GET
+    https://{loja}/api/catalog_system/pub/products/search?ft={termo}&_from=0&_to=49 com
+    termos "afumex", "atox", "noflam", "lszh", "cabo hepr", "cabo 1kv {bitola}mm",
+    "cabo flexivel {bitola}mm". Usar commertialOffer.Price e dividir pelo comprimento do
+    rolo. SINAPI: https://orcamentor.com/insumo/{codigo}/. Reajuste rápido: cabo ≈ 60% a
+    75% cobre; corrigir essa parcela pela variação de LME × PTAX.
+
+# =============================================================================
+# 1. CIRCUITO TERMINAL: FLEXÍVEL 450/750 V, NÃO HALOGENADO
+# =============================================================================
+circuito_450_750V:
+  precos: {1.5: 2.07, 2.5: 3.18, 4: 4.83, 6: 7.97, 10: 14.00}
+  pvc_comum: {1.5: 1.77, 2.5: 2.65, 4: 4.57, 6: 7.10, 10: 12.50}
+  fontes:
+    - {item: precos, site: "dimensional / andra / obramax (Prysmian Afumex Green BPE, Induscabos Atox, SIL Atox, Corfio Atox, Nexans LSHF/A, Cabos NBR LSZH)", data: "2026-10-12", faixa: "1,5: 1,46–2,39 (n=6) · 2,5: 2,50–3,79 (n=7) · 4: 3,54–5,99 (n=10) · 6: 5,99–8,39 (n=7) · 10: sem oferta"}
+    - {item: pvc_comum, site: "dimensional / andra / copafer / telhanorte / obramax (Prysmian Superastic, SIL Flexsil, Cobrecom, Cabos NBR, Megatron, Perflex; avulso e rolos de 100 m)", data: "2026-10-12", faixa: "1,5: 1,00–2,52 (n=64) · 2,5: 1,05–3,79 (n=83) · 4: 1,65–10,00 (n=100) · 6: 2,40–15,20 (n=78) · 10: 4,57–15,80 (n=34)"}
+    - {item: pvc_comum, site: "SINAPI 1013/1014/981/982/980 (cabo flexível PVC/A antichama 450/750 V)", data: "2026-07", faixa: "1,5: 1,73 · 2,5: 2,74 · 4: 4,54 · 6: 6,53 · 10: 12,47"}
+  criterio: >
+    Mediana de SP por bitola. 10 mm² não halogenado é interpolado: o não halogenado custa
+    de 6% a 20% a mais que o PVC nas bitolas de 2,5 a 6 mm² (média 1,12); aplicado
+    1,12 × 12,50. O resultado bate com o Afumex 1 kV de 10 mm² (R$ 14,50). pvc_comum =
+    PVC antichama BWF-B 70 °C, só para referência; fica a menos de 10% do SINAPI.
+  confianca: "precos media (10 mm² baixa, interpolado); pvc_comum alta"
+
+# =============================================================================
+# 2. ALIMENTADOR: FLEXÍVEL 0,6/1 kV, HEPR 90 °C, NÃO HALOGENADO
+# =============================================================================
+alimentador_0_6_1kV:
+  precos: {2.5: 3.79, 4: 6.42, 6: 8.13, 10: 14.50, 16: 18.99, 25: 33.49, 35: 49.14, 50: 61.99, 70: 88.99, 95: 118.99, 120: 141.00, 150: 182.00, 185: 225.00, 240: 299.00}
+  hepr_cobertura_pvc_referencia: {2.5: 3.14, 4: 4.99, 6: 5.89, 10: 11.99, 16: 18.99, 25: 28.99, 35: 34.99, 50: 58.49, 70: 72.21, 95: 94.99, 120: 114.43, 150: 147.66, 185: 182.99, 240: 242.99}
+  fontes:
+    - {item: precos, site: "andra / dimensional (Prysmian Afumex 1 kV e Afumex Flex Green, Cobrecom HEPR Atox, Nexans HEPR-SHF1, Induscabos Atoxflex90)", data: "2026-10-12", faixa: "2,5: 3,32–4,25 · 4: 6,42 · 6: 7,89–8,87 · 10: 12,99–14,99 · 16: 18,88–22,63 · 25: 30,99–35,99 · 35: 33,32–54,54 · 50: 61,99 · 70: 88,99 · 95: 115,99–121,99"}
+    - {item: hepr_cobertura_pvc_referencia, site: "dimensional / andra (Cabos NBR HEPR, Nexans HEPR-PVC, Induscabos Eproflex90, Cobrecom HEPR)", data: "2026-10-12", faixa: "2,5: 2,49–3,79 · 10: 9,89–13,32 (n=14) · 25: 24,99–32,32 (n=10) · 50: 49,99–70,66 (n=10) · 95: 91,10–112,99 · 150: 124,43–184,99 · 240: 219,99–246,66"}
+    - {item: referencia, site: "SINAPI 1022/1021/994/1020/995/996/1019/1018/977/998/1017/999/1000/1015 (cabo flexível PVC 0,6/1 kV)", data: "2026-07", faixa: "2,5: 3,25 · 4: 4,99 · 6: 7,26 · 10: 11,89 · 16: 18,94 · 25: 29,36 · 35: 41,50 · 50: 61,36 · 70: 85,84 · 95: 111,45 · 120: 145,75 · 150: 176,58 · 185: 216,89 · 240: 288,22"}
+  criterio: >
+    Mediana de SP das linhas não halogenadas, uma oferta por loja quando a mesma loja
+    repetia a cor. 50 e 70 mm² têm uma só oferta (Nexans HEPR-SHF1). 120, 150, 185 e
+    240 mm² não tiveram oferta não halogenada: foram INTERPOLADOS pelo fator 1,23 sobre o
+    HEPR com cobertura PVC (mediana dos fatores medidos de 6 a 95 mm², entre 1,00 e 1,40).
+    O resultado fica a até 4% do SINAPI 0,6/1 kV nas bitolas de 120 a 240 mm².
+    hepr_cobertura_pvc_referencia = mesmo cabo HEPR 90 °C com cobertura de PVC (halogenado),
+    só para referência e para refazer a interpolação.
+  confianca: "2,5 a 35 mm² media; 50, 70 e 95 mm² baixa (1 ou 2 ofertas); 120 a 240 mm² baixa (interpolado)"
+
+# =============================================================================
+# 3. CHICOTE: 0,6/1 kV, MESMA LINHA DO ALIMENTADOR
+# =============================================================================
+chicote_0_6_1kV:
+  precos: {1.5: 2.71, 2.5: 3.79}
+  fontes:
+    - {site: "andra / dimensional (Prysmian Afumex 1 kV, Induscabos Atoxflex90)", data: "2026-10-12", faixa: "1,5: 2,52–2,89 · 2,5: 3,32–4,25"}
+    - {site: "dimensional (Cabos NBR HEPR 1 kV com cobertura PVC, referência)", data: "2026-10-12", faixa: "1,5: 1,59 · 2,5: 2,49–3,79"}
+  criterio: "Mediana das ofertas não halogenadas; 2,5 mm² é o mesmo valor do alimentador."
+  confianca: media
+
+embalagem:
+  rolo_m: 100
+  bitolas_em_rolo: [1.5, 2.5, 4, 6, 10]

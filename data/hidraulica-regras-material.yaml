@@ -1,0 +1,50 @@
+# H6 — regras de material: o que vem junto de cada metro de tubo e de cada peça. Dono: frente hid-tubos.
+# Cada regra tem `fonte`. "nota" = texto da prancha (fato); "padrão observado" = razão constante nas listas do próprio
+# projeto (INFERÊNCIA: a lista é referência, não fonte — a regra precisa do sim do operador para virar padrão do escritório).
+# Uso: a frente que consolida aplica as regras sobre o tubo medido (H1+H2) e a contagem de peças (hid-pecas).
+
+pja-altoqi:                         # Obra A (AltoQi)
+  tubos:
+    - regra: "PEX: tubo monocamada + tubo bainha de MESMO diâmetro e MESMO comprimento"
+      aplica: {material: PEX, diametros: [20, 25]}
+      gera: [{item: "Tubo bainha", m_por_m: 1.0}]
+      fonte: "especificação da lista de materiais de cada planta (grupo PEX: bainha = monocamada nas 16 listas, 003…018)"
+      status: padrão observado
+    - regra: "PVC água fria e alimentação: rígido SOLDÁVEL (ø25, ø50, ø85, ø110); roscável só no tubete do hidrômetro"
+      aplica: {material: PVC}
+      fonte: "listas: grupo 'PVC rígido soldável' contém todos os tubos; 'PVC rígido roscável' só 'Tubete de polipropileno para hidrômetro'"
+      status: padrão observado
+  por_peca:                          # razão constante nas 6 listas de térreo/tipo das 3 torres (exceção anotada)
+    - {peca: [CH, LV, VS, PIA], gera: "Joelho 90 rosca fêmea PEX 20 mm × 1/2\"", qtd: 1, fonte: "listas 003/004/009/010/015/016", status: padrão observado}
+    - {peca: [TLR, MLR], gera: "Joelho 90 rosca fêmea PEX 20 mm × 3/4\"", qtd: 1, fonte: "listas 003/004/010/015/016", status: padrão observado, excecao: "009 (térreo B): 17 para 14 peças"}
+    - {peca: [CH], gera: "Registro de pressão PEX 20 mm", qtd: 1, fonte: "listas (11 = 11 chuveiros)", status: padrão observado}
+    - {peca: [CH], gera: "Conexão fixa macho 20 mm × 1/2\"", qtd: 1, fonte: "listas (11 = 11; 7 = 7 na 009)", status: padrão observado}
+    - {peca: [VS], gera: "Engate flexível cobre cromado 1/2\" 30 cm", qtd: 1, fonte: "listas (= nº de vasos e de lavatórios; atribuído ao VS — conferir)", status: padrão observado}
+  por_registro:
+    - {gera: "Adaptador soldável curto c/ bolsa-rosca p/ registro 25 mm × 3/4\"", qtd: 2, fonte: "listas: 36 = 2 × 18 RG; 38 = 2 × 19", status: padrão observado}
+  por_hidrometro:
+    - {gera: "Luva soldável c/ rosca 25 mm × 3/4\"", qtd: 2, fonte: "listas: 18 = 2 × 9; 20 = 2 × 10", status: padrão observado}
+    - {gera: "Tubete de polipropileno para hidrômetro 3/4\"", qtd: 2, fonte: "listas: idem", status: padrão observado}
+    - {gera: "Registro de gaveta bruto 3/4\"", qtd: 2, fonte: "listas: 18 RG = 2 × 9 hidrômetros (+1 no térreo)", status: padrão observado}
+
+kit-projeto:                        # Obra P2
+  tubos:
+    - regra: "Água fria em PVC rígido soldável MARROM (NBR 5648)"
+      aplica: {sistema: AF, material: PVC}
+      fonte: "4007.HID.EX.0001.LEG — ESPECIFICAÇÃO DOS MATERIAIS, 02-ÁGUA FRIA"
+      status: nota
+    - regra: "Esgoto em PVC branco série normal (NBR 5688); PVCR onde indicado ('PVCR Ø50')"
+      aplica: {sistema: [ES, EG, VE], material: PVC}
+      fonte: "0001.LEG 03-ESGOTO; rótulos 'PVCR Ø50' na 0202"
+      status: nota
+    - regra: "Tubos de queda de esgoto, pluvial e ventilação acoplados com ANEL DE BORRACHA (junta elástica)"
+      aplica: {sistema: [ES, AP, VE], trecho: vertical}
+      fonte: "0001.LEG nota geral 02"
+      status: nota
+  por_peca:
+    - {peca: "todo ponto de alimentação de água", gera: "conexão de espera METÁLICA ROSCÁVEL (vedar com fita teflon)", qtd: 1, fonte: "0001.LEG nota geral 05", status: nota}
+    - {peca: [LV, PIA, TQ], gera: "sifão com altura regulável", qtd: 1, fonte: "0001.LEG nota geral 04", status: nota}
+  suportes:
+    - {regra: "tubo suspenso sob laje: suporte rígido antes e depois de cada conexão e a cada 1,50 m", fonte: "0001.LEG nota geral 06", status: nota}
+    - {regra: "tubo vertical em shaft: perfilado 38×38 + abraçadeira ômega", fonte: "0001.LEG nota geral 03", status: nota}
+    - {regra: "pé de coluna (esgoto e pluvial): curva curta PVC reforçado precedida de tê de inspeção, ancorada", fonte: "0001.LEG nota geral 07", status: nota}

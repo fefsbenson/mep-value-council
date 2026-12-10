@@ -1,0 +1,40 @@
+---
+paths:
+  - "tasks/revisar-levantamento.md"
+  - "tasks/aplicar-revisao-operador.md"
+  - "data/projects/*/revisao-operador*/**"
+---
+# Squad de instalações · lições da fase «revisao» (gerado por scripts/licoes.py regras — não editar à mão)
+
+Carrega quando se mexe nos arquivos desta fase. São as 30 regras mais relevantes da fase (a própria letra fala da fase; depois, as mais recentes), de 119; o texto inteiro de cada uma: `python scripts/licoes.py regra ID`. Outras: `licoes.py buscar "termos"`. Decisão do operador: `licoes.py decisoes "termos"`. Prevalência quando duas colidem: decisão do operador > regra de obra > regra geral.
+
+- R55.1 — TODA DIVERGÊNCIA DO COMPARATIVO TEM ACHADO NA ANÁLISE CONSOLIDADA · Construtora V Obra A, 14/11/2026
+- R55.9 — DETALHES QUE CUSTARAM RODADA NA R+1 · Construtora V Obra A, 14/11/2026
+- R53.1 — REGRESSÃO ANTES DA R+1 · Construtora V Obra A, pacote de nov/2026, 13–14/11/2026
+- R53.3 — R+1 POR CÓPIA DE TRABALHO · Construtora V Obra A, pacote de nov/2026, 13–14/11/2026
+- R46.19 — REVISÃO R+1 DO LEVANTAMENTO: A CONFIGURAÇÃO COPIADA DA REVISÃO ANTERIOR TEM DE APONTAR PARA A NOVA EM TODO CAMPO · 10/11/2026
+- R40.2 — CONDIÇÃO REGISTRADA NA R00 VIRA DECISÃO NA R+1 · Obra V R01, 30–31/10/2026
+- R37.4 — RODADA = REVISÃO R+1 COM PROVA; DECISÃO = PALAVRAS DO OPERADOR NO CHECKPOINT · 24/10/2026
+- R29.5 — INCLUIR NA EAP = REVISÃO R+1 COM TRÊS LUGARES E A CONFERÊNCIA ZERADA
+- R25.9 — A R+1 SÓ SAI COM O COMPARATIVO ITEM A ITEM FECHADO
+- R55.3 — DOCUMENTO QUE VAI AO PROJETISTA NÃO TEM "PRÓXIMOS PASSOS" · Construtora V Obra A, 14/11/2026
+- R55.4 — SUBSTITUIR ARQUIVO NA PASTA DA OBRA · Construtora V Obra A, 14/11/2026
+- R46.18 — FLUXO QUE FUNCIONOU (reengenharia sobre o levantamento pronto) · 10/11/2026
+- R25.6 — AUDITAR A PLANILHA ANTES DE ESCREVER
+- R66.1 — OBRA EM SP SE RESPONDE PELAS ITs 2026 DO CBPMESP E PELO DECRETO 69.118/2024, COM ITEM E PÁGINA (DO-141) · 09/12/2026
+- R66.2 — IT-41/2026: RECARGA DE VEÍCULO ELÉTRICO MUDOU EM RELAÇÃO À VERSÃO DE MARÇO/2026 (Portaria CCB-003/970/2026) · 09/12/2026
+- R66.3 — TANQUE DE DIESEL DO GERADOR: A IT-25 E A IT-41 2026 NÃO BATEM ACIMA DO TÉRREO · 09/12/2026
+- R65.1 — BASE DE INSUMOS DO CLIENTE É BASE DO LEVANTAMENTO; A CORRELAÇÃO VAI EM COLUNA, SEM MUDAR A NOSSA DESCRIÇÃO · Residencial Obra D, EAP R03 → R04, Construtora C, 07/12/2026
+- R65.2 — DÚVIDA DE ESPECIFICAÇÃO VIRA PREMISSA INFERIDA, COM "A CONFIRMAR COM O PROJETISTA" · Residencial Obra D, EAP R03 → R04, Construtora C, 07/12/2026
+- R65.3 — RESPOSTA ITEM A ITEM NA PLANILHA DO CLIENTE (DO-131) · Residencial Obra D, EAP R03 → R04, Construtora C, 07/12/2026
+- R65.4 — "Ø A DEFINIR" E QUADRO SEM INVÓLUCRO NÃO SAEM · Residencial Obra D, EAP R03 → R04, Construtora C, 07/12/2026
+- R65.5 — PEÇA ABERTA QUE JÁ EXISTE NA LISTA SOMA NA LINHA EXISTENTE · Residencial Obra D, EAP R03 → R04, Construtora C, 07/12/2026
+- R65.6 — CONFERÊNCIA DE CADASTRO E MERCADO ANTES DE FECHAR EAP OU LEVANTAMENTO (DO-132) · Residencial Obra D, EAP R03 → R04, Construtora C, 07/12/2026 · [mecanismo]
+- R65.7 — LINHA QUE SUBSTITUI UM ITEM HERDA A PERDA EMBUTIDA (mesma unidade) · Residencial Obra D, EAP R03 → R04, Construtora C, 07/12/2026
+- R65.8 — PONTO ELÉTRICO SÓ SOBE EM CONJUNTO POR CAIXA, COM CORRENTE E TIPO; LEITURA POR RÓTULO NÃO SERVE (Obra U, Torre D, 08/12/2026) · Residencial Obra D, EAP R03 → R04, Construtora C, 07/12/2026
+- R65.9 — RESPOSTA DO OPERADOR NA PÁGINA VIRA ARQUIVO DE RESPOSTAS E VOLTA ESCRITA NA FICHA (DO-133, 08/12/2026) · Residencial Obra D, EAP R03 → R04, Construtora C, 07/12/2026
+- R65.10 — VISUAL DA REVISÃO SE CONFERE POR FOTO DA TELA, ABA POR ABA, CONTRA A REVISÃO ANTERIOR · Residencial Obra D, EAP R03 → R04, Construtora C, 07/12/2026
+- R65.11 — CORREÇÃO DE UMA TORRE EM LINHA DA LISTA GLOBAL DIVIDIDA COM OUTRAS: DIFERENÇA NO LOCAL DA FOLHA · Residencial Obra D, EAP R03 → R04, Construtora C, 07/12/2026
+- R65.12 — «NÃO CONFIRMADO» PORQUE A BUSCA ACABOU NÃO SE ENTREGA: REFAZ ANTES, E O FATO DE CATÁLOGO ACHADO VAI PARA A TRAVA · Residencial Obra D, EAP R03 → R04, Construtora C, 07/12/2026
+- R65.13 — PADRÃO DE ENTREGA DA EAP: O OBRA U R04 EDITADO PELO OPERADOR, JÁ ACABADO (Obra A R02, 09/12/2026, DO-140; substitui a R50.7) · Residencial Obra D, EAP R03 → R04, Construtora C, 07/12/2026
+- R63.1 — LOCAIS NOVOS PEDIDOS DEPOIS DA ENTREGA: REPARTIR CADA LOCAL ANTIGO PELA PRANCHA DE CADA LINHA, SEM RELEVANTAR · Obra U Construtora C, 02/12/2026

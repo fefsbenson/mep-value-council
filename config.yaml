@@ -1,0 +1,510 @@
+
+tested: true
+
+entry_agent: council-chief
+
+metadata:
+  name: mep-value-council
+  status: active
+  domain: "Construcao Civil - Engenharia de Valor em Instalacoes Prediais"
+
+capabilities:
+  - "quantity-takeoff-all-disciplines"
+  - "pricing-and-budget-dashboard"
+  - "wbs-eap"
+  - "critical-analysis-of-design"
+  - "value-engineering-reengineering"
+  - "design-revision-tracking"
+  - "electrical-and-site-provisional-design"
+  - "panel-design-and-pricing"
+  - "ev-charging-reports"
+  - "hvac-quotation"
+  - "technical-report-generation"
+  - "commercial-proposal-generation"
+
+pack:
+  name: mep-value-council
+  version: 1.46.0
+  short-title: MEP Value Engineering Council
+  description: >-
+    Squad de instalações prediais da Tecnnika. Levanta quantitativos de todas as disciplinas (elétrica com
+    telecom e SPDA, hidráulica, climatização, PCI e gás, viário), precifica, monta a EAP, faz a análise crítica
+    do projeto e a reengenharia por frentes, projeta a elétrica de unidade, a provisória de canteiro e quadros,
+    emite laudo de recarga de veículo elétrico, cota climatização, responde aditivos e acompanha as revisões de
+    projeto. Aprende a cada obra: lições consultáveis por fase, decisões do operador com escopo, placar de
+    correções, portão de entrega com selo e regressão única.
+  author: Tecnnika Sistemas Prediais
+  icon: "MVC"
+  entry_agent: council-chief
+  slashPrefix: mvc
+  domain: "Construcao Civil - Engenharia de Valor em Instalacoes Prediais"
+  keywords:
+    - engenharia de valor
+    - instalacoes eletricas
+    - SPDA
+    - instalacoes hidraulicas
+    - instalacoes hidrossanitarias
+    - prevencao e combate a incendio
+    - sistemas especiais
+    - reengenharia
+    - analise critica de projetos
+    - NBR 5410
+    - NBR 5419
+    - NBR 5626
+    - NBR 13714
+    - SINAPI
+    - eletromobilidade
+    - recarga veiculos eletricos
+    - EVSE
+    - smart charging
+    - NBR 17019
+    - IEC 61851
+    - value engineering
+    - HVAC
+    - ar-condicionado
+    - VRF
+    - pressurizacao de escada
+    - NBR 16401
+
+workspace_integration:
+  level: none
+  rationale: "Squad self-contained. Projetos analisados sao importados via briefing."
+  read_paths: []
+  write_paths: []
+  template_namespace: mep-value
+
+agents:
+  - id: council-chief
+    file: agents/council-chief.md
+    tier: orchestrator
+    role: "Coordenador: roteia os comandos, abre e integra as frentes, aplica os portões e fecha o aprendizado de cada entrega"
+  - id: electrical-specialist
+    file: agents/electrical-specialist.md
+    tier: 1
+    role: "Referência das frentes de elétrica, SPDA, telecom, CFTV, interfone, SDAI e emergência (absorveu o special-systems em 30/11/2026)"
+  - id: hydro-specialist
+    file: agents/hydro-specialist.md
+    tier: 1
+    role: "Referência das frentes de hidráulica, esgoto, pluvial e reuso"
+  - id: fire-protection-specialist
+    file: agents/fire-protection-specialist.md
+    tier: 1
+    role: "Referência das frentes de PCI (hidrante, sprinkler, extintor, SDAI na interface) e gás"
+  - id: ev-mobility-specialist
+    file: agents/ev-mobility-specialist.md
+    tier: 1
+    role: "Laudo e infraestrutura de recarga de veículo elétrico"
+  - id: hvac-specialist
+    file: agents/hvac-specialist.md
+    tier: 1
+    role: "Referência das frentes de climatização, ventilação, exaustão e pressurização de escada"
+  - id: value-engineer
+    file: agents/value-engineer.md
+    tier: 2
+    role: "Agente das frentes de reengenharia, do conferente e da consolidação"
+
+workflows:
+  - id: wf-levantamento
+    file: workflows/wf-levantamento.yaml
+    phases: 6
+    description: "Levantamento de quantitativos operador + agentes: Abertura -> Ferramentas -> Leitura -> Conferencia -> Decisao -> Entrega"
+
+components:
+  agents:
+    - id: council-chief
+      file: agents/council-chief.md
+      tier: orchestrator
+      role: "Coordenador: roteia os comandos, abre e integra as frentes, aplica os portões e fecha o aprendizado de cada entrega"
+    - id: electrical-specialist
+      file: agents/electrical-specialist.md
+      tier: 1
+      role: "Referência das frentes de elétrica, SPDA, telecom, CFTV, interfone, SDAI e emergência (absorveu o special-systems em 30/11/2026)"
+    - id: hydro-specialist
+      file: agents/hydro-specialist.md
+      tier: 1
+      role: "Referência das frentes de hidráulica, esgoto, pluvial e reuso"
+    - id: fire-protection-specialist
+      file: agents/fire-protection-specialist.md
+      tier: 1
+      role: "Referência das frentes de PCI (hidrante, sprinkler, extintor, SDAI na interface) e gás"
+    - id: ev-mobility-specialist
+      file: agents/ev-mobility-specialist.md
+      tier: 1
+      role: "Laudo e infraestrutura de recarga de veículo elétrico"
+    - id: hvac-specialist
+      file: agents/hvac-specialist.md
+      tier: 1
+      role: "Referência das frentes de climatização, ventilação, exaustão e pressurização de escada"
+    - id: value-engineer
+      file: agents/value-engineer.md
+      tier: 2
+      role: "Agente das frentes de reengenharia, do conferente e da consolidação"
+
+  workflows:
+    - id: wf-levantamento
+      file: workflows/wf-levantamento.yaml
+      phases: 6
+      description: "Levantamento de quantitativos operador + agentes: Abertura -> Ferramentas -> Leitura -> Conferencia -> Decisao -> Entrega"
+
+  tasks:
+    - id: levantar
+      file: tasks/levantar.md
+      agent: council-chief
+      description: "Fluxo comum de todo levantamento de quantitativos: abertura F0 (building.yaml e fronteiras), frentes com contrato, conferente às cegas, integrador com verificador, página de dúvidas do operador e rodadas R+1. A disciplina entra pelo método dela (cabos, hidráulica, HVAC, PCI e gás, viário)."
+    - id: levantar-cabos
+      file: tasks/levantar-cabos.md
+      agent: council-chief
+      description: "Levantamento de cabos por quadro, circuito e trecho (fase/neutro/terra/retorno, bitola, encaminhamento, verticais por prumada, multiplicacao por tipo) + alimentadores; planilha no formato do memorial do operador com consolidado de compra por especificacao x bitola x cor. Referencia: data/projects/obra-t/reports/cabos/"
+    - id: levantar-hidraulica
+      file: tasks/levantar-hidraulica.md
+      agent: council-chief
+      description: "Levantamento hidraulico pelo motor: tubo por sistema x material x diametro (H1), vertical por peca e por isometrico x ocorrencias (H2), conexoes e kit de ponta (H3), pecas/registros/hidrometros (H4), prumadas por planta ou esquema vertical (H5), regras de material (H6). Scripts: scripts/hidraulica-*. Referencia: data/projects/obra-a/findings/hidraulica-motor/"
+    - id: levantar-hvac
+      file: tasks/levantar-hvac.md
+      agent: council-chief
+      description: "Levantamento de HVAC (v0.1, por pesquisa, sem obra ainda): linhas frigorigenas por diametro (liquido e succao) com verticais pelos cortes, isolamento, dreno, interligacao, kits, carga de gas, VRF por trecho, dutos em m2 por bitola, exaustao e itens de pressurizacao/garagem pela praca (SP x SC). Regras: data/hvac-levantamento.yaml. Especialista: hvac-specialist"
+    - id: levantar-pci-gas
+      file: tasks/levantar-pci-gas.md
+      agent: council-chief
+      description: "Método de PCI, sprinkler e gás (hidrantes, alarme, extintores, sinalização, emergência, GLP/GN), chamado pela levantar. Escrito sobre Obra U, Obra D e Obra P2. Referência: fire-protection-specialist."
+    - id: levantar-viario
+      file: tasks/levantar-viario.md
+      agent: council-chief
+      description: "Método de viário e implantação (redes externas), chamado pela levantar: motor de levantamento com as configurações de Obra A e Obra F."
+    - id: guardar-indices-levantamento
+      file: tasks/guardar-indices-levantamento.md
+      agent: council-chief
+      description: "Guarda de sanidade: compara a ficha da obra com os índices das obras anteriores (por unidade, apto tipo, torre × pavimento, relações e R$) e lista o que sai da faixa."
+    - id: precificar-levantamento
+      file: tasks/precificar-levantamento.md
+      agent: council-chief
+      description: "Preço unitário em todos os itens pela hierarquia de fontes, quadros pelo unifilar, dashboard de orçamento e memória interna de preços."
+    - id: precificar-quadro
+      file: tasks/precificar-quadro.md
+      agent: council-chief
+      description: "Preco de quadro eletrico montado (metodo de fabricante) a partir do diagrama unifilar: BOM por agentes, normalizacao de engenharia, motor scripts/quadro-precificar.py sobre data/precos-quadros-referencia.yaml (componentes + caixa + barramento + miudezas + montagem + ensaio NBR IEC 61439 + BDI), calibracao e memoria interna. Referencia: data/projects/obra-t/findings/quadros/"
+    - id: montar-eap
+      file: tasks/montar-eap.md
+      agent: council-chief
+      description: "EAP de instalações no padrão Obra S: lista global, mapa de rateio por local, EAP codificada, perdas, dashboard e aba PREENCHER."
+    - id: relatar-analise-levantamento
+      file: tasks/relatar-analise-levantamento.md
+      agent: council-chief
+      description: "Análise crítica do levantamento ao cliente (documentos pendentes, cartões por disciplina, premissas, plano de entrega), com o crivo (scripts/analise-critica-crivo.py), o pacote e o e-mail de entrega."
+    - id: aplicar-revisao-operador
+      file: tasks/aplicar-revisao-operador.md
+      agent: council-chief
+      description: "Revisão anotada pelo operador: cada pedido vira linha rastreável, aplicação com a régua única, R+1 pela cadeia de geração, resposta item a item, placar (scripts/placar.py), decisões e lições."
+    - id: revisar-levantamento
+      file: tasks/revisar-levantamento.md
+      agent: council-chief
+      description: "Motor de revisao: sobreposicao de revisoes de projeto, diagnostico de impacto, planilha R+1 escrita pelo Excel com comentario por celula e aba de registro, relatorio de analise comparativa. Scripts: scripts/revisao-*. Padrao-ouro: data/projects/obra-t/reports/revisao-2408/"
+    - id: reengenhar
+      file: tasks/reengenhar.md
+      agent: value-engineer
+      description: "Reengenharia por frentes sobre o levantamento precificado: catálogo, cálculo com asserts, croquis, conferente, lote de correções e consolidação. Substitui o ciclo original arquivado em 30/11/2026."
+    - id: validar-reengenharias
+      file: tasks/validar-reengenharias.md
+      agent: council-chief
+      description: "Página de decisão ao operador (com banco), leitura das respostas, aplicação, recálculo do montante e liberação do relatório (validation_status = validated)."
+    - id: generate-report
+      file: tasks/generate-report.md
+      agent: council-chief
+      description: "Relatório de reengenharias em PDF pela skill relatorio-tecnico-pdf (contrato em data/report-output-contract.md), só depois da validação aplicada."
+    - id: projetar-eletrica
+      file: tasks/projetar-eletrica.md
+      agent: council-chief
+      description: "PADRAO DE ENTREGA (Apto 2703, R00 04/11 e R01 05/11/2026): projeto eletrico autoral de unidade/reforma, F1 a F8 com portoes. Folhas EL-01..EL-05 no CADCraft (planta com marcas de condutor, unifilar, quadro de cargas, detalhes, anexo), memorial, planilha e PDF unico por scripts/eletrica_cad.py, eletrica_folhas.py, eletrica_conferir.py, eletrica_entrega.py. Caso de teste: data/projects/reforma-cliente-a-2703/eletrico/. Licoes: Categoria 43"
+    - id: projetar-provisoria
+      file: tasks/projetar-provisoria.md
+      agent: council-chief
+      description: "PADRAO DE ENTREGA (Obra U Construtora C, 28-30/11/2026, R05 interna = R00 ao cliente): instalacao eletrica provisoria de canteiro. Fontes separadas (trafo novo -> QGBT-OBRA com espera de gerador intertravada; poste existente -> QGC), QDT por torre, demanda por FD de cada quadro x FS do conjunto, rede enterrada em trechos com CP, aluminio quadruplex com trafo proprio, seccionamento TN-S, 8 folhas PROV no CADCraft (a ultima e a lista de material por etapa de compra, padrao da entrega), planilha e memorial; entrega salva na pasta da obra. Referencia: data/projects/obra-u/provisoria/f1-implantacao/. Licoes: Categoria 60"
+    - id: projetar-quadro
+      file: tasks/projetar-quadro.md
+      agent: council-chief
+      description: "Projeto de quadro (novo ou miolo de retrofit) para o fabricante: decisoes com o operador, rascunho interativo, desenhos em escala pelo motor scripts/diagramas_eletricos.py (unifilar, ligacao, frontal, lateral), render 3D e capa no Higgsfield, PDF Tecnnika por scripts/quadro-fabricante-pdf.py (gerador oficial importado, validacao de ocupacao). Padrao-ouro: data/projects/obra-n/reports/retrofit-quadro-elevadores/projeto-miolo/"
+    - id: cotar-climatizacao
+      file: tasks/cotar-climatizacao.md
+      agent: council-chief
+      description: "PADRAO DE ENTREGA (Obra G 2703/2603, 21/10/2026): pacote de cotacao de climatizacao de obra pequena. A escopo de instalacao por unidade (PDF + croqui A3 + planilha material x MO por etapa, item destacado), B lista de equipamentos por marca para o distribuidor (veredito, trocas, planilha por marca), C estudo de decisao para o cliente. Referencia: data/projects/reforma-cliente-a-2703/reports/climatizacao/. Especialista: hvac-specialist"
+    - id: esclarecer-aditivo
+      file: tasks/esclarecer-aditivo.md
+      agent: council-chief
+      description: "PADRAO DE ENTREGA (Obra G, 21/10/2026): resposta ao contratante sobre aditivo questionado, item por item (o que o contrato remunerou, o que mudou no projeto, conclusao), conferencia do calculo do cliente e proposta de fechamento so a pedido. Valores com trava assert. Referencia: data/projects/reforma-cliente-a-2703/reports/aditivo01/"
+    - id: gerar-laudo-eletromobilidade
+      file: tasks/gerar-laudo-eletromobilidade.md
+      agent: council-chief
+      description: "Laudo de capacidade para recarga veicular (SAVE) + pacote de entrega Fase 1. Padrao-ouro: data/projects/obra-n/reports/laudo-f1/"
+    - id: gerar-proposta
+      file: tasks/gerar-proposta.md
+      agent: council-chief
+      description: "Proposta comercial Tecnnika em PDF, de obra única ou de pacote. A geradora oficial (squad × skill proposta-tecnnika) é decisão do operador em aberto."
+
+  templates:
+    - id: brief-agente-levantamento
+      file: templates/brief-agente-levantamento.md
+      description: "Molde do brief de cada frente (leitor, ferramenteiro, conferente), com o bloco de lições preenchido pelo licoes.py pacote"
+    - id: brief-levantamento-cabos
+      file: templates/brief-levantamento-cabos.md
+      description: "Brief da frente de cabos por quadro, circuito e trecho"
+    - id: brief-bom-quadros
+      file: templates/brief-bom-quadros.md
+      description: "Brief da lista de materiais (BOM) de quadros para a precificação"
+    - id: brief-revisao-agentes
+      file: templates/brief-revisao-agentes.md
+      description: "Brief das frentes da revisão de projeto (R+1)"
+    - id: field-validation-tmpl
+      file: templates/field-validation-tmpl.html
+      description: "Página de validação das reengenharias, rota alternativa à página com banco"
+    - id: final-report-tmpl
+      file: templates/final-report-tmpl.html
+      description: "HTML-contrato do relatório de reengenharias: fonte da skill relatorio-tecnico-pdf, não entregável"
+    - id: eletrica-simbologia-notas-carimbo
+      file: templates/eletrica-simbologia-notas-carimbo.md
+      description: "Simbologia, notas e carimbo do projeto elétrico autoral"
+    - id: entrada-projeto-eletrico
+      file: templates/entrada-projeto-eletrico.yaml
+      description: "Entrada de dados do projeto elétrico (scripts/eletrica_entrada.py)"
+
+  checklists:
+    - id: entrega-levantamento-checklist
+      file: checklists/entrega-levantamento-checklist.md
+      gate: "Antes de entregar ao cliente (scripts/portao.py grava o selo)"
+      description: "Portão de verdade da entrega: texto, preço, crivo, página com prova e recontagem às cegas"
+    - id: projeto-eletrico-checklist
+      file: checklists/projeto-eletrico-checklist.md
+      gate: "F1 a F8 do projeto elétrico autoral"
+      description: "Conferência do projeto elétrico por fase"
+
+  data:
+    - id: design-system
+      file: data/design-system.yaml
+      description: "Design system corporativo para relatorios"
+    - id: norms-reference
+      file: data/norms-reference.yaml
+      description: "Referencia normativa completa por disciplina"
+    - id: lessons-learned
+      file: data/lessons-learned.md
+      description: "As 747 regras das obras, em 61 categorias. Não se carrega inteiro: núcleo em data/licoes-nucleo.md, o resto por scripts/licoes.py (pacote, buscar, regra, decisoes) e pelas regras por fase em .claude/rules/mep-licoes-*.md"
+    - id: ev-reference-guide
+      file: data/eletromibilidade/compass_artifact_wf-f169290d-90c1-4a2b-a918-d8510261d15d_text_markdown.md
+      description: "Guia de referencia EV - dados de mercado, custos, jurisprudencia e regulatorio"
+    - id: hvac-referencia
+      file: data/hvac-referencia.md
+      description: "Guia de HVAC: normas vigentes, SP x SC (bombeiro, garagem, codigo de obras), criterios de projeto, analise critica (blindspots), reengenharias H-AC, aditivos e lacunas"
+    - id: hvac-levantamento
+      file: data/hvac-levantamento.yaml
+      description: "Regras de levantamento de HVAC: linhas por fabricante e capacidade, parede do cobre, isolamento, dreno, eletrica de interface, kits, VRF, dutos e listas-modelo"
+    - id: hvac-multisplit-marcas
+      file: data/hvac-multisplit-marcas.yaml
+      description: "Multi-split e mini-VRF residencial por marca (out/2026): conferencia de compatibilidade, regras de troca, condensadoras e limites, evaporadoras e o que nao existe por marca, splits avulsos, mini-VRF, lacunas"
+    - id: precos-hvac-referencia
+      file: data/precos-hvac-referencia.yaml
+      description: "Base de precos de HVAC out/2026 SP e SC (SINAPI 09/2026, SIURB, compras publicas, e-commerce) com fonte, n e confianca"
+    - id: deviation-registry
+      file: data/deviation-registry.yaml
+      description: "Registry de desvios formalizados (Mandamento 7)"
+    - id: infrastructure-map
+      file: data/infrastructure-map.yaml
+      description: "Mapa de infraestrutura, dependencias e recursos do squad"
+    - id: composition-rules
+      file: data/composition-rules.yaml
+      description: "Regras de composicao SINKRA e mapeamento de dominios (Strategic/Tactical/Operational)"
+    - id: report-output-contract
+      file: data/report-output-contract.md
+      binding: true
+      description: "CONTRATO VINCULANTE: todo output de relatorio/laudo em PDF usa a skill relatorio-tecnico-pdf (ReportLab). NUNCA chromium. Ler antes de generate-report."
+    - id: licoes-nucleo
+      file: data/licoes-nucleo.md
+      description: "As 30 regras que valem em toda obra e fase; o coordenador lê na ativação"
+    - id: licoes-mapa
+      file: data/licoes-mapa.yaml
+      description: "Categoria das lições → fases e disciplinas (base do licoes.py e das regras por fase)"
+    - id: decisoes-operador
+      file: data/decisoes-operador.jsonl
+      description: "Decisões do operador com a frase literal e o escopo (todas as obras, tipo de obra, só esta)"
+    - id: placar-qualidade
+      file: data/placar-qualidade.csv
+      description: "Correções do operador por entrega, por 100 itens e por 100 cartões, por tipo (scripts/placar.py)"
+    - id: portao-destinos
+      file: data/portao-destinos.txt
+      description: "Trechos de caminho das pastas de entrega ao cliente (hook do portão, ainda não instalado)"
+
+external_dependencies:
+  report_pdf_engine:
+    skill: relatorio-tecnico-pdf
+    path: "~/.claude/skills/relatorio-tecnico-pdf"
+    venv: "~/.claude/skills/relatorio-tecnico-pdf/.venv"
+    generator: "TEMPLATES/relatorio-html-antiorfao-reforcado.py"
+    binding: true
+    scope: "Qualquer output de relatorio/laudo tecnico em PDF (task generate-report e afins)."
+    rule: >-
+      O PDF do relatorio e SEMPRE gerado por esta skill (pipeline ReportLab, design Tecnnika oficial).
+      NUNCA via chromium/puppeteer/weasyprint/HTML->PDF improvisado. O HTML e fonte-contrato (input),
+      nunca o entregavel. Procedimento completo e validacao obrigatoria em data/report-output-contract.md.
+    forbidden:
+      - "chromium-browser --headless --print-to-pdf (para o entregavel)"
+      - "puppeteer / weasyprint / wkhtmltopdf"
+      - "CSS livre em vez das classes semanticas da skill"
+      - "entregar HTML como se fosse o relatorio final"
+    contract_ref: data/report-output-contract.md
+    lessons_ref: "data/lessons-learned.md (Categoria 13, R13.1-R13.11)"
+
+# handoff_protocol, sinkra_composition e token_registry descreviam o pipeline wf-value-engineering, arquivado em
+# 30/11/2026: estão em archive/config-pipeline-ve.yaml.
+
+pattern_library:
+  prefix: MVC
+  naming_convention:
+    format: "{PREFIX}-{CATEGORY}-{NUMBER}"
+    example: "MVC-TP-001"
+  categories:
+    - id: TP
+      name: "Task Patterns"
+    - id: EP
+      name: "Executor Patterns"
+    - id: VP
+      name: "Value Engineering Patterns"
+    - id: NP
+      name: "Norms Patterns"
+    - id: RP
+      name: "Report Patterns"
+    - id: DP
+      name: "Documentation Patterns"
+  patterns: []
+
+task_standards:
+  enforce_anatomy: true
+  validator: "MVC-TP-001"
+  required_fields:
+    - task_name
+    - status
+    - responsible_executor
+    - execution_type
+    - input
+    - output
+    - action_items
+    - acceptance_criteria
+
+executor_types:
+  human:
+    id: "MVC-EP-001"
+    name: "Human Executor"
+    use_for:
+      - "Decisoes criticas de reengenharia"
+      - "Aprovacao de propostas de valor"
+      - "Validacao final de relatorios"
+  agent:
+    id: "MVC-EP-002"
+    name: "Agent Executor (AI)"
+    use_for:
+      - "Analise tecnica de projetos"
+      - "Pesquisa normativa"
+      - "Geracao de relatorios"
+      - "Calculo de reducao de custo"
+  hybrid:
+    id: "MVC-EP-003"
+    name: "Hybrid Executor"
+    use_for:
+      - "Analise critica com validacao humana"
+      - "Revisao de propostas de reengenharia"
+      - "Briefing guiado"
+  worker:
+    id: "MVC-EP-004"
+    name: "Worker Executor"
+    use_for:
+      - "Geracao de HTML do relatorio"
+      - "Persistencia de estado do projeto"
+      - "Indexacao de reengenharias"
+
+workflow_config:
+  checkpoint_policy: always_active
+  fail_fast: false
+  allow_manual_override: true
+
+state_management:
+  description: "Uma pasta por obra, com o estado em arquivo: nada depende da memória da sessão"
+  base_path: "data/projects"
+  structure:
+    project_dir: "{base_path}/{obra}/"
+    state_file: "state.json"
+    estado_file: "ESTADO.md (10 linhas, gerado por scripts/estado.py; a porta de entrada da retomada)"
+    jobs_dir: "jobs/ (scripts/job.py)"
+    ordens_dir: "ordens/ (scripts/ordem.py)"
+    retomada_dir: "retomada/ (scripts/retomar.py)"
+    portao_dir: "portao/ (selos de scripts/portao.py)"
+    reports_dir: "reports/"
+  capabilities:
+    - "Várias obras em paralelo"
+    - "Retomada pelo ESTADO.md e, depois de queda por limite de uso, pelo retomar.py"
+    - "Job longo com dono e recibo; ordem às frentes numerada e com recibo"
+    - "Selo do portão com o sha256 de cada arquivo entregue"
+
+settings:
+  greeting:
+    show_banner: true
+    show_quick_commands: true
+    show_stats: false
+  activation:
+    auto_load_data: false
+    show_tips: true
+
+norms_reference:
+  electrical:
+    - "NBR 5410:2004 - Instalacoes eletricas de baixa tensao"
+    - "NBR 14039 - Instalacoes eletricas de media tensao"
+    - "NBR 5444 - Simbolos graficos para instalacoes eletricas prediais"
+    - "Normas concessionarias locais (CEMIG, ENEL, CPFL, etc.)"
+  spda:
+    - "NBR 5419:2015 - Protecao contra descargas atmosfericas (Partes 1-4)"
+  hydraulic:
+    - "NBR 5626:2020 - Instalacao predial de agua fria e agua quente"
+    - "NBR 7198 - Projeto e execucao de instalacoes prediais de agua quente"
+  hydrosanitary:
+    - "NBR 8160:1999 - Sistemas prediais de esgoto sanitario"
+    - "NBR 10844:1989 - Instalacoes prediais de aguas pluviais"
+    - "NBR 15575 - Norma de desempenho"
+  fire_protection:
+    - "NBR 13714 - Sistemas de hidrantes e mangotinhos"
+    - "NBR 10897 - Sistemas de protecao contra incendio por chuveiros automaticos"
+    - "NBR 12693 - Sistemas de protecao por extintores de incendio"
+    - "NBR 17240 - Sistemas de deteccao e alarme de incendio"
+    - "Instrucoes Tecnicas do Corpo de Bombeiros (IT-xx)"
+  special_systems:
+    - "NBR 14565 - Cabeamento estruturado para edificacoes comerciais"
+    - "NBR 16264 - Cabeamento estruturado residencial"
+    - "NBR 5410 (secao sistemas de comunicacao)"
+    - "ANATEL - Regulamentos de telecomunicacoes"
+    - "NBR IEC 62676 - CFTV (Vigilancia por video)"
+  ev_mobility:
+    - "NBR 17019:2022 - Instalacoes eletricas de recarga para veiculos eletricos"
+    - "NBR 5410:2004 - Instalacoes eletricas de baixa tensao (norma-mae, revisao prevista final 2026)"
+    - "NBR IEC 61851-1:2021 - Sistema condutivo de recarga - Requisitos gerais"
+    - "NBR IEC 61851-22 - Estacao de recarga CA"
+    - "NBR IEC 61851-23 - Estacao de recarga CC"
+    - "NBR IEC 62196-1:2021 e 62196-2:2021 - Plugues, tomadas e conectores (Tipo 2 / CCS2)"
+    - "NBR 5419 - Protecao contra descargas atmosfericas (exigida por concessionarias para EVSE)"
+    - "Diretriz Nacional SAVE (LIGABOM Portaria 029/2025) - Parametros minimos nacionais para garagens com SAVE"
+    - "IT-41/2026 (Portaria CCB-021/812/2026) - Inspecao visual em BT, SAVE, fotovoltaica, GMG e BESS (SP; data/normas-sp-cbpmesp/IT-41.md)"
+    - "IN 23/2026 Santa Catarina - Norma de bombeiros SC com Projeto Baseado em Desempenho"
+    - "NT 40/2025 Paraiba - Norma tecnica bombeiros PB (em vigor desde 01/01/2026)"
+    - "NT 45/2024 Goias - Norma tecnica bombeiros GO (revisada out/2025)"
+    - "Lei 18.403/2026-SP - Direito a instalacao de SAVE em vaga privativa e capacidade minima em novos empreendimentos"
+    - "Lei 17.336/2020-SP - Obriga novos empreendimentos a prever solucao de recarga com medicao individualizada"
+    - "Lei 16.402/SP - Vagas com infraestrutura para recarga EV"
+    - "Resolucao ANEEL 1.000/2021 - Marco regulatorio de recarga (veda V2G)"
+    - "Energisa NDU 042 v2.0 (fev/2026) - Norma tecnica concessionaria para EVSE"
+    - "Enel ET-0280 - Especificacao tecnica para EVSE"
+    - "INMETRO NT 4/2024 - Nao intervencao regulatoria em conectores (mercado converge Tipo 2/CCS2)"
+  hvac:
+    - "NBR 16401-1:2024 e NBR 16401-2:2024 - Condicionamento de ar (projeto; conforto). NBR 16401-3:2024 cancelada em 06/2025: usar 2008"
+    - "NBR 16655-1/-2/-3 - Instalacao de split e compacto residencial ate 18 kW"
+    - "NBR 16069:2018 e NBR ISO 5149 - Seguranca em sistemas frigorificos (limite de refrigerante por ambiente)"
+    - "NBR 7541 - Tubo de cobre para refrigeracao"
+    - "NBR 17037:2023 - QAI em ambientes nao residenciais (referencia do PMOC); Lei 13.589/2018 (PMOC); Portaria MS 3.523/1998 (27 m3/h por pessoa)"
+    - "NBR 13971 - Manutencao programada"
+    - "NBR 14880:2014 - Pressurizacao de escada (obrigatoria em SC)"
+    - "SP: Decreto 69.118/2024 + ITs 2026 do CBPMESP (Portaria CCB-021/812/2026; base em data/normas-sp-cbpmesp/)"
+    - "SC: CBMSC IN 9/2024 (saidas de emergencia, pressurizacao) e IN 10/2024 (controle de fumaca, garagem)"
+    - "NBR 14518 (cozinha profissional), NBR 7256 (saude), NBR 10152 (ruido), NBR 17207 (data center)"
+    - "INMETRO Portaria 550/2026 (etiqueta de split ate 60.000 BTU/h; revogou a 269/2021); INI-C Portaria 309/2022 (IDRS 7,00 em 2028); Decreto 11.666/2023 (Kigali)"
