@@ -8,5 +8,8 @@ data/projects/
 saida/
 ferramentas/bin/
 ferramentas/conferencia.json
-marca/marca.yaml
-marca/amostra-marca.pdf
+# a marca é de quem usa: só o exemplo vai para o git
+marca/*
+!marca/marca.exemplo.yaml
+!marca/logo-exemplo-claro.png
+!marca/logo-exemplo-escuro.png
