@@ -1,5 +1,26 @@
 # Changelog - MEP Value Engineering Council
 
+## [Pacote 1.47.0] - 2026-12-10
+
+Pacote completo e agnóstico de marca: instalador único e as três skills que ficavam fora.
+
+### Added
+- `ferramentas/instalar.py`: cria o `.venv`, instala o `requirements.txt` e as ferramentas do sistema (winget, Homebrew
+  ou apt): Poppler, Tesseract com português (tessdata em `ferramentas/bin/tessdata`), CADCraft 0.17.1 do GitHub com
+  SHA-256 conferido, ODA File Converter pelo link do fabricante (download com retomada) e LibreDWG. Termina com a
+  tabela OK/FALTA/MANUAL e grava `ferramentas/conferencia.json`; `--conferir` só confere.
+- `.claude/skills/mvc-relatorio-tecnico/` (era `relatorio-tecnico-pdf`), `.claude/skills/mvc-proposta-tecnica/` (era
+  `proposta-tecnnika`) e `.claude/skills/ler-dwg/`, com os exemplos anonimizados.
+- `.claude/skills/mvc-configurar-marca/` e `scripts/marca.py` (`conferir`, `amostra`, `mostrar`, `logo`): a marca de
+  quem usa em `marca/marca.yaml` (fora do git); exemplo em `marca/marca.exemplo.yaml`.
+
+### Changed
+- Relatório, proposta (`gerar-proposta*.py`), análise crítica, lista mestra, painel, bases de texto, checklist e
+  diagramas leem nome, cores e logo de `scripts/marca.py`; nenhum nome de empresa fica fixo no código.
+- `eletrica_cad.py` acha o CADCraft do instalador; `levantamento-dwg-c1.py`, `cartoes/fotos.py` e as tasks usam o
+  `ler-dwg` do pacote.
+- `data/company-profile.yaml` aponta para a marca; registros profissionais dos exemplos trocados por `CREA-UF 0000000000`.
+
 ## [Pacote 1.46.0] - 2026-12-10
 
 Atualização do pacote independente, da 1.26.0 para a 1.46.0 da squad (as versões 1.27.0 a 1.46.0 estão abaixo).

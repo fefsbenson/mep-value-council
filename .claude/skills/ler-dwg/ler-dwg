@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# ler-dwg do pacote: usa o Python do .venv da squad quando existir.
+AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; RAIZ="$(cd "$AQUI/../../.." && pwd)"
+PY="${MVC_PYTHON:-$RAIZ/.venv/bin/python}"; [ -x "$PY" ] || PY=python3
+exec "$PY" "$AQUI/scripts/dwg_ler.py" "$@"

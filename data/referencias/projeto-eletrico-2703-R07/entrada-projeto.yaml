@@ -83,7 +83,7 @@ itens:
   origem: carimbo neutro até a R04; identidade na R05; logotipo fora do carimbo na R05 (R43.43, R43.45)
   bloqueante: true
   situacao: recebido
-  fonte: Responsável Técnico (exemplo), CREA-SP 5070833518, Tecnnika, logotipo; ART a preencher
+  fonte: Responsável Técnico (exemplo), CREA-UF 0000000000, empresa emissora, logotipo; ART a preencher
 - id: E13
   item: Premissas de entrada de energia (demanda × geral, concessionária, aumento de carga)
   pergunta: Se a demanda passar de 90 % do geral, mantenho o geral com verificação de obra ou proponho aumento?

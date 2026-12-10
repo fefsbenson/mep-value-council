@@ -1,6 +1,6 @@
 > **Cópia na squad (20/10/2026).** Fontes primárias e caminhos relativos citados aqui (`C-manuais/`, `A-fontes/`, `B-work/`, `C-parts/`, `D-work/`, `E-work/`) estão em `$MVC_BIBLIOTECA/hvac/` (fora do git). Síntese operacional: `data/hvac-referencia.md`.
 
-# BRIEF COMUM — Pesquisa HVAC para o MEP Value Engineering Council (Tecnnika)
+# BRIEF COMUM — Pesquisa HVAC para o MEP Value Engineering Council
 
 Data de hoje: 20/10/2026. Seu conhecimento interno pode estar defasado: VERIFIQUE na web o que pode ter mudado em
 2025–2026 (revisões de norma, portarias, preços, fases de eliminação de refrigerantes).

@@ -8,7 +8,7 @@
 **Fase:** F3 (conferência) e F5 (antes da entrega) de `workflows/wf-levantamento.yaml`; de novo na F7 para o R$.
 
 ## O que é
-Uma base de índices tirada de TODAS as obras que a Tecnnika levantou, por grupo de obra (residencial vertical, viário,
+Uma base de índices tirada de TODAS as obras que a empresa levantou, por grupo de obra (residencial vertical, viário,
 casa, retrofit, kit), e um guarda que compara a obra em andamento com as do mesmo grupo e aponta o que sai da faixa.
 Não é preço nem regra de projeto: é **sanidade** — item faltando, em dobro, unidade trocada, escopo diferente.
 

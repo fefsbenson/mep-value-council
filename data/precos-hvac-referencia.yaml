@@ -1,6 +1,6 @@
 # =============================================================================
 # BASE DE PREÇOS: HVAC (climatização, ventilação, exaustão) — material, equipamento e mão de obra
-# Squad MEP Value Council (Tecnnika). Base PERMANENTE, reaproveitável entre projetos.
+# Squad MEP Value Council. Base PERMANENTE, reaproveitável entre projetos.
 # Valores em R$, com impostos, sem frete, sem BDI. Cada família traz fonte, data, n e confiança.
 # =============================================================================
 meta:

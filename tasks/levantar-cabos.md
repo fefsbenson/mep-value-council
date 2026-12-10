@@ -27,7 +27,7 @@ agentes leem · motor calcula). Briefs: `templates/brief-agente-levantamento.md`
 |---|---|
 | `templates/brief-levantamento-cabos.md` | brief comum dos agentes (convenções, formato JSON por circuito com trechos) |
 | `data/projects/obra-t/reports/cabos/build_cabos.py` | gerador da planilha no formato do memorial do operador: Levantamento (uma linha por circuito, trechos explícitos na fórmula), Resumo por Quadro, Consolidado (lista de compra por especificação × bitola × cor, com perdas), Especificacoes |
-| `data/projects/obra-t/reports/cabos/build_cabos_premium.py` | **entrega ao cliente** (padrão desde a R01): Dashboard · Lista de Compra com preço (especificação × bitola × cor, rolo de 100 m até 10 mm²) · Levantamento · Resumo por Quadro · Preços e Premissas; design Webflow (branco/#080808/#146EF5) com logo Tecnnika no topo; preços de `data/precos-cabos-referencia.yaml`; Observações saneadas (`limpa_obs`, R6.11) |
+| `data/projects/obra-t/reports/cabos/build_cabos_premium.py` | **entrega ao cliente** (padrão desde a R01): Dashboard · Lista de Compra com preço (especificação × bitola × cor, rolo de 100 m até 10 mm²) · Levantamento · Resumo por Quadro · Preços e Premissas; design Webflow (branco/#080808/#146EF5) com logo da marca configurada no topo; preços de `data/precos-cabos-referencia.yaml`; Observações saneadas (`limpa_obs`, R6.11) |
 | Memorial-modelo do operador | `Memorial - Levantamento de Cabos (...).xlsx` — colunas Prancha · Origem · Circ. · Descrição · Tipo · Nº Fases · Fase/Neutro/Terra (mm² e nº) · Repetições · Metragem · Preto/Azul/Verde/Amarelo (m) |
 
 ## Limites conhecidos e roteiro

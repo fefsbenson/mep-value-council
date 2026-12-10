@@ -1,0 +1,111 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>
+
+<div class="index">
+  <div data-num="1">Objetivo</div>
+  <div data-num="2">Dados do Empreendimento</div>
+  <div data-num="3">Capacidade Estimada da Entrada</div>
+  <div data-num="4">Cenário A — Conjuntos de Medição</div>
+  <div data-num="5">Comparativo dos Cenários</div>
+  <div data-num="6">Plano de Ação</div>
+  <div data-num="7">Conclusões</div>
+</div>
+
+<div class="section-header">1. Objetivo</div>
+<div class="key-question">É viável instalar mais SAVE no condomínio utilizando a infraestrutura elétrica existente, sem ampliação da entrada de energia junto à concessionária?</div>
+<div class="info-box">Nota terminológica: SAVE — Sistema de Alimentação de Veículo Elétrico — é o termo técnico oficial da IT-41 e da NBR 17019 para o conjunto de infraestrutura de recarga.</div>
+
+<div class="section-header">2. Dados do Empreendimento</div>
+<div class="section-header-secondary">2.1 Entrada de Energia</div>
+<table>
+  <thead><tr><th>Item</th><th>Dado</th></tr></thead>
+  <tbody>
+    <tr><td>Concessionária</td><td>Enel Distribuição São Paulo</td></tr>
+    <tr><td>Sistema</td><td>Trifásico 220V (F-F) / 127V (F-N)</td></tr>
+    <tr><td>Transformador</td><td>Poste aéreo Enel — ~225 kVA</td></tr>
+  </tbody>
+</table>
+
+<div class="section-header">3. Capacidade Estimada da Entrada</div>
+<div class="section-header-secondary">3.1 Elementos Limitantes</div>
+<div class="calc-block" data-title="Elemento 1 — Transformador (TETO ABSOLUTO)">
+Transformador: poste aéreo Enel, ~225 kVA<br/>
+Capacidade em corrente: 225.000 ÷ (√3 × 220) = 590A — TETO ABSOLUTO<br/>
+» ESTE É O TETO ABSOLUTO DE CAPACIDADE DO CONDOMÍNIO
+</div>
+<table>
+  <thead><tr><th>Elemento</th><th>Capacidade</th><th>Limitante?</th></tr></thead>
+  <tbody>
+    <tr><td>Transformador 225 kVA</td><td>590A</td><td>SIM — TETO ABSOLUTO</td></tr>
+    <tr><td>Chaves 3 × 400A</td><td>1.200A</td><td>Não (folga)</td></tr>
+    <tr><td>Barramento Cu</td><td>~1.000-1.300A</td><td>Não (folga)</td></tr>
+  </tbody>
+</table>
+<error-box>CONCLUSÃO CRÍTICA: O transformador de 225 kVA (590A) é o limitador real da capacidade do condomínio. Toda a análise de viabilidade deve considerar este teto absoluto.</error-box>
+
+<div class="capacity-bar" data-titulo="Transformador a 75% (442A de 590A) — Cenário de referência">
+  <span data-frac="0.49" data-cor="navy">Aptos est.: 290A (49%)</span>
+  <span data-frac="0.26" data-cor="sky">ADM: 152A (26%)</span>
+  <span data-frac="0.25" data-cor="navy">Reserva: 148A (25%)</span>
+</div>
+
+<div class="page-break"></div>
+
+<div class="section-header">4. Cenário A — Conjuntos de Medição</div>
+<div class="section-header-tertiary">Inferência do dimensionamento original</div>
+<div class="calc-block" data-title="Capacidade da Chave 250A vs Demanda">
+6 apartamentos × 60A = 360A (soma das proteções)<br/>
+Fator de demanda aplicado: 0,69<br/>
+Demanda prevista: 360 × 0,69 = 250A<br/>
+» A chave 250A coincide com a demanda prevista — sem reserva nominal.
+</div>
+<success-box>O cabo 120mm² (239A) é o elemento limitante do conjunto, abaixo da chave de 250A.</success-box>
+
+<div class="section-header">5. Comparativo dos Cenários</div>
+<div class="scenario-grid">
+  <div class="scenario" data-label="Condicional" data-titulo="A — Medidores" data-big-label="SAVE por Caixa H" data-big-num="2">
+    <ul>
+      <li class="plus">Medição individual automática</li>
+      <li class="plus">Sem assembleia</li>
+      <li class="x">Gargalo: chave 250A / cabo 120mm²</li>
+      <li class="excl">Requer medição de demanda</li>
+    </ul>
+  </div>
+  <div class="scenario" data-label="Não Recomendado" data-titulo="B — QGBT-ADM" data-big-label="SAVE possíveis" data-big-num="5">
+    <ul>
+      <li class="plus">Reserva na chave 400A</li>
+      <li class="x">Compete com cargas essenciais</li>
+      <li class="excl">Uso aceitável: 1-2 SAVE compartilhados</li>
+    </ul>
+  </div>
+  <div class="scenario" data-label="Recomendado P/ Escala" data-titulo="C — Barramento" data-big-label="sem DLM / com DLM" data-big-num="4 / 12">
+    <ul>
+      <li class="plus">Escalável e expansível</li>
+      <li class="plus">DLM possível</li>
+      <li class="x">Exige assembleia (2/3)</li>
+      <li class="excl">Gargalo: transformador 225 kVA</li>
+    </ul>
+  </div>
+</div>
+
+<div class="section-header">6. Plano de Ação</div>
+<div class="phase-timeline">
+  <div class="phase" data-num="1" data-title="Validação" data-desc="Medição + verificação<br/>2-3 semanas"></div>
+  <div class="phase" data-num="2" data-title="Análise" data-desc="Dados + projeto<br/>1-2 semanas"></div>
+  <div class="phase" data-num="3" data-title="Implantação" data-desc="Conforme cenário<br/>aprovado"></div>
+</div>
+<div class="gargalo-card" data-titulo="Gargalo 4 — Transformador 225 kVA" data-badge="CRÍTICO">
+  <p data-label="Fato">Transformador em poste aéreo Enel, ~225 kVA. Ramal externo 2 × ~150mm² Al.</p>
+  <p data-label="Implicação">O transformador é o teto absoluto de capacidade. 225 kVA → 590A máximo.</p>
+  <p data-label="Alternativa">Solicitar à Enel ampliação para 500 kVA. Infraestrutura interna já suporta.</p>
+</div>
+
+<div class="section-header">7. Conclusões</div>
+<div class="key-question">A instalação de SAVE individuais é tecnicamente viável? SIM, COM RESSALVAS E CONDIÇÕES.</div>
+<div class="dashboard">
+  <div class="dash" data-letra="A" data-cor="warn" data-caption="Medidores — condicional"></div>
+  <div class="dash" data-letra="B" data-cor="nok" data-caption="QGBT-ADM — não recomendado"></div>
+  <div class="dash" data-letra="C" data-cor="ok" data-caption="Barramento — recomendado"></div>
+</div>
+<attention-box>ALERTA — Não instalar SAVE adicional sem medição de demanda prévia. Com transformador de 225 kVA a margem é estreita; a medição na entrada geral é o próximo passo obrigatório.</attention-box>
+
+</body></html>

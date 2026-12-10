@@ -2,7 +2,7 @@
 
 # Dossiê B — Engenharia de projeto e dimensionamento de HVAC (edifícios no Brasil, foco SP e SC)
 
-**Missão B — MEP Value Engineering Council (Tecnnika)** · Pesquisa feita em 20/10/2026 · Português do Brasil
+**Missão B — MEP Value Engineering Council** · Pesquisa feita em 20/10/2026 · Português do Brasil
 
 **Legenda de confiança.** **A** = li a fonte primária: texto de norma, lei, IT/IN, manual ou catálogo técnico de fabricante, caderno SINAPI. **B** = fonte secundária confiável: ABRAVA, ASHRAE via terceiros, apostila universitária, artigo técnico, reprodução fiel de texto oficial. **C** = regra de mercado, cálculo meu ou inferência. `[SEM FONTE]` = não achei fonte nesta pesquisa.
 

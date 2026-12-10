@@ -13,3 +13,4 @@ ezdxf>=1.1             # (1.4.4) DXF
 scipy>=1.11            # só em scripts/revisao-pair.py e revisao-vdiff.py
 cairosvg>=2.7          # só em scripts/diagramas_eletricos.py
 jsonschema>=4.0        # data/modelo/*.schema.json (motor)
+beautifulsoup4>=4.12   # (4.13) relatório técnico em PDF (HTML de entrada)

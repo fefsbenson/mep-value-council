@@ -3,7 +3,7 @@
 Gerador de Lista Mestra de Projetos — MEP Value Engineering Council
 
 Varre uma pasta de pranchas (PDF), parseia a nomenclatura e emite XLSX
-no design system Tecnnika (NAVY #3E527A + SKY #5EA5D9 — R13.1).
+nas cores da marca configurada (primária e acento — R13.1).
 
 Uso:
     python3 gerar-lista-mestra.py "<pasta>" "<saida.xlsx>" "<nome-obra>"
@@ -21,9 +21,24 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
-# ── Design System Tecnnika (R13.1) ────────────────────────────────────────
-NAVY = "3E527A"
-SKY = "5EA5D9"
+def _marca_mod():
+    """scripts/marca.py: nome e logo da marca configurada (/mvc-configurar-marca)."""
+    import sys as _s
+    _d = os.path.dirname(os.path.abspath(__file__))
+    while _d != os.path.dirname(_d) and not os.path.exists(os.path.join(_d, 'marca.py')):
+        _d = os.path.dirname(_d)
+    if _d not in _s.path:
+        _s.path.insert(0, _d)
+    import marca
+    return marca
+
+
+EMPRESA = _marca_mod().nome_empresa()
+
+
+# ── Cores da marca configurada (R13.1) ────────────────────────────────────────
+NAVY = _marca_mod().hex_cor("primaria", "3E527A")
+SKY = _marca_mod().hex_cor("acento", "5EA5D9")
 WHITE = "FFFFFF"
 GRAY_BG = "F5F7FA"
 WARN_BG = "FEF3C7"
@@ -138,7 +153,7 @@ def gerar(rows: list, out: Path, obra: str, base: Path):
 
     ws.merge_cells("A3:H3")
     c = ws["A3"]
-    c.value = f"Tecnnika Sistemas Prediais   |   {len(rows)} pranchas   |   {datetime.now():%d/%m/%Y}"
+    c.value = f"{EMPRESA}   |   {len(rows)} pranchas   |   {datetime.now():%d/%m/%Y}"
     c.font = Font(name="Calibri", size=9, color="6B7280")
     c.alignment = Alignment(horizontal="left", vertical="center", indent=1)
     ws.row_dimensions[3].height = 18

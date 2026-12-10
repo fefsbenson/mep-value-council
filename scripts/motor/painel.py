@@ -21,10 +21,25 @@ import time
 
 import yaml
 
+def _marca_mod():
+    """scripts/marca.py: nome e logo da marca configurada (/mvc-configurar-marca)."""
+    import sys as _s
+    _d = os.path.dirname(os.path.abspath(__file__))
+    while _d != os.path.dirname(_d) and not os.path.exists(os.path.join(_d, 'marca.py')):
+        _d = os.path.dirname(_d)
+    if _d not in _s.path:
+        _s.path.insert(0, _d)
+    import marca
+    return marca
+
+
+EMPRESA = _marca_mod().nome_empresa()
+
+
 AQUI = os.path.dirname(os.path.abspath(__file__))
 SQ = os.path.dirname(os.path.dirname(AQUI))
 NOME = 'Dashboard · Orçamento'
-LOGO = os.path.join(SQ, 'data', 'brand', 'Tecnnika Logo Horizontal Branco.png')
+LOGO = _marca_mod().logo('sobre_escuro')
 FONTES = os.path.expanduser('~/.local/share/fonts')
 
 
@@ -371,7 +386,7 @@ def montar(ctx, P, A, planilha, banner_png, saida, npr, emissao, rev):
             ws[f'{c}{r}'].border = Border(bottom=Side(style='thin', color=BG))
     FR = N0 + 2 + len(NOTAS) + 1
     ws.row_dimensions[FR - 1].height = 8; ws.row_dimensions[FR].height = 24
-    merge(f'B{FR}:Q{FR}', f"Tecnnika Sistemas Prediais  ·  Levantamento de Materiais  ·  {ctx.cfg['obra']['nome']}  ·  {pa['titulo']}  ·  {rev}  ·  {emissao}",
+    merge(f'B{FR}:Q{FR}', f"{EMPRESA}  ·  Levantamento de Materiais  ·  {ctx.cfg['obra']['nome']}  ·  {pa['titulo']}  ·  {rev}  ·  {emissao}",
           F(9, True, WHITE), Alignment(horizontal='center', vertical='center'), color=DEEP)
     ws.print_area = f'A1:R{FR + 1}'
     ws.row_breaks.append(Break(id=T0 - 1)); ws.row_breaks.append(Break(id=A0 - 1))
@@ -472,7 +487,7 @@ def aplicar(ctx, P, A, arq, consolidada):
         info['npr'] = npr
         info['comentarios'] = comentarios_quadros(ctx, A, arq, info, consolidada)
         importar(arq, dash, info)
-        limpar_depois_do_excel(arq, P.get('autor') or 'Tecnnika Sistemas Prediais')
+        limpar_depois_do_excel(arq, P.get('autor') or EMPRESA)
     finally:
         for f in os.listdir(pasta):
             os.remove(os.path.join(pasta, f))

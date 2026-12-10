@@ -6,3 +6,7 @@ data/projects/
 *.dwg
 *.dxf
 saida/
+ferramentas/bin/
+ferramentas/conferencia.json
+marca/marca.yaml
+marca/amostra-marca.pdf

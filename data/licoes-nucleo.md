@@ -79,7 +79,7 @@
   preços → integrador → documento). *Porquê:* evita regerar planilhas e PDF a cada achado.
 - **R54.1** — Planilha ao cliente se chama `Levantamento - {Disciplina} - {Obra} - Rxx.xlsx`, com a disciplina da tabela da regra.
   *Porquê:* nome fora do padrão já custou rodada de entrega.
-- **R13.1** — Laudo, relatório e documento técnico em PDF saem pela skill `relatorio-tecnico-pdf`; nunca por chromium ou HTML→PDF
+- **R13.1** — Laudo, relatório e documento técnico em PDF saem pela skill `mvc-relatorio-tecnico`; nunca por chromium ou HTML→PDF
   improvisado. *Porquê:* só a skill reproduz o padrão visual aprovado.
 - **R37.6 · R36.12** — Pacote limpo: sem painel oculto, comentários, vínculos ou nomes da obra-modelo, e nenhum documento cita outro
   que o cliente não recebeu. *Porquê:* o cliente só recebe os arquivos, não o nosso bastidor.

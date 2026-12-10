@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Gerador único da análise crítica: cartões (JSON) + configuração da obra (YAML) → PDF Tecnnika + checklist xlsx.
+"""Gerador único da análise crítica: cartões (JSON) + configuração da obra (YAML) → PDF na marca configurada + checklist xlsx.
 
 Substitui o build.py/cartoes.py de cada obra (31 versões). A obra guarda só dados; o motor é este, igual em toda obra.
 
@@ -8,7 +8,7 @@ Etapas (cada uma para na primeira trava que falhar; os registros ficam em SAIDA/
   2. crivo ......... scripts/analise-critica-crivo.py (importado): 4 respostas, fontes da divergência, marca do operador na retirada.
                      ERRO em cartão mantido para sempre. ERRO em cartão retirado (retirada sem a marca do operador, R61.2) não muda
                      o documento: vai a SAIDA/propostas_validacao.json como «tirar (recomendado) / manter» e só segue com --rascunho
-  3. contrato ...... SAIDA/contrato.html no HTML-contrato da skill relatorio-tecnico-pdf, com as travas de texto ao cliente
+  3. contrato ...... SAIDA/contrato.html no HTML-contrato da skill mvc-relatorio-tecnico, com as travas de texto ao cliente
                      (termos internos, nomes de outras obras, origem dos cartões, glifo fora da fonte, decimal com ponto, R$,
                      numeração das seções, remissões a cartão e seção, bloqueios citados no 1.1, NL e PR coerentes com os cartões)
   4. figuras ....... recortes copiados para SAIDA/figuras/ no tamanho de página (o recorte original fica onde está)
@@ -49,9 +49,24 @@ sys.path.insert(0, AQUI)
 import esquema as ESQ  # noqa: E402
 import checklist as CK  # noqa: E402
 
+def _marca_mod():
+    """scripts/marca.py: nome e logo da marca configurada (/mvc-configurar-marca)."""
+    import sys as _s
+    _d = os.path.dirname(os.path.abspath(__file__))
+    while _d != os.path.dirname(_d) and not os.path.exists(os.path.join(_d, 'marca.py')):
+        _d = os.path.dirname(_d)
+    if _d not in _s.path:
+        _s.path.insert(0, _d)
+    import marca
+    return marca
+
+
+EMPRESA = _marca_mod().nome_empresa()
+
+
 SQ = ESQ.SQ
-SKILL = os.path.expanduser("~/.claude/skills/relatorio-tecnico-pdf")
-PY_SKILL = os.path.join(SKILL, ".venv", "bin", "python")
+SKILL = os.path.join(SQ, ".claude", "skills", "mvc-relatorio-tecnico")
+PY_SKILL = os.environ.get("MVC_PYTHON") or sys.executable
 MOTOR = os.path.join(SQ, "scripts", "quadro-fabricante-pdf.py")
 LIMPAR = os.path.join(SQ, "scripts", "xlsx_limpar_pacote.py")
 OCR = os.path.join(SQ, "scripts", "figuras-termos-ocr.py")
@@ -485,9 +500,13 @@ def escrever_meta(saida, cfg, nome_pdf, rascunho=False):
 
     def sk(v):
         return os.path.join(SKILL, v[len("skill:"):]) if isinstance(v, str) and v.startswith("skill:") else v
-    for k in ("logo_tk_src", "logo_rm_src", "assets_dir"):
-        if k in m:
-            m[k] = sk(m[k])
+    if "assets_dir" in m:
+        m["assets_dir"] = sk(m["assets_dir"])
+    # logo: o da marca configurada é o padrão do gerador; chave antiga só vale se o arquivo existir
+    for velho, novo in (("logo_tk_src", "logo_src"), ("logo_rm_src", "logo_parceiro_src")):
+        v = m.pop(velho, None)
+        if v and v != "__none__" and os.path.exists(sk(v)):
+            m.setdefault(novo, sk(v))
     m["out_name"] = nome_pdf
     m["cover"]["kv"] = [tuple(kv) for kv in m["cover"]["kv"]]
     open(os.path.join(saida, "meta.py"), "w", encoding="utf-8").write(
@@ -550,8 +569,8 @@ def enxugar(pdf, dpi, q, metadados):
         d.update_stream(x, novo, compress=False)
         d.xref_set_key(x, "Filter", "/DCTDecode"); d.xref_set_key(x, "Width", str(alvo)); d.xref_set_key(x, "Height", str(h))
         antes += len(raw); depois += len(novo); n += 1
-    md = {"title": os.path.splitext(os.path.basename(pdf))[0], "author": "Tecnnika Sistemas Prediais", "creator": "Tecnnika Sistemas Prediais",
-          "producer": "Tecnnika Sistemas Prediais", "subject": "", "keywords": ""}
+    md = {"title": os.path.splitext(os.path.basename(pdf))[0], "author": EMPRESA, "creator": EMPRESA,
+          "producer": EMPRESA, "subject": "", "keywords": ""}
     md.update(metadados or {})
     d.set_metadata(md)
     tmp = pdf + ".tmp"
@@ -693,7 +712,7 @@ def main(argv=None):
     pdf = os.path.join(saida, nome_pdf + ".pdf")
     if os.path.exists(pdf):
         os.remove(pdf)
-    rc, log = passo("motor", ["nice", "-n", "10", PY_SKILL, MOTOR, saida], work, 2400)
+    rc, log = passo("motor", (["nice", "-n", "10"] if shutil.which("nice") else []) + [PY_SKILL, MOTOR, saida], work, 2400)
     if rc != 0 or not os.path.exists(pdf):
         print(f"PAROU no motor (ver {log})")
         return 1

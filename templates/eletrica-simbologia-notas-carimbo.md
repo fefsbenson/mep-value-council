@@ -46,7 +46,7 @@ Medidas das marcas (mm de papel, do bloco de condutores do DWG de referência): 
 | responsavel | a preencher (ART) — sem logotipo nem empresa até o operador decidir quem assina |
 | data / revisao | 04/11/2026 / R01 — `revisao` é a do CLIENTE: a primeira emissão é sempre R00 (R60.1) |
 | revisao_interna | nossa contagem (ex.: R05); fica no json, na pasta e no `state.json`, nunca no carimbo |
-| empresa / responsavel / registro / art / logo | só quando o operador manda assinar: copiar os campos do emissor do `projeto-eletrica.json` do caso de teste (`data/projects/reforma-cliente-a-2703/eletrico/`), ART «a preencher», logotipo em `data/brand/Tecnnika Logo Horizontal Cor .png` (R60.12) |
+| empresa / responsavel / registro / art / logo | só quando o operador manda assinar: copiar os campos do emissor do `projeto-eletrica.json` do caso de teste (`data/projects/reforma-cliente-a-2703/eletrico/`), ART «a preencher», logotipo da marca configurada (`marca/marca.yaml`, versão para fundo claro) (R60.12) |
 | calibracao | mm_por_pt, origem_pt, folha_base, cotas, erro_max_pct |
 | cadcraft | caminho do `cadcraft-cli` 0.17 |
 

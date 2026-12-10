@@ -11,7 +11,7 @@ Consolida as 22 versões de fotos.py das obras (find data/projects -name fotos.p
   - ~1.600 px de largura, JPG 88 ............................................. todas (a régua agora é mínima e conferida)
   - dpi ou zoom calculado pela largura da janela, com teto ................... Obra P2 ele-apto/ele-base/hid-*; Obra U ele-c1, ele-alim
   - recorte do PDF em qualquer modo do recorte.py (pt, fração, palavra, desenho...) ... ver o cabeçalho do recorte.py
-  - recorte do arquivo do desenho pelo leitor de DWG (~/.local/bin/ler-dwg recorte, sob flock e nice) ... Obra P2 cli, gas-urb
+  - recorte do arquivo do desenho pelo leitor de DWG (.claude/skills/ler-dwg/scripts/dwg_ler.py recorte, sob flock e nice quando existem) ... Obra P2 cli, gas-urb
   - foto composta EMPILHADA (dois recortes da mesma folha ou de duas folhas), com faixa cinza entre eles ... Obra U pci-ab,
                                                                              Obra P2 ele-base (detalhes 4 e 5 do aterramento)
   - foto composta LADO A LADO com faixa de identificação da folha acima de cada painel ... Obra U pci-ef
@@ -44,7 +44,10 @@ def _dwg(parte, largura, tmpdir):
     """Recorte do arquivo do desenho pelo leitor de DWG; amplia até a régua quando o render vem estreito."""
     from PIL import Image
     tmp = os.path.join(tmpdir, "dwg.png")
-    cmd = ["flock", "/tmp/mvc-dwg.lock", "nice", "-n", "10", os.path.expanduser("~/.local/bin/ler-dwg"), "recorte", parte["dwg"],
+    import shutil, sys
+    leitor = os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 3, ".claude", "skills", "ler-dwg", "scripts", "dwg_ler.py")
+    trava = ["flock", os.path.join(tempfile.gettempdir(), "mvc-dwg.lock"), "nice", "-n", "10"] if shutil.which("flock") else []
+    cmd = trava + [sys.executable, os.path.normpath(leitor), "recorte", parte["dwg"],
            "--janela=" + ",".join(str(v) for v in parte["janela"]), "--dpi", str(parte.get("dpi", 220)), "--saida", tmp]
     subprocess.run(cmd, check=True, capture_output=True, env=dict(os.environ, DISPLAY=os.environ.get("DISPLAY", ":0")), timeout=600)
     im = Image.open(tmp).convert("RGB")

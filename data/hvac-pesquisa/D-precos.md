@@ -2,7 +2,7 @@
 
 # D — Base de preços de referência de HVAC (data-base out/2026, praças SP e SC)
 
-**Squad:** MEP Value Engineering Council (Tecnnika) · **Missão D** · **Coleta:** 20/10/2026
+**Squad:** MEP Value Engineering Council · **Missão D** · **Coleta:** 20/10/2026
 **Praças:** São Paulo (SP) e Santa Catarina (Florianópolis/São José/Palhoça).
 
 ## 0. Convenções (leia antes de usar qualquer número)

@@ -12,6 +12,21 @@ import re
 
 from motor.registro import gancho
 
+def _marca_mod():
+    """scripts/marca.py: nome e logo da marca configurada (/mvc-configurar-marca)."""
+    import sys as _s
+    _d = os.path.dirname(os.path.abspath(__file__))
+    while _d != os.path.dirname(_d) and not os.path.exists(os.path.join(_d, 'marca.py')):
+        _d = os.path.dirname(_d)
+    if _d not in _s.path:
+        _s.path.insert(0, _d)
+    import marca
+    return marca
+
+
+EMPRESA = _marca_mod().nome_empresa()
+
+
 DISC_COD = {'ELE': 'Elétrica', 'TEL': 'Telecomunicações', 'SPD': 'SPDA', 'LUM': 'Luminotécnico', 'IRR': 'Irrigação', 'HID': 'Hidráulica',
             'SAN': 'Sanitário', 'PIS': 'Piscinas', 'PCI': 'Prevenção e combate a incêndio', 'SPK': 'Sprinkler', 'FOT': 'Fotovoltaico'}
 TIPO_COD = {'PE': 'Projeto Executivo', 'PL': 'Projeto Legal', 'PR': 'Projeto pré-executivo', 'AP': 'Anteprojeto'}
@@ -126,7 +141,7 @@ def obrau_textos(ctx, A, b, abas_local, locais_a, abas_xml):
         lin.append(v)
     ident = f"Obra: {OB['nome']}  |  Cliente: {OB['cliente']}  |  {OB['cidade']}"
     tcel = [{'xml': abas_xml[lm['aba']], 'celulas': {lm['celula_titulo']: f"{ident}  |  Projetos: {Aa['projetos_txt']}"}}] if lm.get('celula_titulo') else \
-           [{'xml': abas_xml[lm['aba']], 'celulas': {'A2': OB['titulo'], 'A3': f"Tecnnika Sistemas Prediais   |   {len(lin)} prancha{'s' if len(lin) != 1 else ''} de {Aa['projetos_txt']}"}}]
+           [{'xml': abas_xml[lm['aba']], 'celulas': {'A2': OB['titulo'], 'A3': f"{EMPRESA}   |   {len(lin)} prancha{'s' if len(lin) != 1 else ''} de {Aa['projetos_txt']}"}}]
     cs = b['consid']
     return {'listas_texto': [{'xml': abas_xml[mn['aba']], 'manter_ate': mn['manter_ate'], 'blocos': menu},
                              {'xml': abas_xml[cs['aba']], 'manter_ate': cs['manter_ate'], 'blocos': _consid(cfg, A, b)},

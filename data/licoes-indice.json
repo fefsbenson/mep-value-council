@@ -985,7 +985,7 @@
 "categoria_titulo": "Eletromobilidade — Energia→Demanda, Fontes Multi-UC e Tom de Laudo",
 "linha": 958,
 "titulo": "FC DAS UNIDADES CAI COM O NÚMERO DE UNIDADES",
-"texto": "- **R12.14 — FC DAS UNIDADES CAI COM O NÚMERO DE UNIDADES.** O FC 0,25 do Obra H valia para 160\n  unidades. Com 20 unidades a diversidade é menor e o pico relativo do conjunto é maior — adotado\n  **0,20** (decisão do operador). Não herdar premissa de projeto-modelo sem checar se a escala é a mesma.\n  O FC medido das áreas comuns com pico de 10 s (0,11) não serve de referência para as unidades: a\n  janela de 10 s captura partida de elevador, não a demanda de 15 min.\n\n### Ferramentas/método validados nesta sessão\n- WSL: drive Windows (`E:`/`C:`) desmonta entre turnos; remontar com `sudo mount -t drvfs E: /mnt/e`.\n- Caminhos Windows do operador → converter para `/mnt/<letra>/...`.\n- ~~HTML→PDF profissional: `chromium-browser --headless --print-to-pdf`~~ **SUPERADO (2026-07-02).**\n  NÃO usar chromium para gerar o PDF do relatório/laudo. O método oficial é a skill `relatorio-tecnico-pdf`\n  (pipeline ReportLab, design Tecnnika nativo). Ver Categoria 13 (R13.1) e o contrato de output em\n  `data/report-output-contract.md`. Chromium só serve para pré-visualizar HTML, nunca como entregável.\n- Design-system Tecnnika reproduzido em CSS (para preview) e, para o PDF final, via classes do HTML-contrato\n  da skill (capa navy+barra sky, seções, tabelas header-navy, callouts, calc-blocks) e em Excel (openpyxl).\n- pdftotext retorna vazio em PDF escaneado → usar pdf-vision (imagem).",
+"texto": "- **R12.14 — FC DAS UNIDADES CAI COM O NÚMERO DE UNIDADES.** O FC 0,25 do Obra H valia para 160\n  unidades. Com 20 unidades a diversidade é menor e o pico relativo do conjunto é maior — adotado\n  **0,20** (decisão do operador). Não herdar premissa de projeto-modelo sem checar se a escala é a mesma.\n  O FC medido das áreas comuns com pico de 10 s (0,11) não serve de referência para as unidades: a\n  janela de 10 s captura partida de elevador, não a demanda de 15 min.\n\n### Ferramentas/método validados nesta sessão\n- WSL: drive Windows (`E:`/`C:`) desmonta entre turnos; remontar com `sudo mount -t drvfs E: /mnt/e`.\n- Caminhos Windows do operador → converter para `/mnt/<letra>/...`.\n- ~~HTML→PDF profissional: `chromium-browser --headless --print-to-pdf`~~ **SUPERADO (2026-07-02).**\n  NÃO usar chromium para gerar o PDF do relatório/laudo. O método oficial é a skill `mvc-relatorio-tecnico`\n  (pipeline ReportLab, design Tecnnika nativo). Ver Categoria 13 (R13.1) e o contrato de output em\n  `data/report-output-contract.md`. Chromium só serve para pré-visualizar HTML, nunca como entregável.\n- Design-system Tecnnika reproduzido em CSS (para preview) e, para o PDF final, via classes do HTML-contrato\n  da skill (capa navy+barra sky, seções, tabelas header-navy, callouts, calc-blocks) e em Excel (openpyxl).\n- pdftotext retorna vazio em PDF escaneado → usar pdf-vision (imagem).",
 "obra": "",
 "mecanismo": "",
 "fases": [
@@ -1105,7 +1105,7 @@
 "categoria_titulo": "Precificação de Levantamento por Matriz de Complexidade",
 "linha": 1033,
 "titulo": "NOME DE ARQUIVO DA PROPOSTA (decisão do operador, 2026-07-24)",
-"texto": "- **R15.7 — NOME DE ARQUIVO DA PROPOSTA (decisão do operador, 2026-07-24).** Todo PDF de proposta\n  salvo deve seguir `{código TNK} - {Obra} - R{revisão 2 dígitos}.pdf`. Ex.:\n  `TNK-202607-063 - Obra P2 - R00.pdf`. Primeira emissão = R00; incrementar (R01, R02…)\n  a cada revisão da mesma proposta. Nunca usar nome genérico. Gravado também como regra absoluta\n  nº 9 da skill `proposta-tecnnika` (fonte da verdade para toda proposta futura).",
+"texto": "- **R15.7 — NOME DE ARQUIVO DA PROPOSTA (decisão do operador, 2026-07-24).** Todo PDF de proposta\n  salvo deve seguir `{código TNK} - {Obra} - R{revisão 2 dígitos}.pdf`. Ex.:\n  `TNK-202607-063 - Obra P2 - R00.pdf`. Primeira emissão = R00; incrementar (R01, R02…)\n  a cada revisão da mesma proposta. Nunca usar nome genérico. Gravado também como regra absoluta\n  nº 9 da skill `mvc-proposta-tecnica` (fonte da verdade para toda proposta futura).",
 "obra": "",
 "mecanismo": "",
 "fases": [
@@ -7383,8 +7383,8 @@
 "categoria": 13,
 "categoria_titulo": "Método de Geração de PDF — usar a skill, não improvisar",
 "linha": 2977,
-"titulo": "LAUDO/RELATÓRIO TÉCNICO EM PDF = SKILL `relatorio-tecnico-pdf`",
-"texto": "- **R13.1 — LAUDO/RELATÓRIO TÉCNICO EM PDF = SKILL `relatorio-tecnico-pdf`\n  (NON-NEGOTIABLE).** Para qualquer laudo, estudo de viabilidade, parecer ou\n  relatório técnico Tecnnika em PDF, usar o pipeline ReportLab da skill (design\n  system oficial: NAVY #3E527A + SKY #5EA5D9, capa full-bleed, header/footer com\n  régua SKY, calc-block, phase-timeline, metric-cards, boxes semânticos, bloco de\n  assinaturas). NUNCA gerar via chromium/HTML→PDF improvisado — não replica o padrão.",
+"titulo": "LAUDO/RELATÓRIO TÉCNICO EM PDF = SKILL `mvc-relatorio-tecnico`",
+"texto": "- **R13.1 — LAUDO/RELATÓRIO TÉCNICO EM PDF = SKILL `mvc-relatorio-tecnico`\n  (NON-NEGOTIABLE).** Para qualquer laudo, estudo de viabilidade, parecer ou\n  relatório técnico Tecnnika em PDF, usar o pipeline ReportLab da skill (design\n  system oficial: NAVY #3E527A + SKY #5EA5D9, capa full-bleed, header/footer com\n  régua SKY, calc-block, phase-timeline, metric-cards, boxes semânticos, bloco de\n  assinaturas). NUNCA gerar via chromium/HTML→PDF improvisado — não replica o padrão.",
 "obra": "",
 "mecanismo": "",
 "fases": [
@@ -7582,7 +7582,7 @@
 "categoria_titulo": "Laudo de Continuidade de SPDA (miliohmímetro)",
 "linha": 3098,
 "titulo": "RENDERERS DE FOTO AGORA NA SKILL OFICIAL (portados 2026-07-05)",
-"texto": "- **R14.1 — RENDERERS DE FOTO AGORA NA SKILL OFICIAL (portados 2026-07-05).** A versão\n  instalada de `relatorio-tecnico-pdf` NÃO trazia `render_photo` / `render_photo_grid` — só o\n  `drawImage` de logo. Foram criados e depois **portados para a skill oficial** (helpers.py +\n  ambos os geradores `relatorio-html.py` e `relatorio-html-antiorfao-reforcado.py`), com as\n  classes `photo` (foto única: card CARD + borda SKY + legenda centralizada) e `photo-grid`\n  (grade 2-col: displays/pontos lado a lado, altura alinhada por linha) registradas no\n  dispatcher, em `_ATTR_ONLY`, no `COESO`/cap do keep-with-next e no `estimate_height`.\n  Documentado em `REFERENCE/componentes.md`. Contrato: `<div class=\"photo\" data-src data-caption\n  [data-maxw]>` e `<div class=\"photo-grid\" data-cols><div class=\"ph\" data-src data-caption>`;\n  `data-src` relativo a `_PHOTO_DIR` (env `RTP_PHOTOS`). Foi ESTENDER o motor oficial, não\n  reinventá-lo (R13.2). Aproveitou-se para corrigir a portabilidade de path do gerador simples\n  (`relatorio-html.py` ainda hardcodava `/home/claude` e `/mnt/user-data`; agora usa `RTP_WORK`\n  e aceita o output como 2º argumento, como o anti-órfão já fazia — R13.4).",
+"texto": "- **R14.1 — RENDERERS DE FOTO AGORA NA SKILL OFICIAL (portados 2026-07-05).** A versão\n  instalada de `mvc-relatorio-tecnico` NÃO trazia `render_photo` / `render_photo_grid` — só o\n  `drawImage` de logo. Foram criados e depois **portados para a skill oficial** (helpers.py +\n  ambos os geradores `relatorio-html.py` e `relatorio-html-antiorfao-reforcado.py`), com as\n  classes `photo` (foto única: card CARD + borda SKY + legenda centralizada) e `photo-grid`\n  (grade 2-col: displays/pontos lado a lado, altura alinhada por linha) registradas no\n  dispatcher, em `_ATTR_ONLY`, no `COESO`/cap do keep-with-next e no `estimate_height`.\n  Documentado em `REFERENCE/componentes.md`. Contrato: `<div class=\"photo\" data-src data-caption\n  [data-maxw]>` e `<div class=\"photo-grid\" data-cols><div class=\"ph\" data-src data-caption>`;\n  `data-src` relativo a `_PHOTO_DIR` (env `RTP_PHOTOS`). Foi ESTENDER o motor oficial, não\n  reinventá-lo (R13.2). Aproveitou-se para corrigir a portabilidade de path do gerador simples\n  (`relatorio-html.py` ainda hardcodava `/home/claude` e `/mnt/user-data`; agora usa `RTP_WORK`\n  e aceita o output como 2º argumento, como o anti-órfão já fazia — R13.4).",
 "obra": "",
 "mecanismo": "",
 "fases": [
@@ -7707,8 +7707,8 @@
 "categoria": 14,
 "categoria_titulo": "Laudo de Continuidade de SPDA (miliohmímetro)",
 "linha": 3155,
-"titulo": "SKILL relatorio-tecnico-pdf ESTENDIDA (não reinventada)",
-"texto": "- **R14.8 — SKILL relatorio-tecnico-pdf ESTENDIDA (não reinventada).** Nesta sessão a skill\n  ganhou, de forma permanente e portada para os arquivos OFICIAIS: (1) `render_photo` /\n  `render_photo_grid` (helpers.py + dispatcher dos dois geradores), (2) `render_quaternary_header`\n  (nível 4, ex.: 10.1.1), (3) keep-with-next que ATRAVESSA headers de nível mais profundo\n  (`_DEPTH`) — um subtítulo nunca fica órfão no pé quando seguido de sub-subtítulo + foto,\n  (4) correção de portabilidade de path do gerador simples (`RTP_WORK`, output como 2º argumento).\n  Documentado em `REFERENCE/componentes.md` e `EXAMPLES/04-laudo-continuidade-spda-ifsp.md`.\n  Validar SEMPRE por: regenerar via skill oficial (páginas idênticas) + pdfplumber (0 cid, 0\n  glifos, 0 órfãos, ignorando a página do índice). Fotos: reduzir ≤900px display/≤1100px projeto,\n  `ImageOps.exif_transpose` (R14.2), `data-src` relativo a `RTP_PHOTOS`.",
+"titulo": "SKILL mvc-relatorio-tecnico ESTENDIDA (não reinventada)",
+"texto": "- **R14.8 — SKILL mvc-relatorio-tecnico ESTENDIDA (não reinventada).** Nesta sessão a skill\n  ganhou, de forma permanente e portada para os arquivos OFICIAIS: (1) `render_photo` /\n  `render_photo_grid` (helpers.py + dispatcher dos dois geradores), (2) `render_quaternary_header`\n  (nível 4, ex.: 10.1.1), (3) keep-with-next que ATRAVESSA headers de nível mais profundo\n  (`_DEPTH`) — um subtítulo nunca fica órfão no pé quando seguido de sub-subtítulo + foto,\n  (4) correção de portabilidade de path do gerador simples (`RTP_WORK`, output como 2º argumento).\n  Documentado em `REFERENCE/componentes.md` e `EXAMPLES/04-laudo-continuidade-spda-ifsp.md`.\n  Validar SEMPRE por: regenerar via skill oficial (páginas idênticas) + pdfplumber (0 cid, 0\n  glifos, 0 órfãos, ignorando a página do índice). Fotos: reduzir ≤900px display/≤1100px projeto,\n  `ImageOps.exif_transpose` (R14.2), `data-src` relativo a `RTP_PHOTOS`.",
 "obra": "",
 "mecanismo": "",
 "fases": [
@@ -7855,7 +7855,7 @@
 "categoria_titulo": "Laudos Técnicos com Registro Fotográfico (Estanqueidade de Gás)",
 "linha": 3228,
 "titulo": "Fotos: pré-reduzir a ≤900px / JPG q80 antes de embutir no PDF",
-"texto": "- **R9.5** **Fotos: pré-reduzir a ≤900px / JPG q80 antes de embutir no PDF.** Muitas\n  fotos PNG grandes estouram a memória do ReportLab (replica R8 no domínio de\n  geração de PDF). Cada foto com legenda objetiva; séries cronológicas em grade.\n\n### Histórico do caso na skill\n\nDetalhes técnicos da geração (renderers `photo`/`photo-grid`, bug do loop infinito,\ngestão de memória de imagens) ficam registrados na própria skill\n`relatorio-tecnico-pdf` (`REFERENCE/anti-padroes.md`, `REFERENCE/componentes.md` e\n`EXAMPLES/03-laudo-estanqueidade-gas-ifsp-obrai.md`).",
+"texto": "- **R9.5** **Fotos: pré-reduzir a ≤900px / JPG q80 antes de embutir no PDF.** Muitas\n  fotos PNG grandes estouram a memória do ReportLab (replica R8 no domínio de\n  geração de PDF). Cada foto com legenda objetiva; séries cronológicas em grade.\n\n### Histórico do caso na skill\n\nDetalhes técnicos da geração (renderers `photo`/`photo-grid`, bug do loop infinito,\ngestão de memória de imagens) ficam registrados na própria skill\n`mvc-relatorio-tecnico` (`REFERENCE/anti-padroes.md`, `REFERENCE/componentes.md` e\n`EXAMPLES/03-laudo-estanqueidade-gas-ifsp-obrai.md`).",
 "obra": "",
 "mecanismo": "",
 "fases": [
@@ -9611,7 +9611,7 @@
 "categoria_titulo": "Validação com o operador, conferência e qualidade do que vai ao cliente (Obra V R01, 31/10–01/11/2026)",
 "linha": 3832,
 "titulo": "SELOS NOVOS NA SKILL DE PDF",
-"texto": "- **R42.12 — SELOS NOVOS NA SKILL DE PDF.** `relatorio-tecnico-pdf` ganhou os selos `sem_efeito` e `resolvido` (`_RE_BADGE`) e o\n  atributo `data-rotulo-valor` (`rot_valor`) no motor antiórfão (backups `.bak-20261031`). Documento com classe nova usa\n  esses selos, não texto solto.\n\n**Coordenação das frentes**",
+"texto": "- **R42.12 — SELOS NOVOS NA SKILL DE PDF.** `mvc-relatorio-tecnico` ganhou os selos `sem_efeito` e `resolvido` (`_RE_BADGE`) e o\n  atributo `data-rotulo-valor` (`rot_valor`) no motor antiórfão (backups `.bak-20261031`). Documento com classe nova usa\n  esses selos, não texto solto.\n\n**Coordenação das frentes**",
 "obra": "Obra V R01, 31/10–01/11/2026",
 "mecanismo": "",
 "fases": [
@@ -12664,7 +12664,7 @@
 "categoria_titulo": "Proposta emitida pela Empresa P sobre o Padrão Visual v2 (Obra L2, PRG-202611-010 R00, 13/11/2026)",
 "linha": 4594,
 "titulo": "IDENTIDADE EMPRESA P EM REPORTLAB",
-"texto": "- **R52.2 — IDENTIDADE EMPRESA P EM REPORTLAB.** Tokens de `workspace/businesses/empresap/design-system/empresap-tokens.css` (azul\n  #1A1A2E, laranja #E8600A, sem lime). Inter e JetBrains Mono (códigos e valores) instanciadas com fontTools das variáveis em\n  `~/.local/share/fonts`; corpo a 96 % mantém a mancha do layout. Logo em `relatorio-tecnico-pdf/ASSETS/empresap_logo_branco.png`,\n  ancorado pelo centro (é baixo e largo). Círculos discretos de acento no lugar dos losangos. Numeração `PRG-AAAAMM-NNN`.",
+"texto": "- **R52.2 — IDENTIDADE EMPRESA P EM REPORTLAB.** Tokens de `workspace/businesses/empresap/design-system/empresap-tokens.css` (azul\n  #1A1A2E, laranja #E8600A, sem lime). Inter e JetBrains Mono (códigos e valores) instanciadas com fontTools das variáveis em\n  `~/.local/share/fonts`; corpo a 96 % mantém a mancha do layout. Logo em `mvc-relatorio-tecnico/ASSETS/empresap_logo_branco.png`,\n  ancorado pelo centro (é baixo e largo). Círculos discretos de acento no lugar dos losangos. Numeração `PRG-AAAAMM-NNN`.",
 "obra": "Obra L2, PRG-202611-010 R00, 13/11/2026",
 "mecanismo": "",
 "fases": [
@@ -13824,7 +13824,7 @@
 "categoria_titulo": "Levantamento completo de 5 disciplinas com análise crítica e reengenharias em um dia (Obra P2, Construtora I/Construtora Z2, 17/11/2026)",
 "linha": 4841,
 "titulo": "SKILL DO PDF: CABEÇALHO DE TABELA ÓRFÃO COM 1ª LINHA ALTA (corrigido na skill)",
-"texto": "- **R57.9 — SKILL DO PDF: CABEÇALHO DE TABELA ÓRFÃO COM 1ª LINHA ALTA (corrigido na skill).** `table_reserve` reservava cabeçalho +\n  14 mm fixos para tabela longa; a 1ª linha da tabela de itens não levantados era mais alta e o cabeçalho ficou sozinho no pé da página\n  (a trava do validar_pdf pegou). Correção em `~/.claude/skills/relatorio-tecnico-pdf/TEMPLATES/helpers.py`: cabeçalho + 2 primeiras\n  linhas pela altura real (mín. 14 mm, teto 60 mm). Corrigir no gerador oficial, nunca copiar o gerador para a obra (R18.19).",
+"texto": "- **R57.9 — SKILL DO PDF: CABEÇALHO DE TABELA ÓRFÃO COM 1ª LINHA ALTA (corrigido na skill).** `table_reserve` reservava cabeçalho +\n  14 mm fixos para tabela longa; a 1ª linha da tabela de itens não levantados era mais alta e o cabeçalho ficou sozinho no pé da página\n  (a trava do validar_pdf pegou). Correção em `.claude/skills/mvc-relatorio-tecnico/TEMPLATES/helpers.py`: cabeçalho + 2 primeiras\n  linhas pela altura real (mín. 14 mm, teto 60 mm). Corrigir no gerador oficial, nunca copiar o gerador para a obra (R18.19).",
 "obra": "Obra P2, Construtora I/Construtora Z2, 17/11/2026",
 "mecanismo": "",
 "fases": [

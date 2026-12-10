@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""quadro-fabricante-pdf — gera e valida o documento de quadro para o fabricante (PDF Tecnnika).
+"""quadro-fabricante-pdf — gera e valida o documento de quadro para o fabricante (PDF na marca configurada).
 
-Uso:  ~/.claude/skills/relatorio-tecnico-pdf/.venv/bin/python scripts/quadro-fabricante-pdf.py PASTA
+Uso:  python scripts/quadro-fabricante-pdf.py PASTA   (Python do .venv da squad)
 
 PASTA contém:
   meta.py        META (capa, assinaturas, código) no formato do gerador da skill; caminhos relativos a PASTA
@@ -21,7 +21,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-SKILL = Path.home() / ".claude/skills/relatorio-tecnico-pdf"
+SKILL = Path(__file__).resolve().parent.parent / ".claude" / "skills" / "mvc-relatorio-tecnico"
 TEMPL = SKILL / "TEMPLATES"
 
 

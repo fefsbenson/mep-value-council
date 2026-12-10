@@ -46,7 +46,7 @@ import ezdxf
 from ezdxf import bbox as ezbbox
 from ezdxf import path as ezpath
 
-sys.path.insert(0, os.path.expanduser(os.environ.get("MVC_DWG_TOOLS", "~/.local/share/dwg-tools")))
+sys.path.insert(0, os.path.expanduser(os.environ.get("MVC_DWG_TOOLS", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".claude", "skills", "ler-dwg", "scripts"))))
 import dwg_ler as L  # noqa: E402
 import dwg_indice as DI  # noqa: E402
 

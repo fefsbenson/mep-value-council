@@ -1,0 +1,35 @@
+# Marca usada nos relatórios técnicos e nas propostas em PDF.
+# Copie para marca/marca.yaml e troque pelos dados da sua empresa, ou rode /mvc-configurar-marca,
+# que pede o seu design system e o logo e preenche este arquivo.
+# Só cores.primaria e cores.acento são obrigatórias; os outros tons são derivados delas.
+empresa: Engenharia Exemplo
+descricao: Projetos e instalações prediais
+# nome_curto: Exemplo         # opcional: nome curto no corpo da proposta, se o nome for longo
+# prefixo_proposta: PRP       # opcional: prefixo do número da proposta (PRP-202612-001)
+cores:
+  primaria: "#1F4E5F"        # faixas, títulos, tabelas
+  acento: "#E0A526"          # destaques, números, linhas finas
+  # primaria_escura: ""      # capa e cabeçalhos (derivada: primária 30% mais escura)
+  # primaria_media: ""       # caixas intermediárias
+  # acento_claro: ""         # texto de destaque sobre a capa
+  # fundo: ""                # fundo das páginas internas
+  # cartao: ""               # fundo dos cartões
+  # painel: ""               # painel da capa
+  # texto_claro: ""          # texto claro sobre a capa
+fontes:                      # arquivos .ttf; vazio = Helvetica
+  texto: ""
+  texto_negrito: ""
+  titulo: ""
+logo:
+  sobre_escuro: logo-exemplo-claro.png   # versão clara do logo, para a capa escura
+  sobre_claro: logo-exemplo-escuro.png   # versão escura, para páginas claras
+responsavel:
+  nome: Nome do Responsável Técnico
+  registro: CREA-UF 0000000000
+  cargo: Engenheiro eletricista
+contato:
+  site: www.exemplo.com.br
+  email: contato@exemplo.com.br
+  telefone: (11) 0000-0000
+  cidade: São Paulo/SP
+rodape: Documento técnico. Conferir medidas no local.

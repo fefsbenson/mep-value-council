@@ -1,6 +1,6 @@
 # =============================================================================
 # BASE DE PREÇOS: COMPONENTES DE QUADROS ELÉTRICOS DE BAIXA TENSÃO
-# Squad MEP Value Council (Tecnnika). Base PERMANENTE, reaproveitável entre projetos.
+# Squad MEP Value Council. Base PERMANENTE, reaproveitável entre projetos.
 # Convenção: chave numérica = corrente (A), potência (cv), módulos DIN ou VA; valor = R$.
 # Cada família pode ter também `fontes`, `criterio` e `confianca` (alta/media/baixa).
 # =============================================================================

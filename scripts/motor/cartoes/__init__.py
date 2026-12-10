@@ -11,7 +11,7 @@ Módulos:
   fotos     fotos dos cartões em lote, a partir de uma lista de recortes; foto composta empilhada ou lado a lado (consolida 22)
   esquema   valida o JSON dos cartões contra o esquema e confere o que o esquema não alcança; monta a entrada do crivo
   checklist checklist de pendências em xlsx (uma linha por AC e por NL), do mesmo build do PDF
-  gerar     CLI única: valida → crivo (scripts/analise-critica-crivo.py) → contrato HTML → motor da skill relatorio-tecnico-pdf
+  gerar     CLI única: valida → crivo (scripts/analise-critica-crivo.py) → contrato HTML → motor da skill mvc-relatorio-tecnico
             (pelo scripts/quadro-fabricante-pdf.py) → enxugar → validar o PDF → checklist
 
 Uso:  python scripts/motor/cartoes/gerar.py --cartoes X.json --config obra.yaml --saida DIR

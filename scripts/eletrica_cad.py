@@ -25,10 +25,25 @@ LAYERS = [("ARQ-BASE", 9, "Continuous"), ("ELE-PONTOS", 1, "Continuous"), ("ELE-
           ("ELE-CARIMBO", 7, "Continuous")]
 
 
+def achar_cadcraft(valor=None):
+    """cadcraft-cli: o do projeto-eletrica.json (aceita $CADCRAFT_CLI), a variável CADCRAFT_CLI, o instalado pelo
+    ferramentas/instalar.py em ferramentas/bin/cadcraft/ ou o do PATH."""
+    import glob, os, shutil
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    cands = [os.path.expandvars(valor) if valor else "", os.environ.get("CADCRAFT_CLI", "")]
+    cands += sorted(glob.glob(os.path.join(raiz, "ferramentas", "bin", "cadcraft", "**", "cadcraft-cli*"), recursive=True))
+    cands += [shutil.which("cadcraft-cli") or ""]
+    for c in cands:
+        if c and not c.startswith("$") and os.path.isfile(c) and not c.endswith((".1", ".d")):
+            return c
+    raise SystemExit("cadcraft-cli não encontrado: rode python ferramentas/instalar.py ou defina CADCRAFT_CLI")
+
+
 def configurar(proj):
     """proj: dict de projeto-eletrica.json (obra, cliente, base, data, revisão, calibração K/origem, cadcraft)."""
     global PROJ, K, PX0, PY0
     PROJ = proj
+    PROJ["cadcraft"] = achar_cadcraft(proj.get("cadcraft"))
     K = proj["calibracao"]["mm_por_pt"]
     PX0, PY0 = proj["calibracao"]["origem_pt"]
 

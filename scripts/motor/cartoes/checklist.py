@@ -1,10 +1,11 @@
+import os
 # -*- coding: utf-8 -*-
 """Checklist de pendências em xlsx: uma linha por item do documento (AC) e por item não levantado (NL), com status, responsável,
 prazo e observações para acompanhar as entregas dos projetistas; aba Resumo com contagens por projetista × status (fórmulas
 COUNTIFS, recalculadas ao abrir: fullCalcOnLoad). Os itens saem do MESMO build do PDF (gerar.py grava checklist.json).
 
 Origem: data/projects/construtora-i-obra-p/reports/analise-unica-r00/checklist.py (Obra P2 R00/R01), com obra, código e revisão vindos
-da configuração em vez do meta.py da obra, e o autor «Tecnnika» gravado direto (antes era o xlsx_autor.py da obra, depois do
+da configuração em vez do meta.py da obra, e o autor da marca configurada gravado direto (antes era o xlsx_autor.py da obra, depois do
 recálculo no Excel).
 Uso como módulo: gerar_xlsx(itens, saida, obra=..., codigo=..., revisao=..., titulo=...)
 """
@@ -13,6 +14,21 @@ from openpyxl.formatting.rule import CellIsRule, FormulaRule
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter as L
 from openpyxl.worksheet.datavalidation import DataValidation
+
+def _marca_mod():
+    """scripts/marca.py: nome e logo da marca configurada (/mvc-configurar-marca)."""
+    import sys as _s
+    _d = os.path.dirname(os.path.abspath(__file__))
+    while _d != os.path.dirname(_d) and not os.path.exists(os.path.join(_d, 'marca.py')):
+        _d = os.path.dirname(_d)
+    if _d not in _s.path:
+        _s.path.insert(0, _d)
+    import marca
+    return marca
+
+
+EMPRESA = _marca_mod().nome_empresa()
+
 
 NAVY, NAVY_DK, SKY, TINT, LINE, G6, WHITE = "1F2A44", "16203A", "5EA5D9", "EAF3FB", "D6DCE8", "4A5568", "FFFFFF"
 COR_CLASSE = {"Bloqueia": "FDE2E1", "Imprecisão": "FBF0D9", "Confirmação": "E3EFFA", "Sem efeito na quantidade": "EEF0F4",
@@ -24,7 +40,7 @@ def F(sz=9, b=False, c="1A202C", i=False):
     return Font(name="Arial", size=sz, bold=b, color=c, italic=i)
 
 
-def gerar_xlsx(itens, saida, obra, codigo, revisao, titulo, autor="Tecnnika"):
+def gerar_xlsx(itens, saida, obra, codigo, revisao, titulo, autor=None):
     fino = Side(style="thin", color=LINE); BOX = Border(left=fino, right=fino, top=fino, bottom=fino)
     TOPO = Alignment(wrap_text=True, vertical="top")
     wb = openpyxl.Workbook()
@@ -123,6 +139,7 @@ def gerar_xlsx(itens, saida, obra, codigo, revisao, titulo, autor="Tecnnika"):
     rs.merge_cells(start_row=rr + 1, start_column=2, end_row=rr + 1, end_column=9); rs.cell(rr + 1, 2).alignment = Alignment(wrap_text=True)
     rs.row_dimensions[rr + 1].height = 36
     wb.calculation.fullCalcOnLoad = True
+    autor = autor or EMPRESA
     wb.properties.creator = autor
     wb.properties.lastModifiedBy = autor
     wb.save(saida)

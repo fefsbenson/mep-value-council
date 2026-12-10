@@ -1,7 +1,7 @@
 """Teste de fumaça do pacote: roda as partes que NÃO dependem de PDF/DWG de obra, com dados fictícios.
 
 Uso (de qualquer pasta):  python exemplo/smoke_test.py      → código 0 se tudo passar
-Saídas em uma pasta temporária (impressa no fim). O desenho no CADCraft só roda se $CADCRAFT_CLI apontar para o binário.
+Saídas em uma pasta temporária (impressa no fim). O desenho no CADCraft só roda se o binário existir (instalador ou $CADCRAFT_CLI).
 """
 import json, os, shutil, subprocess, sys, tempfile
 
@@ -89,9 +89,11 @@ def trechos():
 
 
 def cadcraft():
-    cli = os.environ.get("CADCRAFT_CLI", "")
-    if not cli or not os.path.exists(cli):
-        return "PULADO (defina CADCRAFT_CLI para testar o desenho)"
+    import eletrica_cad
+    try:
+        cli = eletrica_cad.achar_cadcraft()
+    except SystemExit:
+        return "PULADO (rode python ferramentas/instalar.py ou defina CADCRAFT_CLI)"
     r = subprocess.run([cli, "--version"], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
     return r.stdout.strip()

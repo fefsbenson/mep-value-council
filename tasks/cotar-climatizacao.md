@@ -32,7 +32,7 @@
 
 | Peça | Papel |
 |---|---|
-| `scripts/empresa_r_base.py` | design Empresa R (navy + ouro), cabeçalho, rodapé, `Sec`, `tabela`, `callout`, estilos. Logo em `data/brand/` (sem logo o build para). Para emissor Tecnnika, usar a skill `relatorio-tecnico-pdf` (R13.1) |
+| `scripts/empresa_r_base.py` | design Empresa R (navy + ouro), cabeçalho, rodapé, `Sec`, `tabela`, `callout`, estilos. Logo em `data/brand/` (sem logo o build para). Para emitir na marca configurada, usar a skill `mvc-relatorio-tecnico` (R13.1) |
 | `rl_base.py` (por obra) | 3 linhas: põe `scripts/` no `sys.path` e importa `empresa_r_base` |
 | `data/hvac-multisplit-marcas.yaml` | conferência de compatibilidade, regras de troca, condensadoras, evaporadoras e o que NÃO existe por marca, splits avulsos, mini-VRF, lacunas (out/2026) |
 | `data/hvac-referencia.md` §4.11 e §9 | multi-split, R-32 em multi, adega, armadilhas 17–20 |
@@ -49,7 +49,7 @@
 3. Itens com **preço destacado** e o que entra neles (Obra G: adega = evaporadora + rede + dreno só daquele ponto).
 4. Unidades parecidas: o que muda entre elas (2603 = 2703 sem a adega; no nicho, home office).
 5. Sistema pretendido e alternativa a consultar com o fornecedor (multi-split; perguntar se executa VRF e o que acha).
-6. Emissor (Empresa R, Tecnnika ou Empresa P), destinatários e pasta de entrega.
+6. Emissor (Empresa R, a empresa ou Empresa P), destinatários e pasta de entrega.
 7. Fotos disponíveis e de onde cada uma foi tirada.
 8. Que decisões são do cliente (viram o estudo **C**) e não do instalador.
 

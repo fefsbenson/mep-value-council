@@ -1,21 +1,21 @@
 # -*- coding: utf-8 -*-
 # ====================================================================
-#  GERADOR DE PROPOSTA-PACOTE TECNNIKA — asset da squad mep-value-council
+#  GERADOR DE PROPOSTA-PACOTE — asset da squad mep-value-council
 #  Proposta comercial multi-empreendimento ("escopeta"): N obras num
 #  único PDF de 4 páginas, com oferta de pacote fechado vs soma avulsa.
-#  Design system Tecnnika (Navy #3E527A + Sky #5EA5D9), idêntico ao
-#  padrão da skill proposta-tecnnika. EAP embutida nos valores.
+#  Cores, logo e nome da marca configurada (scripts/marca.py), no mesmo
+#  padrão da skill mvc-proposta-tecnica. EAP embutida nos valores.
 #
-#  Validado em produção: TNK-202607-061 (Lote ConstrutoraC/Construtora V, 4 obras,
+#  Validado em produção numa proposta de lote (Lote ConstrutoraC/Construtora V, 4 obras,
 #  2026-07-17). Precificação por índice de complexidade, ancorada no
 #  Obra S (ver data/projects/construtora-v-4projetos/matriz-precificacao.md).
 #
 #  USO:
 #    1. Preencher o bloco CONFIG abaixo (destinatário, obras, valores,
-#       oferta de pacote, número TNK, logo, output).
+#       oferta de pacote, número da proposta, logo, output).
 #    2. Rodar: python3 gerar-proposta-pacote.py
 #       (venv com reportlab+pdfplumber+pillow — ex.: a da skill
-#        relatorio-tecnico-pdf, ou pip install --break-system-packages).
+#        o .venv da squad).
 #    3. Validar com pdfplumber (0 fora-margem, 0 tokens proibidos) + preview.
 #
 #  REGRAS (lições da squad):
@@ -36,15 +36,25 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.enums import TA_JUSTIFY
 import datetime, os
 
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from marca import carregar as _carregar_marca   # marca/marca.yaml (ou MVC_MARCA): /mvc-configurar-marca
+_M = _carregar_marca()
+EMP = _M.get('nome_curto') or _M['empresa']
+EMP_CONTATO = _M['contato'].get('email') or _M['contato'].get('site') or ''
+EMP_TAG = (_M.get('descricao') or '').upper()
+EMP_PREFIXO = _M.get('prefixo_proposta') or 'PRP'
+
+
 # ═══════════════════════ CONFIG (preencher) ═══════════════════════
 BASE = os.path.dirname(os.path.abspath(__file__))
 
 CONFIG = {
     # Identificação
-    "num":        "TNK-AAAAMM-NNN",           # número sequencial (checar último usado)
+    "num":        f"{EMP_PREFIXO}-AAAAMM-NNN",           # número sequencial (checar último usado)
     "emissao":    None,                        # None = hoje; ou datetime.date(Y,M,D)
     "validade_dias": 15,
-    "logo_path":  os.path.join(BASE, "..", "assets", "tecnnika_logo_branco.png"),
+    "logo_path":  _M["logo"]["sobre_escuro"] or "",
     "out_path":   os.path.join(BASE, "..", "data", "proposta-pacote.pdf"),
     "cidade_assinatura": "São Paulo",
 
@@ -77,16 +87,16 @@ CONFIG = {
     # Assinaturas: (papel, nome, cargo)
     "assinaturas": [
         ("CONTRATANTE", "Nome do Contato", "ConstrutoraC / Construtora V"),
-        ("CONTRATADA",  "Responsável Técnico (exemplo)", "Sócio Diretor — Tecnnika"),
-    ],                                     # assinatura única pela Tecnnika (decisão do operador, 01/12/2026, R62.3)
+        ("CONTRATADA",  _M["responsavel"].get("nome") or "Responsável Técnico", f"{_M['responsavel'].get('cargo') or 'Responsável técnico'} — {EMP}"),
+    ],                                     # assinatura única pela contratada (decisão do operador, 01/12/2026, R62.3)
 }
 # ══════════════════════════════════════════════════════════════════
 
-NAVY    = colors.HexColor('#3E527A')
-NAVY_DK = colors.HexColor('#2B3A57')
-SKY     = colors.HexColor('#5EA5D9')
-SKY_LT  = colors.HexColor('#85C0E8')
-OFF     = colors.HexColor('#F4F6FA')
+NAVY = _M['cor']['primaria']
+NAVY_DK = _M['cor']['primaria_escura']
+SKY = _M['cor']['acento']
+SKY_LT = _M['cor']['acento_claro']
+OFF = _M['cor']['fundo']
 G100    = colors.HexColor('#EDF0F5')
 G200    = colors.HexColor('#D6DCE8')
 G400    = colors.HexColor('#8A96AB')
@@ -137,8 +147,8 @@ def gerar(cfg):
     def footer(c,pg,num):
         FH=13*mm;TY=FH/2-1*mm
         bg(c,0,0,W,FH,NAVY_DK);hl(c,0,FH,W,SKY,0.8)
-        t(c,ML,TY,"Tecnnika Sistemas Prediais","Helvetica",6.5,G400)
-        ct(c,W*0.38,TY,"contato@exemplo.com.br","Helvetica",6.5,SKY_LT)
+        t(c,ML,TY,_M["empresa"],"Helvetica",6.5,G400)
+        ct(c,W*0.38,TY,EMP_CONTATO,"Helvetica",6.5,SKY_LT)
         ct(c,W*0.62,TY,num,"Helvetica",6.5,SKY_LT)
         rt(c,W-MR,TY,f"Página {pg} / {NP}","Helvetica",6.5,G400)
     def sec_hdr(c,y,title,sub=None):
@@ -148,7 +158,7 @@ def gerar(cfg):
         return y-(11*mm if sub else 9*mm)
 
     cv = canvas.Canvas(cfg["out_path"], pagesize=A4)
-    cv.setTitle(f'Proposta Técnica — Tecnnika / {cfg["cliente_label"]}')
+    cv.setTitle(f'Proposta Técnica — {EMP} / {cfg["cliente_label"]}')
 
     # ══ CAPA ══
     DARK_Y=H*0.42
@@ -160,7 +170,7 @@ def gerar(cfg):
     LW=52*mm;LH=LW*(_ih/_iw);LY=H-12*mm-LH
     cv.drawImage(LOGO,ML,LY,width=LW,height=LH,mask='auto',preserveAspectRatio=True)
     TAG_Y=LY-7*mm
-    t(cv,ML,TAG_Y,"SISTEMAS PREDIAIS  |  ENGENHARIA  |  CONSULTORIA","Helvetica",7,SKY_LT)
+    t(cv,ML,TAG_Y,EMP_TAG,"Helvetica",7,SKY_LT)
     hl(cv,ML,TAG_Y-5*mm,CW,SKY,1)
     t(cv,ML,TAG_Y-13*mm,"PROPOSTA TÉCNICA COMERCIAL","Helvetica-Bold",8,SKY)
     T1Y=TAG_Y-27*mm
@@ -183,7 +193,7 @@ def gerar(cfg):
         t(cv,xi,META_MID-4*mm,val,"Helvetica-Bold",7.5,WHITE)
     SY=DARK_Y-14*mm
     t(cv,ML,SY,"Sobre esta Proposta","Helvetica-Bold",11,NAVY_DK); hl(cv,ML,SY-3*mm,28*mm,SKY,2)
-    sobre=(f'A <b>Tecnnika Sistemas Prediais</b> apresenta à <b>{cfg["sobre_cliente"]}</b> esta proposta de '
+    sobre=(f'A <b>{_M["empresa"]}</b> apresenta à <b>{cfg["sobre_cliente"]}</b> esta proposta de '
            f'<b>{cfg["titulo"]}</b> para {len(EMPS)} empreendimentos. O trabalho é iniciado ainda na fase de '
            f'orçamentação, com três entregáveis por obra: <b>levantamento de quantitativos</b>, <b>análise '
            f'crítica de projeto (engenharia de valor / reengenharia)</b> e <b>Estrutura Analítica de Projeto '

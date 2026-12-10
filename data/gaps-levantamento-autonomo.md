@@ -208,8 +208,7 @@ flexível (LV ou VS), tê 25×20 como 20×20×20?, kit do AltoQi como padrão?, 
 2 CH · projetista Obra A: D3–D6, D10, AL ø85 2,87–3,83 m/pav. · projetista Obra P2: ES.08/ES.09, ES.03, VP.08. · Obra V: Ø do eletroduto (largura gráfica 25 mm do Revit × nota "não cotados Ø1/2""); regra tronco/ramal do EPB; ok para o JARVIS retomar a lista por família nas 26 pranchas restantes (parou por memória; ordem: elétrica 9 → PPCI 11 → hidráulica 6, uma por vez). Saída parcial (45 pranchas): `mep-open-source/obrav/lista_obrav.md` — NÃO somar entre pranchas.
 
 ### 7.1 Estado das ferramentas externas (sessão Mega Brain, 13/10/2026) — retomar daqui
-Código e resultados em `~/mega-brain-pro/workspace/businesses/tecnnika/mep-open-source/`
-(`README-RETOMADA.md` lá dentro). Integrado na squad: leitor SHX (dor 2). Pendente de integração:
+Código e resultados ficaram no ambiente de origem, fora deste pacote. Integrado na squad: leitor SHX (dor 2). Pendente de integração:
 - **DWG (dores 1 e 4):** `dwg/dwg_para_c1.py`, `dwg/dwg_nos.py`, `dwg/dwg_leitura.py`. Obra M 016 rodou o motor
   inteiro sem agente: 7.488 m por pavimento (F 3.018 · N 1.883 · T 1.787 · R 801). Vale por bitola × função e por
   tipo de quadro; por QD de cada apto ainda não (221/926 trechos sem fiação, grafo sem config do Obra M, 158 anotações

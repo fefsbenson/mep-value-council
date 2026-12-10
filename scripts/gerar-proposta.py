@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-# gerar-proposta.py — GERADOR OFICIAL de proposta Tecnnika single-obra (squad mep-value-council)
-# Estende o template proposta_base.py da skill proposta-tecnnika (R13.2). 5 páginas:
+# gerar-proposta.py — GERADOR de proposta de obra única (squad mep-value-council)
+# Estende o template proposta_base.py da skill mvc-proposta-tecnica (R13.2). 5 páginas:
 # capa | escopo | investimento(+pacote opcional)(+bônus) | observação+normativa | condições+assinatura.
 # Cliente, destinatário e cargo são PARÂMETROS (não hardcode). Portável WSL via RTP_WORK (R13.4).
-# Convenção de nome (R15.7): "{TNK} - {Obra} - R{rev}.pdf". Bônus de reengenharias sempre (R15.8).
+# Convenção de nome (R15.7): "{número} - {Obra} - R{rev}.pdf". Bônus de reengenharias sempre (R15.8).
 #  - NOVO bloco: callout de OBSERVAÇÃO (anteprojeto/elétrica) na pág 3
 #  - NOVO bloco: box de OFERTA DE PACOTE na pág 3
 #  - NOVO bloco: box de BÔNUS (análise de reengenharias sem custo)
@@ -17,11 +17,21 @@ from reportlab.lib.utils import ImageReader
 from reportlab.platypus import Paragraph
 from reportlab.lib.styles import ParagraphStyle
 
-NAVY    = colors.HexColor('#3E527A')
-NAVY_DK = colors.HexColor('#2B3A57')
-SKY     = colors.HexColor('#5EA5D9')
-SKY_LT  = colors.HexColor('#85C0E8')
-OFF     = colors.HexColor('#F4F6FA')
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from marca import carregar as _carregar_marca   # marca/marca.yaml (ou MVC_MARCA): /mvc-configurar-marca
+_M = _carregar_marca()
+EMP = _M.get('nome_curto') or _M['empresa']
+EMP_CONTATO = _M['contato'].get('email') or _M['contato'].get('site') or ''
+EMP_TAG = (_M.get('descricao') or '').upper()
+EMP_PREFIXO = _M.get('prefixo_proposta') or 'PRP'
+
+
+NAVY = _M['cor']['primaria']
+NAVY_DK = _M['cor']['primaria_escura']
+SKY = _M['cor']['acento']
+SKY_LT = _M['cor']['acento_claro']
+OFF = _M['cor']['fundo']
 G200    = colors.HexColor('#D6DCE8')
 G400    = colors.HexColor('#8A96AB')
 G600    = colors.HexColor('#4A5568')
@@ -37,7 +47,7 @@ GAP    = 6*mm
 NP     = 5
 
 WORK   = os.environ.get("RTP_WORK", ".")
-LOGO_W = os.path.join(WORK, "tecnnika_logo_branco.png")
+LOGO_W = _M["logo"]["sobre_escuro"] or ""
 today  = datetime.date.today()
 EMIS   = today.strftime("%d/%m/%Y")
 
@@ -70,8 +80,8 @@ def page_hdr(c,lbl=""):
 def footer(c,pg,num,np=NP):
     FH=13*mm;TY=FH/2-1*mm
     bg(c,0,0,W,FH,NAVY_DK);hl(c,0,FH,W,SKY,0.8)
-    t(c,ML,TY,"Tecnnika Sistemas Prediais","Helvetica",6.5,G400)
-    ct(c,W*0.38,TY,"contato@exemplo.com.br","Helvetica",6.5,SKY_LT)
+    t(c,ML,TY,_M["empresa"],"Helvetica",6.5,G400)
+    ct(c,W*0.38,TY,EMP_CONTATO,"Helvetica",6.5,SKY_LT)
     ct(c,W*0.62,TY,num,"Helvetica",6.5,SKY_LT)
     rt(c,W-MR,TY,f"Página {pg} / {np}","Helvetica",6.5,G400)
 def sec_hdr(c,y,title,sub=None):
@@ -94,7 +104,7 @@ def bonus_box(c,y):
     """Box verde de BÔNUS: análise de reengenharias sem custo. Retorna novo y."""
     BONUS_BG=colors.HexColor('#EAF6EE');BONUS_BAR=colors.HexColor('#2E8B57');BONUS_TX=colors.HexColor('#1E5E3A')
     st=ParagraphStyle('bn',fontName='Helvetica',fontSize=8,textColor=G600,leading=12)
-    txt=("Sem custo adicional, ao final do levantamento a Tecnnika entrega uma <b>análise de "
+    txt=("Sem custo adicional, ao final do levantamento a " + EMP + " entrega uma <b>análise de "
          "reengenharias aplicáveis</b> ao projeto, caso existam — oportunidades de otimização de "
          "custo com segurança normativa preservada, identificadas durante o levantamento (revisão "
          "de dimensionamento, trajetos, materiais e coordenação entre disciplinas). É um "
@@ -126,7 +136,7 @@ def gerar(obra, num, valor_avulso, prazo_entrega, obs_titulo, obs_texto, out_pat
     VALID=(today+datetime.timedelta(days=15)).strftime("%d/%m/%Y")
     val_fmt=fmt(valor_avulso)
     cv=canvas.Canvas(out_path,pagesize=A4)
-    cv.setTitle(f"Proposta Técnica — Tecnnika / {cliente} / {obra}")
+    cv.setTitle(f"Proposta Técnica — {EMP} / {cliente} / {obra}")
 
     # ══ CAPA ══
     DARK_Y=H*0.42
@@ -138,7 +148,7 @@ def gerar(obra, num, valor_avulso, prazo_entrega, obs_titulo, obs_texto, out_pat
     LW=52*mm;LH=LW*(_ih/_iw);LY=H-12*mm-LH
     cv.drawImage(LOGO_W,ML,LY,width=LW,height=LH,mask='auto',preserveAspectRatio=True)
     TAG_Y=LY-7*mm
-    t(cv,ML,TAG_Y,"SISTEMAS PREDIAIS  |  ENGENHARIA  |  CONSULTORIA","Helvetica",7,SKY_LT)
+    t(cv,ML,TAG_Y,EMP_TAG,"Helvetica",7,SKY_LT)
     hl(cv,ML,TAG_Y-5*mm,CW,SKY,1)
     t(cv,ML,TAG_Y-13*mm,"PROPOSTA TÉCNICA COMERCIAL","Helvetica-Bold",8,SKY)
     T1Y=TAG_Y-27*mm
@@ -163,7 +173,7 @@ def gerar(obra, num, valor_avulso, prazo_entrega, obs_titulo, obs_texto, out_pat
     SY=DARK_Y-14*mm
     t(cv,ML,SY,"Sobre esta Proposta","Helvetica-Bold",11,NAVY_DK)
     hl(cv,ML,SY-3*mm,28*mm,SKY,2)
-    sobre=(f"A <b>Tecnnika Sistemas Prediais</b> apresenta esta proposta técnica à <b>" + cliente + "</b> para a "
+    sobre=(f"A <b>{_M['empresa']}</b> apresenta esta proposta técnica à <b>" + cliente + "</b> para a "
            f"realização do <b>Levantamento Quantitativo de Materiais</b> das disciplinas de <b>Elétrica</b> "
            f"e <b>Hidráulica</b> do empreendimento <b>{obra}</b>. O levantamento será elaborado com base "
            f"nos projetos executivos fornecidos pelo cliente, com entrega prevista em <b>{prazo_entrega}</b>.")
@@ -266,9 +276,9 @@ def gerar(obra, num, valor_avulso, prazo_entrega, obs_titulo, obs_texto, out_pat
     nota="Ao assinar abaixo, o contratante confirma o recebimento e a concordância com todos os termos desta proposta técnica comercial."
     st_n=ParagraphStyle('n',fontName='Helvetica',fontSize=8,textColor=G600,leading=13)
     p_n=Paragraph(nota,st_n);_,ph_n=p_n.wrap(CW,9999);p_n.drawOn(cv,ML,y-ph_n);y-=ph_n+GAP
-    # assinatura única pela Tecnnika (decisão do operador, 01/12/2026, R62.3)
+    # assinatura única pela contratada (decisão do operador, 01/12/2026, R62.3)
     sigs=[("CONTRATANTE",dest_nome,"Gerente de Projetos — ConstrutoraI"),
-          ("CONTRATADA","Responsável Técnico (exemplo)","Sócio Diretor — Tecnnika")]
+          ("CONTRATADA", _M["responsavel"].get("nome") or "Responsável Técnico", f"{_M['responsavel'].get('cargo') or 'Responsável técnico'} — {EMP}")]
     GAP_SIG=7*mm;SIG_W=(CW-(len(sigs)-1)*GAP_SIG)/len(sigs);SIG_H=30*mm
     for i,(role,nome,cargo) in enumerate(sigs):
         xi=ML+i*(SIG_W+GAP_SIG)
@@ -305,7 +315,7 @@ HORIZON_OBS=("Observação — Base do levantamento",
     "ser <b>inferida por estimativa</b> em vez de levantada por prancha — o que reduz a precisão; a "
     "decisão de aguardar o executivo ou prosseguir com inferência cabe ao cliente.")
 
-# CONVENÇÃO DE NOME (operador, 2026-07-24): "{código TNK} - {Obra} - R{revisão}.pdf"
+# CONVENÇÃO DE NOME (operador, 2026-07-24): "{número da proposta} - {Obra} - R{revisão}.pdf"
 def nome_pdf(num, obra, rev):
     return f"{num} - {obra} - R{rev:02d}.pdf"
 
@@ -325,7 +335,7 @@ if __name__ == "__main__":
     DEST_NOME_  = "Nome do Contato"
     DEST_CARGO_ = "Cargo — Cliente"
     OBRA        = "Empreendimento Exemplo"
-    NUM         = "TNK-AAAAMM-NNN"
+    NUM         = f"{EMP_PREFIXO}-AAAAMM-NNN"
     REV         = 0
     VALOR       = 10000.00
     PRAZO       = "15 dias úteis"

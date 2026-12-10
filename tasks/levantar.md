@@ -7,7 +7,7 @@
 **Coordena:** `@council-chief` · **Lê:** um agente por frente · **Decide:** o operador
 **Fluxo e papéis:** `workflows/wf-levantamento.yaml` (operador decide · coordenador abre, divide, confere e consolida · agentes
 leem · ferramenta calcula). Molde de brief: `templates/brief-agente-levantamento.md`.
-**Absorve:** `archive/tasks/levantar-eletrica-completa.md` (v1.0, Obra M). As Fases 0–4 dela são este fluxo; o que era só da elétrica
+**Absorve:** a antiga task de levantamento elétrico completo (v1.0, Obra M, arquivada fora do pacote). As Fases 0–4 dela são este fluxo; o que era só da elétrica
 (cabos por trecho, memorial de cabos, nome R54.1 das planilhas elétricas) está em `tasks/levantar-cabos.md`. O arquivo antigo
 está em `archive/` desde 30/11/2026.
 
@@ -73,7 +73,7 @@ Depois desta task vêm `precificar-levantamento`, `montar-eap`, `relatar-analise
    - o projeto como está: otimização é pista de reengenharia no RELATORIO, nunca quantidade (R42.1);
    - se o número não fecha, PARE e diga.
 4. **Máquina:**
-   - conversão ODA e indexação do `ler-dwg` só sob `flock /tmp/<obra>-dwg.lock`;
+   - conversão ODA e indexação do `ler-dwg` só sob `flock /tmp/<obra>-dwg.lock` (Linux e Mac; no Windows, uma conversão por vez);
    - Python pesado com `nice -n 10`, uma folha por vez, com `ps` antes;
    - imagem de prancha só em recorte (R8.1);
    - job longo é do coordenador, por `scripts/job.py` (R57.4).
@@ -174,7 +174,7 @@ Depois desta task vêm `precificar-levantamento`, `montar-eap`, `relatar-analise
   [--pagina … --imagens …] [--recontagem …]`. Ele roda texto, preço, crivo, página e recontagem e grava o selo em
   `data/projects/<obra>/portao/<rev>.json`. Sem selo aprovado, nada sai.
 - Entrega ao cliente sem ferramenta, frente, operador, código de regra nem nome de outra obra (R6.11, R31.22). PDF só pela
-  skill `relatorio-tecnico-pdf` (R13.1).
+  skill `mvc-relatorio-tecnico` (R13.1).
 
 ## Implementação de referência (caminhos conferidos em 30/11/2026)
 - **Obra U R00** (`data/projects/obra-u/`):

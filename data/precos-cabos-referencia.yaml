@@ -1,6 +1,6 @@
 # =============================================================================
 # BASE DE PREÇOS: CABOS DE COBRE FLEXÍVEIS DE BAIXA TENSÃO (R$/m)
-# Squad MEP Value Council (Tecnnika). Base PERMANENTE, reaproveitável entre projetos.
+# Squad MEP Value Council. Base PERMANENTE, reaproveitável entre projetos.
 # Chave numérica = seção em mm²; valor = R$ por METRO (rolo de 100 m dividido por 100).
 # =============================================================================
 meta:

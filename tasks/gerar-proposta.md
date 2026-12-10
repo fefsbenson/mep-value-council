@@ -8,11 +8,11 @@
 oficial. Esta task descreve as duas rotas e deixa a escolha com o operador (seção no fim).
 
 ## Para que serve
-Gerar a proposta comercial Tecnnika em PDF (levantamento, consultoria, análise crítica, EAP avulsa), pronta para envio e
+Gerar a proposta comercial em PDF, na marca configurada (levantamento, consultoria, análise crítica, EAP avulsa), pronta para envio e
 registrada no pipeline comercial. Duas variantes:
 - **Obra única:** uma obra ou serviço.
 - **Pacote:** N obras num PDF, com o valor de cada uma e a oferta de pacote fechado contra a soma avulsa.
-Laudo e relatório técnico não são proposta: vão pela skill `relatorio-tecnico-pdf` (R13.1).
+Laudo e relatório técnico não são proposta: vão pela skill `mvc-relatorio-tecnico` (R13.1).
 
 ## Entradas
 - Pedido do cliente: e-mail, pranchas ou planilha de EAP/orçamento.
@@ -39,7 +39,7 @@ Laudo e relatório técnico não são proposta: vão pela skill `relatorio-tecni
   antes e depois (R48.7).
 - **Texto justificado** em todos os parágrafos.
 - **Assinaturas:** contratante e operador, só (decisão do operador, 01/12/2026, R62.3). O Sócio R não assina proposta da
-  Tecnnika; o `validar_proposta.py` reprova o PDF em que o nome dele aparecer. Gerador antigo copiado como base traz as
+  empresa; o `validar_proposta.py` reprova o PDF em que o nome dele aparecer. Gerador antigo copiado como base traz as
   três assinaturas: tirar.
 - **Projeto autoral:** quando a squad gera o projeto, com uso forte de IA e tempo dedicado do operador, o preço parte do
   custo medido (tempo do operador, API equivalente por `scripts/custo-api.py`, ART e imposto) e vai ao operador em três
@@ -54,7 +54,7 @@ Laudo e relatório técnico não são proposta: vão pela skill `relatorio-tecni
    - Rota squad: editar o bloco CONFIG de `scripts/gerar-proposta.py` e rodar
      `RTP_WORK=<pasta de trabalho> python scripts/gerar-proposta.py`.
      O PDF sai em `<RTP_WORK>/out/`.
-   - Rota skill: copiar `~/.claude/skills/proposta-tecnnika/TEMPLATES/proposta_v2_referencia.py` para
+   - Rota skill: copiar `.claude/skills/mvc-proposta-tecnica/TEMPLATES/proposta_v2_referencia.py` para
      `proposta/gerar_<NNN>_R00.py` e trocar metadados, valores e conteúdo, sem reescrever as primitivas.
 4. **Validar** (abaixo) e olhar as páginas em imagem.
 5. **Entregar:** copiar o PDF para a pasta da obra, em `01 - Proposta/`, sem sobrescrever revisão anterior. Oferecer o
@@ -71,12 +71,12 @@ Laudo e relatório técnico não são proposta: vão pela skill `relatorio-tecni
    disser.
 3. **Confirmar com o operador:** curva, EAP, oferta de pacote (desconto sobre a soma avulsa), destinatário e prazo.
 4. **Gerar** (rota squad): preencher o bloco CONFIG de `scripts/gerar-proposta-pacote.py` e rodar com
-   `python` ou `~/.claude/skills/proposta-tecnnika/.venv/bin/python`. A página 4 (condições
+   `python` ou `.claude/skills/mvc-proposta-tecnica/.venv/bin/python`. A página 4 (condições
    e assinaturas) precisa terminar acima do rodapé.
 5. **Validar, entregar e registrar** como na obra única, com o `state.json` do lote.
 
 ## Validação (as duas variantes)
-- Rodar `python ~/.claude/skills/proposta-tecnnika/TEMPLATES/validar_proposta.py "<pdf>"
+- Rodar `python .claude/skills/mvc-proposta-tecnica/TEMPLATES/validar_proposta.py "<pdf>"
   --num TNK-AAAAMM-NNN --rev Rxx --valores "R$ X:N;..." --proibidos "<valores e prazos da revisão anterior>"
   --presentes "<destinatário>"`.
 - O validador confere margem de 22 mm, rodapé, sobreposição, valores esperados, termos proibidos (inclui "operador",
@@ -96,7 +96,7 @@ Laudo e relatório técnico não são proposta: vão pela skill `relatorio-tecni
 
 ## Implementação de referência
 - **Geradores da squad:** `scripts/gerar-proposta.py` (obra única, 5 páginas, v1 sobre o `proposta_base.py` da skill) e
-  `scripts/gerar-proposta-pacote.py` (pacote, 4 páginas). O logo está em `assets/tecnnika_logo_branco.png`.
+  `scripts/gerar-proposta-pacote.py` (pacote, 4 páginas). O logo vem da marca configurada (`marca/marca.yaml`, `/mvc-configurar-marca`).
 - **Obra única:** `data/projects/construtora-i-obra-p/reports/gerar_construtorai.py` (3 propostas, R$ 10 mil cada, função `bonus_box`)
   e `data/projects/construtora-i-obra-p/SESSAO-2026-07-24.md`.
 - **Variante com pacotes por fase:** `data/projects/reforma-cliente-a-2703/reports/_base.py` (cópia do gerador oficial) e
@@ -109,7 +109,7 @@ Laudo e relatório técnico não são proposta: vão pela skill `relatorio-tecni
 
 ## Decisão do operador em aberto: geradora oficial
 As tasks antigas dizem coisas opostas, e as duas rotas estão em uso. Esta task não escolhe.
-| | Rota squad | Rota skill `proposta-tecnnika` |
+| | Rota squad | Rota skill `mvc-proposta-tecnica` |
 |---|---|---|
 | Quem diz que é a oficial | R15.9 e a `gerar-proposta.md` antiga ("decisão 2026-07-24") | `gerar-proposta-pacote.md` antiga ("para uma única obra, prefira a skill") e R48.8 ("toda proposta nova parte de `proposta_v2_referencia.py`", 10/11/2026) |
 | O que gera | `scripts/gerar-proposta.py`: obra única, 5 páginas, Padrão v1, com observação, oferta de pacote e bônus; `scripts/gerar-proposta-pacote.py`: N obras, 4 páginas | entrevista estruturada e PDF no Padrão Visual v2: 4 páginas na proposta simples, 8 na proposta com plano, etapas e opções |

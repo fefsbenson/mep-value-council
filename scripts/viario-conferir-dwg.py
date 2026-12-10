@@ -10,7 +10,7 @@ Saída: JSON no formato do motor (`trechos` com geom e classe) — medir depois 
 mesmas regras de eixo e de rótulo. Assim a diferença entre PDF e DWG mede só a extração da geometria.
 
 Uso: viario-conferir-dwg.py ARQ.dxf MOTOR.json CFG.yaml SAIDA.json [--dados RAIZ] [--camadas SIS=CAM1,CAM2 ...]
-     (ezdxf: ~/.local/share/dwg-tools/.venv/bin/python; o DXF sai de `ler-dwg converter`)
+     (ezdxf do .venv da squad; o DXF sai de `ler-dwg converter`)
 """
 import sys, os, json, math, re, argparse
 from collections import Counter, defaultdict

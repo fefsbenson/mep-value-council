@@ -72,7 +72,7 @@ Faixas observadas (TAG): QD de apartamento 0,65–0,70; distribuição 0,7–0,9
     geral, IDR, nº de disjuntores, comando, reservas, ensaio NBR IEC 61439, alertas). Exclusão "quadros" sai e entra
     consideração com o critério. Dashboard: card de quadros e premissa atualizados.
 13. Memória de cálculo INTERNA (xlsx: resumo, composição, premissas, decisões e dúvidas, calibração) na pasta do
-    projeto com o prefixo "(Interno)". Nunca vai ao cliente (custo, BDI e horas são do fabricante/Tecnnika).
+    projeto com o prefixo "(Interno)". Nunca vai ao cliente (custo, BDI e horas são do fabricante/empresa).
 14. Auditoria (`revisao-auditar-planilha.py`) e comparativo item a item: a diferença tem de ser exatamente
     Σ preço × quantidade dos quadros.
 

@@ -1,4 +1,4 @@
-# Pipeline Comercial — Propostas Tecnnika (follow-up)
+# Pipeline Comercial — Propostas (follow-up)
 
 > Painel de follow-up das propostas em jogo. Atualizar a cada mudança de status.
 > Fonte de cada linha: `data/projects/{slug}/state.json`. Comando: `@council-chief` → "status das propostas".

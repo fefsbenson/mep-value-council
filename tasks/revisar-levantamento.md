@@ -15,7 +15,7 @@ excelente, esse é o padrão"). Lições: Categorias 16, 17, 21, 25 (TAG) e 53, 
 | **responsible_executor** | @council-chief (orquestra) + agentes isolados por grupo de pranchas (R8.1) |
 | **execution_type** | `Agent` com 2 gates de decisão do operador (após o diagnóstico e antes de escrever) |
 | **input** | planilha de levantamento entregue (Rn) · pasta dos projetos antigos (base da Rn) · pasta dos projetos novos · comparativo de revisões do operador (opcional) · proposta comercial (delimita o escopo) |
-| **output** | planilha Rn+1 (comentário em cada célula alterada + aba «Registro de Revisão · Rn+1») · PDF «Análise Comparativa das Revisões de Projeto» (skill relatorio-tecnico-pdf) · diagnóstico arquivado em `findings/revisao-{data}/` · na variante Obra A também: planilha do comparativo, memorial de cabos Rn+1, EAP Rn+1, análise consolidada Rn+1 e e-mail |
+| **output** | planilha Rn+1 (comentário em cada célula alterada + aba «Registro de Revisão · Rn+1») · PDF «Análise Comparativa das Revisões de Projeto» (skill mvc-relatorio-tecnico) · diagnóstico arquivado em `findings/revisao-{data}/` · na variante Obra A também: planilha do comparativo, memorial de cabos Rn+1, EAP Rn+1, análise consolidada Rn+1 e e-mail |
 | **implementação de referência** | base do operador: `data/projects/obra-t/` — `findings/revisao-2408/` (diff + medições), `reports/revisao-2408/r03/` (build_ops + apply), `reports/revisao-2408/build_diag.py` (PDF TNK-202610-071) · levantamento da squad: `data/projects/obra-a/` — ver «Variante Obra A» abaixo |
 
 ## Ferramentas (scripts/ da squad)
@@ -72,7 +72,7 @@ excelente, esse é o padrão"). Lições: Categorias 16, 17, 21, 25 (TAG) e 53, 
 22. Comparativo item a item Rn × Rn+1 por descrição: TODA diferença tem de estar na lista planejada e cada soma tem de fechar (no TAG, conferido família por família).
 23. Exportar abas pelo próprio Excel (`ExportAsFixedFormat`) e conferir por imagem cabeçalhos, colunas novas, considerações e registro.
 
-### Fase 9 — Relatório técnico (skill relatorio-tecnico-pdf, R13.1)
+### Fase 9 — Relatório técnico (skill mvc-relatorio-tecnico, R13.1)
 24. Modelo `build_diag.py`: resumo executivo com cards, escopo e método, tabela de revisões (declaração do projetista × impacto), alterações por pavimento com tabela antes/depois e recortes, bitolas que passaram a existir, projeto novo, ajustes adicionais, pontos a confirmar com a projetista. Sem seção de
     «Próximos Passos»: o documento vai aos projetistas e o plano é interno (R55.3).
 25. Capa com imagem gerada (Higgsfield, paleta navy/sky, sem texto) e recortes ANTIGA | NOVA | DIFERENÇA nas mudanças-chave.

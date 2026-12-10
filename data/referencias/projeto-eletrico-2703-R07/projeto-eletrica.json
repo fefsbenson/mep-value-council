@@ -25,10 +25,10 @@
     "arquivo": "F8-material-R05.xlsx"
   },
   "pdf_unico": "Projeto-eletrico-2703-R07.pdf",
-  "empresa": "Tecnnika",
-  "registro": "CREA-SP 5070833518",
+  "empresa": "Engenharia Exemplo",
+  "registro": "CREA-UF 0000000000",
   "art": "a preencher",
-  "logo": "/mnt/c/Users/operador Brandão/Downloads/Tecnnika Logo Horizontal Cor .png",
+  "logo": "marca/logo-exemplo-escuro.png",
   "conferencias_projeto": {
     "folha_pontos": {
       "cmd": "python confere_r04_f9.py",

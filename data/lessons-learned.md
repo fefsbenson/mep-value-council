@@ -965,7 +965,7 @@ técnico + planilhas Excel nativas.
 - WSL: drive Windows (`E:`/`C:`) desmonta entre turnos; remontar com `sudo mount -t drvfs E: /mnt/e`.
 - Caminhos Windows do operador → converter para `/mnt/<letra>/...`.
 - ~~HTML→PDF profissional: `chromium-browser --headless --print-to-pdf`~~ **SUPERADO (2026-07-02).**
-  NÃO usar chromium para gerar o PDF do relatório/laudo. O método oficial é a skill `relatorio-tecnico-pdf`
+  NÃO usar chromium para gerar o PDF do relatório/laudo. O método oficial é a skill `mvc-relatorio-tecnico`
   (pipeline ReportLab, design Tecnnika nativo). Ver Categoria 13 (R13.1) e o contrato de output em
   `data/report-output-contract.md`. Chromium só serve para pré-visualizar HTML, nunca como entregável.
 - Design-system Tecnnika reproduzido em CSS (para preview) e, para o PDF final, via classes do HTML-contrato
@@ -1034,7 +1034,7 @@ obra de referência (Obra S R$20k, índice 2,575 → taxa R$/ponto). Índice × 
   salvo deve seguir `{código TNK} - {Obra} - R{revisão 2 dígitos}.pdf`. Ex.:
   `TNK-202607-063 - Obra P2 - R00.pdf`. Primeira emissão = R00; incrementar (R01, R02…)
   a cada revisão da mesma proposta. Nunca usar nome genérico. Gravado também como regra absoluta
-  nº 9 da skill `proposta-tecnnika` (fonte da verdade para toda proposta futura).
+  nº 9 da skill `mvc-proposta-tecnica` (fonte da verdade para toda proposta futura).
 
 - **R15.9 — SQUAD É O GERADOR OFICIAL DE PROPOSTAS (decisão do operador, 2026-07-24).** Este squad
   passa a ser a via oficial de geração de propostas comerciais Tecnnika (levantamento, consultoria,
@@ -1318,7 +1318,7 @@ Três erros nesta sessão, todos por reescrever em vez de preencher:
 ### Origem — Proposta Obra N TNK-202608-060 (2026-08-24)
 
 Dois defeitos visuais pegos pelo operador na revisão do PDF, ambos com causa no
-motor da skill `relatorio-tecnico-pdf` (não no conteúdo):
+motor da skill `mvc-relatorio-tecnico` (não no conteúdo):
 
 1. **Subtítulo da capa encostando na margem direita.** `render_cover` desenhava o
    subtítulo com `t()` numa linha única, sem quebra. Subtítulo longo estourava a
@@ -2902,15 +2902,15 @@ estas são as que valem para QUALQUER obra, escritas para serem lidas antes de a
 | 2026-04-07 | Obra L | Versão inicial — 15 erros mapeados, 5 categorias, 22 regras autoimpostas |
 | 2026-04-16 | Condomínio Exemplo (Eletromobilidade) | 14 erros mapeados, 2 novas categorias (6 e 7), 14 regras autoimpostas |
 | 2026-05-06 | Obra M (Cross-validation) | 1 erro mapeado, 1 nova categoria (8), 5 regras autoimpostas |
-| 2026-06-02 | Obra I (Laudo Estanqueidade Gás) | 1ª produção de laudo PDF com fotos; nova categoria (9), 5 regras autoimpostas; skill relatorio-tecnico-pdf absorvida (renderers de foto) |
+| 2026-06-02 | Obra I (Laudo Estanqueidade Gás) | 1ª produção de laudo PDF com fotos; nova categoria (9), 5 regras autoimpostas; skill mvc-relatorio-tecnico absorvida (renderers de foto) |
 | 2026-06-17 | Obra M (Validação de campo retroativa) | Colapso 47→17 REs / R$1,088M→R$120k (82% especulativo); nova categoria (10), 8 regras autoimpostas (R10.1-R10.8) + gate de admissão de RE + pré-filtro de NRE; preditor de fragilidade |
 | 2026-06-18 | Obra T | Erro conceitual: confundir polaridade (nº de polos) com amperagem/carga de um dispositivo. Nova categoria (11), 3 regras (R11.1-R11.3) |
 | 2026-06-21 | Obra H (Eletromobilidade) | Laudo orientativo + anexo técnico + planilhas Excel nativas. Nova categoria (12), 12 regras (R12.1-R12.12): energia≠demanda/FC, variantes-de-arquivo≠duplicata, não inferir função por nomenclatura, tom "consideração técnica" vs "incerteza", obrigação normativa por pesquisa, dois tetos de capacidade, recorte de prancha A0, validação de xlsx por recálculo |
-| 2026-07-02 | Obra H R01 (redesenho pós-feedback do síndico) | Categoria 13 — método de geração de PDF. R13.1: SEMPRE usar a skill `relatorio-tecnico-pdf` (pipeline ReportLab, design Tecnnika oficial) para laudos em PDF; NUNCA gerar via `chromium --headless` a partir de HTML reconstruído (não replica o padrão). Erro cometido e corrigido pelo operador na mesma sessão. |
+| 2026-07-02 | Obra H R01 (redesenho pós-feedback do síndico) | Categoria 13 — método de geração de PDF. R13.1: SEMPRE usar a skill `mvc-relatorio-tecnico` (pipeline ReportLab, design Tecnnika oficial) para laudos em PDF; NUNCA gerar via `chromium --headless` a partir de HTML reconstruído (não replica o padrão). Erro cometido e corrigido pelo operador na mesma sessão. |
 | 2026-07-05 | Obra I (Laudo Continuidade SPDA) | Laudo de continuidade elétrica de SPDA (17 pontos, 4 edificações, miliohmímetro HTM-02, 31 páginas). Sem erro técnico. Categoria 14 (R14.1-R14.8): R14.1-R14.4 (1a rodada) renderers de foto ausentes na skill, critério ancorado por pesquisa, unidade mΩ/Ω, EXIF de display; R14.5-R14.8 (2a rodada, feedback do operador) registro fotográfico por medição (sub-subseções nível 4), inclusão da foto de projeto com P1/P2, mapeamento explícito de nomes de arquivo, extensão permanente da skill (render_photo/grid + render_quaternary_header + keep-with-next atravessando headers + portabilidade do gerador simples). Skill portada e validada; EXAMPLE 04 criado. |
-| 2026-08-02 a 04 | Obra E / NOAH (orçamento de execução — MO) | Primeiro orçamento de EXECUÇÃO DE OBRA do conselho (não VE, não levantamento). Ponderação de MO por pavimento a partir de evidência de prancha (4 indicadores convergentes na elétrica, 2 na hidráulica), quebra em 54 pacotes de serviço, 2 planilhas EAP e 2 propostas PDF (TNK-202608-057 R$741k / 058 R$2,13M). Nova categoria (17), 17 regras (R17.1-R17.17) em 3 frentes: **ponderação** (matriz de complexidade NÃO se aplica; cada disciplina tem sua curva; desconto incide onde existe; base do operador pode já ser líquida — evitar desconto duplo; realocar em vez de reduzir total), **manipulação de planilha** (mapear colunas antes de escrever; nunca alterar larguras; desfazer merges antes de reescrever — bug que engoliu R$111k), **geração** (planilha é fonte de verdade, zero hardcode; travas assert; auditar C&E sem-marcação/marca-dupla; observação em coluna própria; validar tabela por RENDER, não por busca de string — 23 falsos-negativos). 3 melhorias portadas ao motor `relatorio-tecnico-pdf` (truncamento de célula, data-widths, fonte adaptativa em metric-cards). Modalidade B documentada na skill `proposta-tecnnika` + EXAMPLE 05. |
-| 2026-07-30 | Obra S — Relatório de Pendências de Projeto | **Erro de escopo e inferência não autorizada.** Operador pediu apenas os NOMES das pranchas de 2 pastas para a seção "Documentos Analisados"; em vez disso abri as pranchas, analisei o projeto, achei 1 diagrama unifilar (QDC-TA) e **reescrevi a pendência do operador** concluindo que estava imprecisa — quando existem 20+ quadros no condomínio sem diagrama. Inferência ERRADA a partir de amostra de 1. Também criei 2 seções não solicitadas. Interrompido pelo operador antes de repetir nos itens 8.5/8.6. Nova categoria (16), 6 regras (R16.1-R16.6): pedido delimita escopo, nunca alterar conteúdo do operador por inferência, ir a fundo ANTES de comunicar (testar amostra contra universo), comunicar ≠ alterar, não assumir incompetência do operador (R10.2 invertida), sinal de alerta ao "melhorar" trabalho do operador. Entregue: relatório de pendências 24 páginas (27 pendências: 22 bloqueia / 3 imprecisão / 2 confirmação), 14 recortes de prancha legendados, via skill relatorio-tecnico-pdf. |
-| 2026-07-24 | Construtora I — Obra P1 + Obra P2 (precificação de levantamento) | Precificação de 2 levantamentos por matriz de complexidade (não VE). Sem erro técnico; 2 erros de premissa/cálculo pegos por recálculo em script (homônimo Obra A-Construtora C×Obra A-Construtora I; economia de pacote R$1.600→R$2.300). Nova categoria (15), 6 regras (R15.1-R15.6): homônimo é armadilha, decompor taxa quando escopo difere da âncora, fase não é driver de preço (é observação), sanidade dupla na precificação, conselho calcula/operador crava, estrutura escopeta avulso+pacote. Método da matriz Construtora C reusado (IDS). 2 propostas PDF geradas via skill proposta-tecnnika estendida (callout WARN + box de pacote). Projeto salvo em `data/projects/construtora-i-obra-p/`. |
+| 2026-08-02 a 04 | Obra E / NOAH (orçamento de execução — MO) | Primeiro orçamento de EXECUÇÃO DE OBRA do conselho (não VE, não levantamento). Ponderação de MO por pavimento a partir de evidência de prancha (4 indicadores convergentes na elétrica, 2 na hidráulica), quebra em 54 pacotes de serviço, 2 planilhas EAP e 2 propostas PDF (TNK-202608-057 R$741k / 058 R$2,13M). Nova categoria (17), 17 regras (R17.1-R17.17) em 3 frentes: **ponderação** (matriz de complexidade NÃO se aplica; cada disciplina tem sua curva; desconto incide onde existe; base do operador pode já ser líquida — evitar desconto duplo; realocar em vez de reduzir total), **manipulação de planilha** (mapear colunas antes de escrever; nunca alterar larguras; desfazer merges antes de reescrever — bug que engoliu R$111k), **geração** (planilha é fonte de verdade, zero hardcode; travas assert; auditar C&E sem-marcação/marca-dupla; observação em coluna própria; validar tabela por RENDER, não por busca de string — 23 falsos-negativos). 3 melhorias portadas ao motor `mvc-relatorio-tecnico` (truncamento de célula, data-widths, fonte adaptativa em metric-cards). Modalidade B documentada na skill `mvc-proposta-tecnica` + EXAMPLE 05. |
+| 2026-07-30 | Obra S — Relatório de Pendências de Projeto | **Erro de escopo e inferência não autorizada.** Operador pediu apenas os NOMES das pranchas de 2 pastas para a seção "Documentos Analisados"; em vez disso abri as pranchas, analisei o projeto, achei 1 diagrama unifilar (QDC-TA) e **reescrevi a pendência do operador** concluindo que estava imprecisa — quando existem 20+ quadros no condomínio sem diagrama. Inferência ERRADA a partir de amostra de 1. Também criei 2 seções não solicitadas. Interrompido pelo operador antes de repetir nos itens 8.5/8.6. Nova categoria (16), 6 regras (R16.1-R16.6): pedido delimita escopo, nunca alterar conteúdo do operador por inferência, ir a fundo ANTES de comunicar (testar amostra contra universo), comunicar ≠ alterar, não assumir incompetência do operador (R10.2 invertida), sinal de alerta ao "melhorar" trabalho do operador. Entregue: relatório de pendências 24 páginas (27 pendências: 22 bloqueia / 3 imprecisão / 2 confirmação), 14 recortes de prancha legendados, via skill mvc-relatorio-tecnico. |
+| 2026-07-24 | Construtora I — Obra P1 + Obra P2 (precificação de levantamento) | Precificação de 2 levantamentos por matriz de complexidade (não VE). Sem erro técnico; 2 erros de premissa/cálculo pegos por recálculo em script (homônimo Obra A-Construtora C×Obra A-Construtora I; economia de pacote R$1.600→R$2.300). Nova categoria (15), 6 regras (R15.1-R15.6): homônimo é armadilha, decompor taxa quando escopo difere da âncora, fase não é driver de preço (é observação), sanidade dupla na precificação, conselho calcula/operador crava, estrutura escopeta avulso+pacote. Método da matriz Construtora C reusado (IDS). 2 propostas PDF geradas via skill mvc-proposta-tecnica estendida (callout WARN + box de pacote). Projeto salvo em `data/projects/construtora-i-obra-p/`. |
 | 2026-09-09 | Obra A / Construtora C — Construtora V, revisão R01 da TNK-202609-066 | Revisão comercial sem erro do conselho: desconto de 10% (R$ 23.000 → R$ 20.700) e prazo 30 → 20 du com marcos parciais. **Aprendizado:** o pedido trazia "5 du análise + 1 du levantamento/EAP" contra um total de 20 du — os parciais somavam 6. Perguntei em vez de copiar literalmente ou de "consertar" por inferência; era lapso e o operador cravou 15 du. Nova regra **R16.7** (número do pedido que não fecha se pergunta, não se conserta nem se copia) + erro nº 35 na tabela. Método aplicado: R21.1 (gerador construído a partir do R00, nunca da folha em branco), R17.12 (valor derivado, zero hardcode), R17.13/R21.6 (assert travando valor final E soma dos marcos == prazo global), R18.21 (altura do box de prazo derivada do conteúdo, com o cronograma novo dentro), R18.22 (conferência de borda por imagem nas pág. 3 e 4), R20.4 (condição de prazo na pág. 4 varrida junto com o bloco da pág. 3), R6.1 (só o valor final no PDF — sem valor cheio, sem "desconto", sem marca de revisão). Validação: 7/7 tokens obrigatórios, 0 proibidos, 0 `(cid:)`, 0 estouros de margem. Risco declarado em `state.json`: 20 du fica ~40% abaixo dos 33,2 du do caminho de volume da matriz — prazo comercial assumido pelo operador. |
 | 2026-09-22 | Obra V / Construtora C — Construtora V, proposta avulsa TNK-202609-067 R00 | Proposta avulsa derivada da proposta-mãe (pacote 5 obras), sem erro do conselho. **Contexto:** 64 DWG ilegíveis pelo conselho; escopo e contagem derivados da nomenclatura dos arquivos + levantamento anterior em PDF (nova **R15.11**). **R15.1 aplicada com sucesso:** confirmado pelo prefixo `EPB` em todos os DWG que esta é a obra de Palhoça, não o homônimo "Obra R"/SJM de São José — ambas com carimbo "OBRA V". **Escopo cresceu** desde julho (44 PDF/5 disc → 58 pranchas no escopo/9 disc, 20 já em PR/PE): comunicado ao operador antes de gerar (R16.4), que decidiu excluir climatização e manter telecom/SPDA. **Aprendizado principal:** o operador levantou o risco de duas propostas ao mesmo destinatário destoarem entre si — nova **R15.10** (comparar razão de índice contra razão de preço antes de emitir a segunda proposta ao mesmo cliente; atenção à leitura invertida por R$/unidade quando a repetição é alta). Comparativo Obra A × Obra V: índice 87,3% × preço 89,4% — coerente. **Risco declarado:** R$ 18.500 fica ~12% abaixo da régua (R$ 20.151-21.960) para escopo 17,3% maior — decisão comercial do operador (R15.5). Método: R21.1 (gerador do Obra A R01 como base), R17.12/R17.13 (valor derivado + asserts), R1.2 (área omitida em vez de estimada), R18.22 (conferência de borda por imagem). Validação: 0 tokens proibidos, 9/9 obrigatórios, 0 `(cid:)`, 0 estouros. |
 | 2026-09-26 | Obra N — Laudo de Eletromobilidade Fase 1 (PRG-202609-004 + anexo 005) | Laudo derivado do padrão Obra H, com identidade Empresa P. Sem erro técnico entregue. **Aprendizados:** R12.13 (em BT sem placa de trafo, a âncora é a entrada coletiva — a sensibilidade mostrou o teto oscilando de 0 a 21 pontos conforme o kVA "estimado"; o operador informou 3×250 A e o teto estabilizou em 19); R12.14 (FC das unidades cai com a escala: 0,20 para 20 unidades); correção factual da IT-41 5.6.5 antes de emitir (tomada industrial ≠ "tomada comum de uso geral" — ficou só 5.3 como Não atende); R18.19 reincidente na cópia Empresa P do motor; R18.23 (órfão por reserva de tabela divergente entre render e estimativa — corrigido na causa com `table_reserve()`). Método: fonte única `calc.py` com asserts e sanidade dupla potência × corrente (convergente em 19), templates preenchidos sem número digitado, validação 0 órfãos / 0 estouros / 0 proibidos, planilha do operador preenchida em cópia de entrega com recálculo independente. |
@@ -2945,7 +2945,7 @@ estas são as que valem para QUALQUER obra, escritas para serem lidas antes de a
 | 2026-10-24 | Construtora V Obra A (Construtora C) — precificação, dashboards, EAP e TNK-081 | 4 planilhas precificadas (HS R03, AF R06, ELE R04, PPCI R03) + cabos R02 com dashboard; EAP R00 no padrão Obra S com torres de rateio próprio e considerações em 4 classes; relatório TNK-202610-081. Achado: painel oculto do suplemento de IA nas bases (removido). Nova Categoria 36 (R36.1–R36.15); `scripts/excel-conferir.ps1`, `scripts/xlsx_limpar_pacote.py`. |
 | 2026-10-24 | Construtora V Obra A (Construtora C) — fechamento e entrega | Indicadores por local na EAP (sem congelar), TNK-081 com método próprio e seção QL, e-mail de entrega. REFERÊNCIA do ciclo completo no topo; Categoria 37 (R37.1–R37.16, síntese para o próximo levantamento e guarda de índices); erros 49–55; task `relatar-analise-levantamento`; wf-levantamento 1.3 (F9 análise técnica, F10 entrega). |
 | 2026-10-24 | Base de índices de todas as obras | Guarda de sanidade (`scripts/indices-levantamento.py`, task `guardar-indices-levantamento`, `*guardar-indices`); 15 fichas (6 prédios com levantamento completo + kits, viários, retrofit, orçamentos por verba) fora do git; R37.14–R37.16; erro 56. |
-| 2026-10-31 | Obra V (Construtora C) — R01, 136 dúvidas respondidas, documento único TNK-202610-084 e checklist | Revisão R01 de todas as disciplinas com a emissão de 30/10 (delta prancha a prancha, frentes só no que mudou), 5 planilhas precificadas (R$ 6.882.427,38), conferência externa às cegas; dúvidas em página com foto e recomendação; conferência por exceção das tomadas (20 marcações = conjuntos na caixa 4×2"); cabos não desenhados estimados e no total; documento único de 207 p. (105 itens, PR 61 · QL 12 · NL 26) com duas revisões independentes (75 + 9 achados) e checklist xlsx (131 linhas). Correções da 083 ao cliente (AC-ETE-02, AC-ELE-15). Categorias 40, 41 e 42; erros 57–62; skill relatorio-tecnico-pdf com selos `sem_efeito`/`resolvido` e `rot_valor`; task `relatar-analise-levantamento` 1.1. |
+| 2026-10-31 | Obra V (Construtora C) — R01, 136 dúvidas respondidas, documento único TNK-202610-084 e checklist | Revisão R01 de todas as disciplinas com a emissão de 30/10 (delta prancha a prancha, frentes só no que mudou), 5 planilhas precificadas (R$ 6.882.427,38), conferência externa às cegas; dúvidas em página com foto e recomendação; conferência por exceção das tomadas (20 marcações = conjuntos na caixa 4×2"); cabos não desenhados estimados e no total; documento único de 207 p. (105 itens, PR 61 · QL 12 · NL 26) com duas revisões independentes (75 + 9 achados) e checklist xlsx (131 linhas). Correções da 083 ao cliente (AC-ETE-02, AC-ELE-15). Categorias 40, 41 e 42; erros 57–62; skill mvc-relatorio-tecnico com selos `sem_efeito`/`resolvido` e `rot_valor`; task `relatar-analise-levantamento` 1.1. |
 | 2026-11-04 | Apto 2703 Cliente A (Obra G) — projeto elétrico completo R00 | Primeiro projeto elétrico autoral, F1–F8 com portões de orquestrador; 5 folhas no CADCraft 0.17 (DXF/PDF/PNG), planilha de material e memorial. Nova categoria (43), 18 regras (R43.1–R43.18), bloco de checklist e erros 63–67. Operador: "muito bom, pode ser melhor" — R01 em preparo |
 | 2026-11-05 | Apto 2703 Cliente A — R01 (ciclo de melhoria de 04/11: representação de mercado) | Planta única A1 1:25 com marcas de condutor medidas no DWG de referência, unifilar gráfico, quadro de cargas no formato da referência, detalhes com as marcas, memorial e planilha reformatados; conferência pelo DXF (102/102 trechos, 649 condutores). Regras R43.19–R43.28 e 3 itens de checklist |
 | 2026-11-05 | Apto 2703 Cliente A — harness `*projetar-eletrica` (squad 1.18.0) | Método estabilizado em duas rodadas vira estrutura: tarefa, comando, checklist, template e a ferramenta `scripts/eletrica_*.py` (parte genérica). F1–F6 ficam como scripts do projeto com contrato (ponto de generalização pendente para a 2ª obra, regra KISS). Teste: a ferramenta reproduz a R01 do 2703 |
@@ -2969,12 +2969,12 @@ Ao redesenhar o laudo R01 atendendo ao feedback do síndico, gerei o PDF via
 mesmo reconstruí. O resultado era um PDF "bonito", mas **não seguia o padrão de
 design real da Tecnnika**. O operador corrigiu: *"você não consegue gerar seguindo
 estritamente o padrão? Eu já te enviei a skill que faz isso diversas vezes, já era
-para ter aprendido"*. A skill `relatorio-tecnico-pdf` (pipeline ReportLab) já
+para ter aprendido"*. A skill `mvc-relatorio-tecnico` (pipeline ReportLab) já
 produz esse laudo no padrão exato — inclusive tem um EXAMPLE dedicado ao Obra H.
 
 ### Regras autoimpostas
 
-- **R13.1 — LAUDO/RELATÓRIO TÉCNICO EM PDF = SKILL `relatorio-tecnico-pdf`
+- **R13.1 — LAUDO/RELATÓRIO TÉCNICO EM PDF = SKILL `mvc-relatorio-tecnico`
   (NON-NEGOTIABLE).** Para qualquer laudo, estudo de viabilidade, parecer ou
   relatório técnico Tecnnika em PDF, usar o pipeline ReportLab da skill (design
   system oficial: NAVY #3E527A + SKY #5EA5D9, capa full-bleed, header/footer com
@@ -3096,7 +3096,7 @@ foram de método de produção e de enquadramento normativo.
 ### Regras autoimpostas
 
 - **R14.1 — RENDERERS DE FOTO AGORA NA SKILL OFICIAL (portados 2026-07-05).** A versão
-  instalada de `relatorio-tecnico-pdf` NÃO trazia `render_photo` / `render_photo_grid` — só o
+  instalada de `mvc-relatorio-tecnico` NÃO trazia `render_photo` / `render_photo_grid` — só o
   `drawImage` de logo. Foram criados e depois **portados para a skill oficial** (helpers.py +
   ambos os geradores `relatorio-html.py` e `relatorio-html-antiorfao-reforcado.py`), com as
   classes `photo` (foto única: card CARD + borda SKY + legenda centralizada) e `photo-grid`
@@ -3152,7 +3152,7 @@ bloco único por edificação; (b) incluir a foto do recorte de projeto que marc
   pasta num JOBS explícito (reforça R12.1). Antes de gerar, VALIDAR que todo `data-src` do HTML
   existe no diretório de fotos (loop de checagem) — pega arquivo faltando/renomeado cedo.
 
-- **R14.8 — SKILL relatorio-tecnico-pdf ESTENDIDA (não reinventada).** Nesta sessão a skill
+- **R14.8 — SKILL mvc-relatorio-tecnico ESTENDIDA (não reinventada).** Nesta sessão a skill
   ganhou, de forma permanente e portada para os arquivos OFICIAIS: (1) `render_photo` /
   `render_photo_grid` (helpers.py + dispatcher dos dois geradores), (2) `render_quaternary_header`
   (nível 4, ex.: 10.1.1), (3) keep-with-next que ATRAVESSA headers de nível mais profundo
@@ -3200,7 +3200,7 @@ da carga. TIPO 1/2 = bifásico+neutro (3 condutores → tripolar); TIPO 3 = trif
 ### Aprendizados do Laudo de Estanqueidade — Obra I Campus Obra I (2026-06-02)
 
 Primeiro laudo de **estanqueidade de gás GLP** do conselho, gerado em PDF
-profissional (skill `relatorio-tecnico-pdf`, fluxo A com fotos). Não houve erro
+profissional (skill `mvc-relatorio-tecnico`, fluxo A com fotos). Não houve erro
 técnico — o ensaio já estava feito (rede a 6,0 kgf/cm² por 1h15, sem queda). Os
 aprendizados foram de **método de produção do laudo** e de **enquadramento
 normativo de pressão**.
@@ -3233,7 +3233,7 @@ normativo de pressão**.
 
 Detalhes técnicos da geração (renderers `photo`/`photo-grid`, bug do loop infinito,
 gestão de memória de imagens) ficam registrados na própria skill
-`relatorio-tecnico-pdf` (`REFERENCE/anti-padroes.md`, `REFERENCE/componentes.md` e
+`mvc-relatorio-tecnico` (`REFERENCE/anti-padroes.md`, `REFERENCE/componentes.md` e
 `EXAMPLES/03-laudo-estanqueidade-gas-ifsp-obrai.md`).
 
 ---
@@ -3829,7 +3829,7 @@ _Toda nova análise deve consultar este arquivo no início e atualizá-lo ao fin
   "contra", "×" só em dimensão e multiplicação; "Ø40" sem espaço; unidade "un"; item resolvido não pede entrega; parcial pede
   só o que falta. Proibidos: "confiança baixa", "a confirmar", "verba", "fora do total", "precificado", "peça", "bloco",
   "regra", "studios", códigos internos.
-- **R42.12 — SELOS NOVOS NA SKILL DE PDF.** `relatorio-tecnico-pdf` ganhou os selos `sem_efeito` e `resolvido` (`_RE_BADGE`) e o
+- **R42.12 — SELOS NOVOS NA SKILL DE PDF.** `mvc-relatorio-tecnico` ganhou os selos `sem_efeito` e `resolvido` (`_RE_BADGE`) e o
   atributo `data-rotulo-valor` (`rot_valor`) no motor antiórfão (backups `.bak-20261031`). Documento com classe nova usa
   esses selos, não texto solto.
 
@@ -4388,7 +4388,7 @@ mesmo dia; registro em `data/projects/reforma-cliente-a-2703/SESSAO-2026-11-10.m
 ## Categoria 48 — Proposta de comissionamento a partir do projeto do cliente e Padrão Visual v2 das propostas (Obra L2, TNK-202611-088 R00 → R01, 10/11/2026)
 
 Origem: pedido de orçamento só de comissionamento de elétrica (Construtora C, 3 torres, 51 pranchas). R00 emitida e revista no mesmo dia pelo
-operador. A R01 virou o padrão de design das propostas da Tecnnika (skill `proposta-tecnnika`: `TEMPLATES/proposta_v2_referencia.py`,
+operador. A R01 virou o padrão de design das propostas da Tecnnika (skill `mvc-proposta-tecnica`: `TEMPLATES/proposta_v2_referencia.py`,
 `REFERENCE/design-system.md` seção "Padrão Visual v2", `EXAMPLES/06-comissionamento-obra-l2.md`). Arquivos da obra em
 `data/projects/obra-l2/proposta/` (inventário, especificação da R00, geradores R00 e R01, PDFs).
 
@@ -4593,7 +4593,7 @@ Entregas vigentes da obra: reengenharias 087 R01, análise crítica 085 R03, EAP
   só o nome da empresa, o código e o e-mail. Diferença aceita: marca, assinaturas e dados cadastrais.
 - **R52.2 — IDENTIDADE EMPRESA P EM REPORTLAB.** Tokens de `workspace/businesses/empresap/design-system/empresap-tokens.css` (azul
   #1A1A2E, laranja #E8600A, sem lime). Inter e JetBrains Mono (códigos e valores) instanciadas com fontTools das variáveis em
-  `~/.local/share/fonts`; corpo a 96 % mantém a mancha do layout. Logo em `relatorio-tecnico-pdf/ASSETS/empresap_logo_branco.png`,
+  `~/.local/share/fonts`; corpo a 96 % mantém a mancha do layout. Logo em `mvc-relatorio-tecnico/ASSETS/empresap_logo_branco.png`,
   ancorado pelo centro (é baixo e largo). Círculos discretos de acento no lugar dos losangos. Numeração `PRG-AAAAMM-NNN`.
 - **R52.3 — DUAS TTF COM O MESMO NOME POSTSCRIPT SE SOBRESCREVEM NO REPORTLAB.** O negrito sai igual ao regular, sem erro. Dar
   nome único a cada instância (name IDs 1, 2, 3, 4 e 6) e conferir com `pdffonts` e no render.
@@ -4840,7 +4840,7 @@ reengenharia + conferência independente + página de validação interna. Rascu
   a conta do item (hoje − proposta) antes de dizer ao operador.
 - **R57.9 — SKILL DO PDF: CABEÇALHO DE TABELA ÓRFÃO COM 1ª LINHA ALTA (corrigido na skill).** `table_reserve` reservava cabeçalho +
   14 mm fixos para tabela longa; a 1ª linha da tabela de itens não levantados era mais alta e o cabeçalho ficou sozinho no pé da página
-  (a trava do validar_pdf pegou). Correção em `~/.claude/skills/relatorio-tecnico-pdf/TEMPLATES/helpers.py`: cabeçalho + 2 primeiras
+  (a trava do validar_pdf pegou). Correção em `.claude/skills/mvc-relatorio-tecnico/TEMPLATES/helpers.py`: cabeçalho + 2 primeiras
   linhas pela altura real (mín. 14 mm, teto 60 mm). Corrigir no gerador oficial, nunca copiar o gerador para a obra (R18.19).
 - **R57.10 — BIBLIOTECA DE ÍNDICES COM DUAS FICHAS DA MESMA OBRA.** Já existia `viva-parque-obrap2-construtorai` (só o viário, R05, grupo
   loteamento); a ficha completa entrou como `construtora-i-obra-p-obrap2`, com curadoria própria e `explicado` para os 17 índices fora da
@@ -5329,7 +5329,7 @@ Números da sessão:
 - Custo de API equivalente da sessão inteira (leitura, estudo de preço, proposta e registros): US$ 13–16.
 - Decisões do operador: DO-109 a DO-116 em `data/decisoes-operador.jsonl`.
 
-Mecanismos novos: `scripts/custo-api.py`; assinatura única na skill `proposta-tecnnika` (regra 3, modelo v2, modelo v1 e
+Mecanismos novos: `scripts/custo-api.py`; assinatura única na skill `mvc-proposta-tecnica` (regra 3, modelo v2, modelo v1 e
 validador, que agora reprova proposta da Tecnnika com o nome do Sócio R) e nos geradores `scripts/gerar-proposta.py` e
 `scripts/gerar-proposta-pacote.py`.
 

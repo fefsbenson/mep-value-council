@@ -2,7 +2,7 @@
 
 # Dossiê A — Mapa normativo e legal de HVAC no Brasil (foco SP e SC)
 
-**Missão A — MEP Value Engineering Council (Tecnnika)** · Pesquisa feita em 20/10/2026 · Português do Brasil
+**Missão A — MEP Value Engineering Council** · Pesquisa feita em 20/10/2026 · Português do Brasil
 
 **Legenda de confiança.** **A** = li a fonte primária: texto de lei, portaria, IT/IN, norma, catálogo oficial ou manual de instalação. **B** = fonte secundária confiável: ABRAVA, revendedor oficial ABNT (Target/normas.com.br), material técnico de fabricante, portal que reproduz texto oficial. **C** = memória, blog ou inferência minha. `[SEM FONTE]` = não achei fonte nesta pesquisa.
 

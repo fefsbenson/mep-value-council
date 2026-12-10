@@ -1,7 +1,7 @@
 # Memorial descritivo e de cálculo — instalações elétricas
 
 **Reforma Apto 2703 · endereço omitido · endereço omitido, Cidade Exemplo/SP** · Cliente: Cliente A
-Base: Arquitetura Arquiteta B, executivo R04 · Revisão R07 · 06/11/2026 · Responsável técnico: Responsável Técnico (exemplo) · CREA-SP 5070833518 · Tecnnika · ART a preencher
+Base: Arquitetura Arquiteta B, executivo R04 · Revisão R07 · 06/11/2026 · Responsável técnico: Responsável Técnico (exemplo) · CREA-UF 0000000000 · Engenharia Exemplo · ART a preencher
 
 ## 1. Objeto
 

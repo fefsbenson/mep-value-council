@@ -1,4 +1,4 @@
-# BRIEF — Levantamento de cabos por circuito e por trecho · {EMPREENDIMENTO} · uso interno Tecnnika
+# BRIEF — Levantamento de cabos por circuito e por trecho · {EMPREENDIMENTO} · uso interno
 
 > Template da task `levantar-cabos`. Referência preenchida: `obra-t/findings/cabos/BRIEF-CABOS.md`.
 

@@ -48,7 +48,7 @@ disciplina só aparecem fora dessas 5 obras, exceto o hvac.
 | esclarecer-aditivo | s | 2703 `SESSAO-2026-10-23.md:36` | 23/10 | manter | Padrão de entrega aprovado |
 | gerar-laudo-eletromobilidade | s | sem citação; implementação de referência `P/obra-n/reports/laudo-f1/` (CHANGELOG 1.1.0) | 26/09 | manter | Sob demanda |
 | gerar-proposta | n | 2703 usa o script, não a task (`reports/_base.py:2`) | 10/2026 | fundir → `gerar-proposta` | Fora do config. A task diz que a squad é a geradora oficial |
-| gerar-proposta-pacote | n | `P/construtora-v-4projetos/state.json:140` | 09/2026 | fundir → `gerar-proposta` | Contradiz a outra: manda usar a skill `proposta-tecnnika` para obra única |
+| gerar-proposta-pacote | n | `P/construtora-v-4projetos/state.json:140` | 09/2026 | fundir → `gerar-proposta` | Contradiz a outra: manda usar a skill `mvc-proposta-tecnica` para obra única |
 | resume-project | s | Obra M `HANDOFF-SESSAO.md:99`, TAG `HANDOFF-SESSAO.md:103` (06/2026); 0 nas 5 | 06/2026 | reescrever | Retomada passa a ser `ESTADO.md` (`estado.py`) + `retomar.py` (Onda 2) |
 | briefing-project | s | nenhuma | — | arquivar | Substituída pela F0 + `building.yaml` |
 | select-disciplines | n | nenhuma | — | arquivar | Idem; fora do `dependencies` do chief |
@@ -67,7 +67,7 @@ disciplina só aparecem fora dessas 5 obras, exceto o hvac.
    `*levantar-cabos`, `*levantar-hidraulica` e `*levantar-hvac` viram `*levantar <disciplina>`.
 2. **`validar-reengenharias`** = `validate-reengineerings` + `apply-validation` (publicar a página com db → ler o db → aplicar → liberar o relatório).
 3. **`gerar-proposta`** = `gerar-proposta` + `gerar-proposta-pacote` (variante pacote). Ligar o comando e registrar no config.
-   **Decisão do operador:** a squad ou a skill `proposta-tecnnika` é a geradora oficial?
+   **Decisão do operador:** a squad ou a skill `mvc-proposta-tecnica` é a geradora oficial?
 4. **Agentes:** special-systems vai para electrical. Electrical, hydro e fire-protection são reescritos como referência de frente,
    no molde do `hvac-specialist`. Value-engineer passa a ser o agente da reengenharia.
 

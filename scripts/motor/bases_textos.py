@@ -37,6 +37,21 @@ from xml.sax.saxutils import escape
 
 from motor.registro import ganchos
 
+def _marca_mod():
+    """scripts/marca.py: nome e logo da marca configurada (/mvc-configurar-marca)."""
+    import sys as _s
+    _d = os.path.dirname(os.path.abspath(__file__))
+    while _d != os.path.dirname(_d) and not os.path.exists(os.path.join(_d, 'marca.py')):
+        _d = os.path.dirname(_d)
+    if _d not in _s.path:
+        _s.path.insert(0, _d)
+    import marca
+    return marca
+
+
+EMPRESA = _marca_mod().nome_empresa()
+
+
 
 def _T(ctx):
     return ctx.m.get('textos') or {}
@@ -353,7 +368,7 @@ def textos_fixos(ctx, pk):
                        lambda m: re.sub(r'\d{2}/\d{2}/\d{4}', OB['emissao'], m.group(0)), t, flags=re.S)
         pk.put(n, t)
     if 'docProps/core.xml' in pk.p:
-        c = pk.txt('docProps/core.xml'); autor = T.get('autor', 'Tecnnika Sistemas Prediais')
+        c = pk.txt('docProps/core.xml'); autor = T.get('autor', EMPRESA)
         tit = T.get('titulo_doc', 'Levantamento · {obra} · {rev}').format(obra=OB['nome'], rev=OB['rev'])
         for tag, val in (('dc:creator', autor), ('cp:lastModifiedBy', autor), ('dc:title', tit), ('dc:subject', ''), ('dc:description', ''),
                          ('cp:keywords', ''), ('cp:category', '')):

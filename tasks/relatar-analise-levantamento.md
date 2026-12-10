@@ -22,7 +22,7 @@ pendência em plano de ação, e o que sustenta as próximas revisões de orçam
 
 ## Estrutura (ordem do TNK-081)
 1. **Resumo executivo** — de que documentos parte (nome + código + o que é + data de entrega), 3 cartões (documentos
-   pendentes · itens em aberto · bloqueiam), tabela disciplina × classe, caixa **Método** ("a Tecnnika fez o próprio
+   pendentes · itens em aberto · bloqueiam), tabela disciplina × classe, caixa **Método** ("a empresa fez o próprio
    levantamento, prancha a prancha; a lista do projetista serviu de conferência"), **"o que destrava a maior parte"**.
 2. **Situação dos documentos pendentes** — P-xx, impacto (Alto/Médio/Baixo pelo efeito na QUANTIDADE), item que trata,
    situação na data.
@@ -72,8 +72,8 @@ contradiz**.
 - Itens novos entram no FIM da seção (citações das planilhas não mudam); renumerar do maior para o menor (R36.9).
 
 ## Geração e travas
-- Gerador único `build.py` (dados + travas `assert`) → `contrato.html` → motor da skill `relatorio-tecnico-pdf`
-  (`~/.claude/skills/relatorio-tecnico-pdf/.venv/bin/python scripts/quadro-fabricante-pdf.py .`). Nunca chromium.
+- Gerador único `build.py` (dados + travas `assert`) → `contrato.html` → motor da skill `mvc-relatorio-tecnico`
+  (`.venv/bin/python scripts/quadro-fabricante-pdf.py .`). Nunca chromium.
 - Travas no `build.py`: códigos em sequência por prefixo; todo item citado em documentos/premissas/pacotes existe;
   pacotes cobrem todos os itens; rastreabilidade na ordem; figuras existem; contadores (n, bloqueia, imprecisão,
   confirmação) fixados por `assert`; varredura de termos proibidos; código RE/A/H sempre perto do documento de origem.

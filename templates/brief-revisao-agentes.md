@@ -1,4 +1,4 @@
-# BRIEF — Diagnóstico de mudanças entre revisões de projeto · {EMPREENDIMENTO} · uso interno Tecnnika
+# BRIEF — Diagnóstico de mudanças entre revisões de projeto · {EMPREENDIMENTO} · uso interno
 
 > Template da task `revisar-levantamento` (Fase 3). Preencher os campos `{…}` e salvar em
 > `data/projects/{slug}/findings/revisao-{data}/BRIEF.md`. Referência preenchida: `obra-t/findings/revisao-2408/BRIEF-DIFF.md`.

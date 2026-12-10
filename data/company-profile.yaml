@@ -1,23 +1,16 @@
-# Tecnnika Sistemas Prediais — Perfil da Empresa
-# Usado por agentes do squad para preencher propostas, relatorios e documentos tecnicos.
-# Atualizar conforme necessario.
+# Perfil da empresa: lido pelos agentes da squad para preencher propostas, relatórios e documentos técnicos.
+# A identidade (nome, cores, logo, contato e responsável técnico) vem de marca/marca.yaml, criado por
+# /mvc-configurar-marca. Este arquivo só aponta para ela e guarda a equipe técnica, se houver mais de um responsável.
 
 company:
-  name: "Tecnnika Sistemas Prediais"
-  contact_email: "contato@exemplo.com.br"
+  marca: "marca/marca.yaml"        # nome, contato, cores, fontes e logos (scripts/marca.py lê)
 
 team:
   - name: "Responsável Técnico (exemplo)"
-    role: "Responsavel Tecnico"
-    crea: "CREA-SP 5070833518"
+    role: "Responsável técnico"
+    crea: "CREA-UF 0000000000"
     primary: true
-  - name: "Sócio da Empresa R"
-    role: "Socio Diretor"
-    crea: "CREA-SP 0601710665"
 
 brand:
-  logos:
-    horizontal_white: "data/brand/Tecnnika Logo Horizontal Branco.png"
-    horizontal_color: "data/brand/Tecnnika Logo Horizontal Cor .png"
-    horizontal_black: "data/brand/Tecnnika Logo Horizontal Preto.png"
+  marca: "marca/marca.yaml"
   design_system: "data/design-system.yaml"

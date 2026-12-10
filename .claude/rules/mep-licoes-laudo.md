@@ -6,13 +6,13 @@ paths:
 
 Carrega quando se mexe nos arquivos desta fase. São as 30 regras mais relevantes da fase (a própria letra fala da fase; depois, as mais recentes), de 53; o texto inteiro de cada uma: `python scripts/licoes.py regra ID`. Outras: `licoes.py buscar "termos"`. Decisão do operador: `licoes.py decisoes "termos"`. Prevalência quando duas colidem: decisão do operador > regra de obra > regra geral.
 
-- R13.1 — LAUDO/RELATÓRIO TÉCNICO EM PDF = SKILL `relatorio-tecnico-pdf`
+- R13.1 — LAUDO/RELATÓRIO TÉCNICO EM PDF = SKILL `mvc-relatorio-tecnico`
 - R12.4 — TOM DE LAUDO: "CONSIDERAÇÃO TÉCNICA", NÃO "INCERTEZA"
 - R12.11 — ENTREGÁVEIS: LAUDO (síndico) + ANEXO TÉCNICO (memória empírica) + BRUTOS
 - R14.3 — CRITÉRIO ANCORADO QUANDO NORMA E PROJETO NÃO FIXAM VALOR
 - R14.4 — UNIDADE mΩ vs Ω É PONTE DE ERRO
 - R14.5 — REGISTRO FOTOGRÁFICO POR ITEM, NÃO EM BLOCO
-- R14.8 — SKILL relatorio-tecnico-pdf ESTENDIDA (não reinventada)
+- R14.8 — SKILL mvc-relatorio-tecnico ESTENDIDA (não reinventada)
 - R13.9 — FATOR DE SIMULTANEIDADE = 1,0 É O DEFAULT NORMATIVO (ABNT NBR 17019), NÃO UMA ESCOLHA OPCIONAL
 - R13.11 — NEUTRALIZAR ATRIBUIÇÃO DE RESPONSABILIDADE QUANDO O CLIENTE ASSIM DECIDE, SEM PERDER O LASTRO JURÍDICO
 - R12.7 — FATOR DE SIMULTANEIDADE É CONCEITO DE PROJETO, NÃO EXCLUSIVO DE DLM

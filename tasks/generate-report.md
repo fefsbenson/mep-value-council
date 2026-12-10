@@ -16,7 +16,7 @@
 | **molecule_ref** | `MOL-MVC-006` |
 | **checkpoint** | `REPORT_GENERATED` |
 | **input** | Todas reengenharias, auditoria normativa, state.json, design-system.yaml |
-| **output** | **PDF final pela skill `relatorio-tecnico-pdf`** (HTML-contrato é fonte, não entregável) |
+| **output** | **PDF final pela skill `mvc-relatorio-tecnico`** (HTML-contrato é fonte, não entregável) |
 | **action_items** | 8 steps |
 | **acceptance_criteria** | 8 criteria |
 
@@ -28,7 +28,7 @@ Categoria 10 (Obra M). Até 30/11/2026 este portão estava só no coordenador; p
 
 ## ⚠️ CONTRATO DE OUTPUT (VINCULANTE — ler antes de executar)
 
-O PDF é **SEMPRE** gerado pela skill `relatorio-tecnico-pdf` (pipeline ReportLab, design Tecnnika oficial).
+O PDF é **SEMPRE** gerado pela skill `mvc-relatorio-tecnico` (pipeline ReportLab, design da marca configurada).
 **NUNCA** via chromium / puppeteer / weasyprint / HTML→PDF improvisado. O HTML existe apenas como
 **fonte-contrato** (input da skill), jamais como entregável.
 
@@ -53,7 +53,7 @@ Ele consolida o procedimento, o comando canônico, a validação obrigatória e 
 ### Step 3: Produzir o HTML-CONTRATO (fonte da skill, NÃO entregável)
 Redigir o conteúdo usando as **classes semânticas da skill** (`section-header`, `metric-cards`, `calc-block`,
 `info/success/attention-box`, `phase-timeline`, `protection-flow`, `table`, `index`, `page-break`, etc.) —
-NÃO CSS livre. Ver `~/.claude/skills/relatorio-tecnico-pdf/REFERENCE/componentes.md`. Preencher com dados reais:
+NÃO CSS livre. Ver `.claude/skills/mvc-relatorio-tecnico/REFERENCE/componentes.md`. Preencher com dados reais:
 - {{project_name}}, {{client}}, {{location}}, {{date}}
 - Dashboard (metric-cards), dados do projeto, lista mestra
 - Cards de reengenharia (1 por item), consolidação financeira
@@ -61,13 +61,13 @@ NÃO CSS livre. Ver `~/.claude/skills/relatorio-tecnico-pdf/REFERENCE/componente
 - Salvar em `data/projects/{slug}/reports/{nome}-contrato.html`
 
 ### Step 4: Adaptar a META do gerador
-No topo de `~/.claude/skills/relatorio-tecnico-pdf/TEMPLATES/relatorio-html-antiorfao-reforcado.py`, ajustar
+No topo de `.claude/skills/mvc-relatorio-tecnico/TEMPLATES/relatorio-html-antiorfao-reforcado.py`, ajustar
 o dict `META`: código do documento, badges/título de capa, `emp_lines`, `kv` (emissão/revisão/elaborador),
 `sobre`, `signatures`, `sig_footer`, `logo_tk_src`, `logo_rm_src` (`__none__` se sem parceria).
 
 ### Step 5: Gerar o PDF PELA SKILL (comando canônico — NUNCA chromium)
 ```bash
-SKILL=~/.claude/skills/relatorio-tecnico-pdf
+SKILL=.claude/skills/mvc-relatorio-tecnico
 cd "$SKILL/TEMPLATES"
 RTP_WORK=/tmp/rtp-work "$SKILL/.venv/bin/python" relatorio-html-antiorfao-reforcado.py \
   "data/projects/{slug}/reports/{nome}-contrato.html" \
@@ -106,13 +106,13 @@ Depois, conferência visual no `pdf-vision` das páginas de tabelas/fluxogramas/
 | consumes | TK-DESIGN | Design system corporativo |
 | consumes | TK-STATE | Estado do projeto |
 | consumes | TK-BRIEFING | Briefing do projeto |
-| produces | TK-REPORT | **PDF final gerado pela skill `relatorio-tecnico-pdf`** (HTML-contrato é fonte) |
+| produces | TK-REPORT | **PDF final gerado pela skill `mvc-relatorio-tecnico`** (HTML-contrato é fonte) |
 
 ## Acceptance Criteria
 
-- [ ] **PDF gerado pela skill `relatorio-tecnico-pdf` (ReportLab)** — NÃO chromium/HTML→PDF
+- [ ] **PDF gerado pela skill `mvc-relatorio-tecnico` (ReportLab)** — NÃO chromium/HTML→PDF
 - [ ] HTML-contrato usa as classes semânticas da skill (não CSS livre)
-- [ ] Design Tecnnika oficial aplicado (capa, tipografia, badges, calc-blocks, assinatura)
+- [ ] Design da marca configurada aplicado (capa, tipografia, badges, calc-blocks, assinatura)
 - [ ] Todas reengenharias incluidas com dados completos
 - [ ] Dashboard financeiro com metricas corretas
 - [ ] Validação pdfplumber OK: 0 títulos órfãos, 0 tokens proibidos, 0 glifos quebrados
@@ -124,7 +124,7 @@ Depois, conferência visual no `pdf-vision` das páginas de tabelas/fluxogramas/
 Vol. 1 — Relatório de Reengenharias (diretoria/obra) com o componente `re-card` do motor oficial e campos enxutos
 (situação no projeto, proposta, embasamento, quantidade, pontos de atenção, "Para avançar", estimativa com selo);
 Vol. 2 — Análise Crítica de Projeto (projetista): pendências, alertas, padronização, informações a confirmar.
-Inconsistências de lista de material ficam em documento **interno** quando a Tecnnika fará o levantamento.
+Inconsistências de lista de material ficam em documento **interno** quando a empresa fará o levantamento.
 Imagens: Higgsfield para capa e aberturas; recortes anotados de prancha nas REs-chave. Referência:
 `data/projects/obra-a/reports/relatorio/` (`conteudo.py`, `build.py`, `build_interno.py`). Regras em
 `data/lessons-learned.md`, Categoria 22.
@@ -186,7 +186,7 @@ Imagens da página de validação passam por cópia limpa (R46.17). Implementaç
 ## TRAVAS DE LINGUAGEM AO CLIENTE (lições 49 e 50, 11/11/2026) — antes de entregar qualquer relatório
 
 1. O documento fala com a empresa: sem data de entrega, rodada de validação, "validado com o cliente", revisão de planilha,
-   histórico de revisões ou remissão a outro documento da Tecnnika. Pranchas e memoriais do projeto são citados (são a evidência).
+   histórico de revisões ou remissão a outro documento da empresa. Pranchas e memoriais do projeto são citados (são a evidência).
 2. Sem "sob cotação", "preço de varejo", "menor preço encontrado" ou pergunta de preço. Sem pergunta de norma ao projetista.
 3. Sem frase sobre o que existe na obra que não tenha prancha citável. Recorte tem de provar a frase do item.
 4. Figuras: `python scripts/figuras-termos-ocr.py <pasta das figuras>` com saída 0.

@@ -2,7 +2,7 @@
 
 # Dossiê E — HVAC: arsenal de reengenharia (engenharia de valor) e análise crítica de projeto
 
-**Para:** MEP Value Engineering Council (Tecnnika) — obras em SP (Enel, CBPMESP) e SC (CELESC, CBMSC)
+**Para:** MEP Value Engineering Council — obras em SP (Enel, CBPMESP) e SC (CELESC, CBMSC)
 **Data:** 20/10/2026 · **Autor:** agente da Missão E · **Status:** base de conhecimento, a conferir pelo engenheiro sênior
 
 **Legenda de confiança:** `[A]` = fonte primária lida (texto de norma/IT/IN, manual de fabricante, norma de concessionária); `[B]` = fonte secundária confiável (ABRAVA, catálogo ABNT, artigo técnico, guia de fabricante); `[C]` = inferência minha, cálculo próprio, blog ou fórum. `[SEM FONTE]` = não achei fonte e marquei como tal. "Item não confirmado" = sei a norma, não confirmei o número do item.

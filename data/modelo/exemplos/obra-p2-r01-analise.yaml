@@ -45,16 +45,13 @@ documento:
     signatures:
     - papel: Responsável técnico
       nome: Responsável Técnico (exemplo)
-      cargo: Eng. Eletricista — CREA-SP 5070833518
+      cargo: Eng. Eletricista — CREA-UF 0000000000
     sig_footer:
     - Análise Crítica de Projeto e do Levantamento — Documento Único de Pendências
     - Obra P2 — Indaiatuba/SP
     - 26 de novembro de 2026
-    logo_tk_src: skill:ASSETS/tecnnika_logo_branco.png
-    logo_rm_src: __none__
     assets_dir: skill:ASSETS
   metadados_pdf:
-    author: Tecnnika Sistemas Prediais
     subject: Análise Crítica de Projeto e do Levantamento
 fotos_pdf:
   largura_max: 1500
@@ -179,7 +176,7 @@ estrutura:
       como imprecisão: há quantidade, mas ela muda quando o projeto chegar. Os demais itens dependem de confirmação do projetista: a
       quantidade medida fica, e a resposta pode mudar a especificação de compra ou a quantidade indicada em cada item.</p>
   metodo: >-
-    <div class="info-box"><strong>Método.</strong> A Tecnnika fez o próprio levantamento, prancha a prancha: as quantidades foram medidas
+    <div class="info-box"><strong>Método.</strong> A empresa fez o próprio levantamento, prancha a prancha: as quantidades foram medidas
     e contadas no desenho de cada prancha vigente e multiplicadas pelo número de repetições da prancha (pavimentos e torres). Onde o
     desenho não trazia a informação, o levantamento adotou uma premissa (seção {secao:Premissas Adotadas no Levantamento}); o que não
     pôde ser estimado está na seção {secao:Itens Não Levantados por Falta de Informação}. As planilhas trazem quantidades de material;

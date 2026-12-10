@@ -8,25 +8,25 @@
 
 ## Regra-mãe (NON-NEGOTIABLE)
 
-**O PDF do relatório/laudo é SEMPRE gerado pela skill `relatorio-tecnico-pdf` (pipeline ReportLab, design
-Tecnnika oficial). NUNCA via chromium, puppeteer, weasyprint ou qualquer HTML→PDF improvisado.**
+**O PDF do relatório/laudo é SEMPRE gerado pela skill `mvc-relatorio-tecnico` (pipeline ReportLab, design
+da marca configurada). NUNCA via chromium, puppeteer, weasyprint ou qualquer HTML→PDF improvisado.**
 
 O entregável final é o **PDF da skill**. Um HTML só existe como **fonte-contrato** (input da skill), nunca
 como entregável. Chromium serve, no máximo, para pré-visualizar o HTML durante a redação — jamais para
 produzir o arquivo que vai ao cliente.
 
-> Por quê: chromium a partir de HTML reconstruído NÃO replica o padrão de design Tecnnika (capa, tipografia,
+> Por quê: chromium a partir de HTML reconstruído NÃO replica o padrão de design da marca configurada (capa, tipografia,
 > callouts, calc-blocks, assinatura). O operador corrigiu isso na marra em 2026-07-02. Não repetir.
 
 ---
 
 ## Onde a skill vive
 
-- Skill instalada: `~/.claude/skills/relatorio-tecnico-pdf/`
-- Documentação: `~/.claude/skills/relatorio-tecnico-pdf/SKILL.md` + `REFERENCE/` (componentes, anti-padrões)
+- Skill instalada: `.claude/skills/mvc-relatorio-tecnico/`
+- Documentação: `.claude/skills/mvc-relatorio-tecnico/SKILL.md` + `REFERENCE/` (componentes, anti-padrões)
 - Motor (persistido, com melhorias deste squad): `TEMPLATES/helpers.py` + `TEMPLATES/relatorio-html-antiorfao-reforcado.py`
-- venv dedicado (PEP 668): `~/.claude/skills/relatorio-tecnico-pdf/.venv` (reportlab, beautifulsoup4, pdfplumber, pillow)
-- Assets Tecnnika: `~/.claude/skills/relatorio-tecnico-pdf/ASSETS/`
+- venv dedicado (PEP 668): `.venv` (reportlab, beautifulsoup4, pdfplumber, pillow)
+- Identidade (cores, logo, fontes): `.claude/skills/mvc-relatorio-tecnico/ASSETS/`
 
 Se a skill não estiver instalada, instalar a partir do pacote do operador antes de gerar (NÃO improvisar).
 
@@ -59,7 +59,7 @@ código do documento, badges/título da capa, `emp_lines`, `kv` (emissão, revis
 
 ### 3. Gerar o PDF pela skill (comando canônico)
 ```bash
-SKILL=~/.claude/skills/relatorio-tecnico-pdf
+SKILL=.claude/skills/mvc-relatorio-tecnico
 cd "$SKILL/TEMPLATES"
 RTP_WORK=/tmp/rtp-work "$SKILL/.venv/bin/python" relatorio-html-antiorfao-reforcado.py \
   "data/projects/{slug}/reports/{nome}-contrato.html" \
@@ -89,7 +89,7 @@ disclaimers) — confirmar que renderizaram sem sobreposição e sem órfão.
 
 ## Regras autoimpostas consolidadas (Categoria 13 — ver lessons-learned.md para o texto completo)
 
-- **R13.1** — Laudo/relatório em PDF = skill `relatorio-tecnico-pdf`. NUNCA chromium.
+- **R13.1** — Laudo/relatório em PDF = skill `mvc-relatorio-tecnico`. NUNCA chromium.
 - **R13.2** — Reconhecer ferramentas fornecidas pelo operador (a skill já foi entregue várias vezes).
 - **R13.3** — Fluxo A.2: rebrand de HTML estilizado → HTML-contrato com as classes da skill.
 - **R13.4** — venv dedicado por causa do PEP 668 (externally-managed).

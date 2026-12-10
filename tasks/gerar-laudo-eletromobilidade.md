@@ -14,7 +14,7 @@
 | **input** | relatório de medição das áreas comuns, planilha de leituras dos medidores das unidades, faturas da concessionária (≥ 6 meses), dados da entrada de energia, proposta contratada |
 | **output** | pasta de entrega: Índice + Laudo + Anexo Técnico + Relatório de Medição + Planilha (+ ART do operador) |
 | **implementação de referência** | `data/projects/obra-n/reports/laudo-f1/` e `.../medicao-empresap/` |
-| **modelo anterior** | `data/projects/obra-h/` (Tecnnika, trafo próprio 500 kVA, operação coletiva) |
+| **modelo anterior** | `data/projects/obra-h/` (a empresa, trafo próprio 500 kVA, operação coletiva) |
 
 ## Regra-mãe
 
@@ -41,7 +41,7 @@ planilha sai de `calc.py` (R17.12) — nenhum valor digitado no HTML.
 
 ### Step 0 — Ler antes de tudo
 - `data/lessons-learned.md` (obrigatório) — em especial Categorias 7, 12, 13, 18 e 20.
-- `data/report-output-contract.md` — PDF SEMPRE pela skill `relatorio-tecnico-pdf` (nunca chromium).
+- `data/report-output-contract.md` — PDF SEMPRE pela skill `mvc-relatorio-tecnico` (nunca chromium).
 - A proposta contratada: os entregáveis prometidos definem a pasta de entrega.
 
 ### Step 1 — Levantar os insumos (sem carregar prancha no contexto principal — R8.1)
@@ -58,7 +58,7 @@ planilha sai de `calc.py` (R17.12) — nenhum valor digitado no HTML.
 2. **Cabo × disjuntor da entrada**: Cu EPR/XLPE 90 °C (~299 A @120 mm²) → disjuntor limita; PVC 70 °C
    (~239 A) → cabo limita.
 3. **FC das unidades** conforme a escala (160 un → 0,25; 20 un → 0,20) (R12.14).
-4. **Identidade/emissor** (Tecnnika, Empresa P ou dupla) — seguir quem emitiu a proposta contratada.
+4. **Identidade/emissor** (a empresa, Empresa P ou dupla) — seguir quem emitiu a proposta contratada.
 5. **Autoria de relatório de terceiro** reproduzido: quem assina, se há crédito. Selo/certificação de
    terceiro (ex.: ISO 9001) SEMPRE sai — mantê-lo seria declaração falsa do emissor.
 6. Dados de caracterização: coberturas (DJ maior), vagas, pavimento dos pontos. Sem resposta → usar o

@@ -1,10 +1,10 @@
 # MEP Value Council — squad de instalações prediais
 
-Squad de agentes da Tecnnika para **instalações prediais**: levantamento de quantitativos de todas as disciplinas
+Squad de agentes para **instalações prediais**: levantamento de quantitativos de todas as disciplinas
 (elétrica com telecom e SPDA, hidráulica, climatização, PCI e gás, viário), preço, EAP, análise crítica do projeto,
 reengenharia, projeto elétrico de unidade, provisória de canteiro, quadros, laudo de recarga de veículo elétrico,
 cotação de climatização, resposta a aditivo e revisões de projeto. Roda no **Claude Code** com **Python 3.10+**, sem
-nenhum outro framework. Versão 1.46.0 (`config.yaml`).
+nenhum outro framework. Versão 1.47.0 (`config.yaml`).
 
 ## Como ativar
 
@@ -52,6 +52,16 @@ Uma menção como `@hydro-specialist` num arquivo da squad quer dizer "o agente 
 - Nada vai para a pasta da obra sem o selo de `python scripts/portao.py`.
 - Os textos citam obras como "Obra A" e "Construtora C": são exemplos anonimizados das lições, não dados reais.
 
+## Marca e instalação
+
+- Instalação de tudo que a squad usa: `python ferramentas/instalar.py` (conferir sem instalar: `--conferir`).
+- Antes do primeiro relatório ou proposta em PDF: `python scripts/marca.py conferir`. Sem `MARCA OK`, rodar a skill
+  `/mvc-configurar-marca`, que pede o design system e o logo e grava `marca/marca.yaml`. Nenhum gerador tem nome,
+  cor ou logo de empresa fixo: tudo vem de `scripts/marca.py`.
+- Skills do pacote: `mvc-relatorio-tecnico` (relatório, laudo, parecer), `mvc-proposta-tecnica` (proposta),
+  `mvc-configurar-marca` e `ler-dwg` (DWG: `.claude/skills/ler-dwg/ler-dwg inventario ARQ.dwg`, ou `ler-dwg.cmd` no
+  Windows).
+
 ## Configuração
 
 Variáveis de ambiente, todas opcionais:
@@ -59,8 +69,11 @@ Variáveis de ambiente, todas opcionais:
 | Variável | Uso | Padrão |
 |---|---|---|
 | `MVC_PYTHON` | Python com as bibliotecas do `requirements.txt` (portão, regressão) | o Python que roda o script |
-| `CADCRAFT_CLI` | binário `cadcraft-cli` para desenhar as folhas do projeto elétrico | `cadcraft-cli` no PATH |
+| `MVC_MARCA` | arquivo da marca (cores, logo, responsável técnico) | `marca/marca.yaml` |
+| `CADCRAFT_CLI` | binário `cadcraft-cli` para desenhar as folhas do projeto elétrico | o que o instalador baixou em `ferramentas/bin/cadcraft/`, depois o PATH |
+| `ODA_CONVERTER` | ODA File Converter, para ler DWG | o que o instalador pôs (Arquivos de Programas, Aplicativos ou `ferramentas/bin/oda/`) |
 | `MVC_BIBLIOTECA` | biblioteca local de manuais, índices de obras e projetos (fora do pacote) | `./biblioteca` |
 | `MVC_SHX_FONTES` | pasta de fontes SHX para ler texto de DWG | — |
-| `MVC_DWG_TOOLS` | ferramentas de leitura de DWG (`dwg_ler`, `dwg_indice`) | `~/.local/share/dwg-tools` |
+| `MVC_DWG_TOOLS` | ferramentas de leitura de DWG (`dwg_ler`, `dwg_indice`) | `.claude/skills/ler-dwg/scripts` |
+| `LER_DWG_CACHE` | cache das conversões de DWG | `~/.cache/dwg-ler` |
 | `MVC_DEBUG_DIR` | imagens de depuração de `levantamento-simbolos.py` | `/tmp` |

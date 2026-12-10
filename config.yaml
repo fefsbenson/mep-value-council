@@ -24,10 +24,10 @@ capabilities:
 
 pack:
   name: mep-value-council
-  version: 1.46.0
+  version: 1.47.0
   short-title: MEP Value Engineering Council
   description: >-
-    Squad de instalações prediais da Tecnnika. Levanta quantitativos de todas as disciplinas (elétrica com
+    Squad de instalações prediais. Levanta quantitativos de todas as disciplinas (elétrica com
     telecom e SPDA, hidráulica, climatização, PCI e gás, viário), precifica, monta a EAP, faz a análise crítica
     do projeto e a reengenharia por frentes, projeta a elétrica de unidade, a provisória de canteiro e quadros,
     emite laudo de recarga de veículo elétrico, cota climatização, responde aditivos e acompanha as revisões de
@@ -210,7 +210,7 @@ components:
     - id: generate-report
       file: tasks/generate-report.md
       agent: council-chief
-      description: "Relatório de reengenharias em PDF pela skill relatorio-tecnico-pdf (contrato em data/report-output-contract.md), só depois da validação aplicada."
+      description: "Relatório de reengenharias em PDF pela skill mvc-relatorio-tecnico (contrato em data/report-output-contract.md), só depois da validação aplicada."
     - id: projetar-eletrica
       file: tasks/projetar-eletrica.md
       agent: council-chief
@@ -222,7 +222,7 @@ components:
     - id: projetar-quadro
       file: tasks/projetar-quadro.md
       agent: council-chief
-      description: "Projeto de quadro (novo ou miolo de retrofit) para o fabricante: decisoes com o operador, rascunho interativo, desenhos em escala pelo motor scripts/diagramas_eletricos.py (unifilar, ligacao, frontal, lateral), render 3D e capa no Higgsfield, PDF Tecnnika por scripts/quadro-fabricante-pdf.py (gerador oficial importado, validacao de ocupacao). Padrao-ouro: data/projects/obra-n/reports/retrofit-quadro-elevadores/projeto-miolo/"
+      description: "Projeto de quadro (novo ou miolo de retrofit) para o fabricante: decisoes com o operador, rascunho interativo, desenhos em escala pelo motor scripts/diagramas_eletricos.py (unifilar, ligacao, frontal, lateral), render 3D e capa no Higgsfield, PDF na marca configurada por scripts/quadro-fabricante-pdf.py (gerador oficial importado, validacao de ocupacao). Padrao-ouro: data/projects/obra-n/reports/retrofit-quadro-elevadores/projeto-miolo/"
     - id: cotar-climatizacao
       file: tasks/cotar-climatizacao.md
       agent: council-chief
@@ -238,7 +238,7 @@ components:
     - id: gerar-proposta
       file: tasks/gerar-proposta.md
       agent: council-chief
-      description: "Proposta comercial Tecnnika em PDF, de obra única ou de pacote. A geradora oficial (squad × skill proposta-tecnnika) é decisão do operador em aberto."
+      description: "Proposta comercial em PDF, na marca configurada, de obra única ou de pacote. A geradora oficial (squad × skill mvc-proposta-tecnica) é decisão do operador em aberto."
 
   templates:
     - id: brief-agente-levantamento
@@ -258,7 +258,7 @@ components:
       description: "Página de validação das reengenharias, rota alternativa à página com banco"
     - id: final-report-tmpl
       file: templates/final-report-tmpl.html
-      description: "HTML-contrato do relatório de reengenharias: fonte da skill relatorio-tecnico-pdf, não entregável"
+      description: "HTML-contrato do relatório de reengenharias: fonte da skill mvc-relatorio-tecnico, não entregável"
     - id: eletrica-simbologia-notas-carimbo
       file: templates/eletrica-simbologia-notas-carimbo.md
       description: "Simbologia, notas e carimbo do projeto elétrico autoral"
@@ -313,7 +313,7 @@ components:
     - id: report-output-contract
       file: data/report-output-contract.md
       binding: true
-      description: "CONTRATO VINCULANTE: todo output de relatorio/laudo em PDF usa a skill relatorio-tecnico-pdf (ReportLab). NUNCA chromium. Ler antes de generate-report."
+      description: "CONTRATO VINCULANTE: todo output de relatorio/laudo em PDF usa a skill mvc-relatorio-tecnico (ReportLab). NUNCA chromium. Ler antes de generate-report."
     - id: licoes-nucleo
       file: data/licoes-nucleo.md
       description: "As 30 regras que valem em toda obra e fase; o coordenador lê na ativação"
@@ -332,14 +332,14 @@ components:
 
 external_dependencies:
   report_pdf_engine:
-    skill: relatorio-tecnico-pdf
-    path: "~/.claude/skills/relatorio-tecnico-pdf"
-    venv: "~/.claude/skills/relatorio-tecnico-pdf/.venv"
+    skill: mvc-relatorio-tecnico
+    path: ".claude/skills/mvc-relatorio-tecnico"
+    venv: ".venv"
     generator: "TEMPLATES/relatorio-html-antiorfao-reforcado.py"
     binding: true
     scope: "Qualquer output de relatorio/laudo tecnico em PDF (task generate-report e afins)."
     rule: >-
-      O PDF do relatorio e SEMPRE gerado por esta skill (pipeline ReportLab, design Tecnnika oficial).
+      O PDF do relatorio e SEMPRE gerado por esta skill (pipeline ReportLab, design da marca configurada).
       NUNCA via chromium/puppeteer/weasyprint/HTML->PDF improvisado. O HTML e fonte-contrato (input),
       nunca o entregavel. Procedimento completo e validacao obrigatoria em data/report-output-contract.md.
     forbidden:

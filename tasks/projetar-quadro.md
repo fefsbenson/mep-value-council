@@ -14,7 +14,7 @@ surpreendeu… isso aqui é um padrão nosso para a gente fazer tudo parecido co
 | **responsible_executor** | @council-chief (decisões técnicas com o operador, desenhos, documento) |
 | **execution_type** | `Agent` + motor de desenho (`scripts/diagramas_eletricos.py`) + gerador (`scripts/quadro-fabricante-pdf.py`) |
 | **input** | proposta ganha ou escopo · fotos e croqui da vistoria · decisões do operador (disjuntores, cabos, alimentações, o que fica e o que sai) |
-| **output** | rascunho interativo validado (Artifact) · desenhos SVG/PNG (unifilar, ligação, frontal e lateral em escala) · render 3D ilustrativo · PDF Tecnnika para o fabricante · registro no `state.json` |
+| **output** | rascunho interativo validado (Artifact) · desenhos SVG/PNG (unifilar, ligação, frontal e lateral em escala) · render 3D ilustrativo · PDF na marca configurada para o fabricante · registro no `state.json` |
 | **implementação de referência** | `data/projects/obra-n/reports/retrofit-quadro-elevadores/projeto-miolo/` (`desenhos.py`, `meta.py`, `miolo-fabricante-contrato.html`, `projeto-miolo.html`, `figuras/`, `higgsfield/`) |
 
 ## Ferramentas
@@ -23,8 +23,8 @@ surpreendeu… isso aqui é um padrão nosso para a gente fazer tudo parecido co
 |---|---|
 | `scripts/diagramas_eletricos.py` | motor de desenho: `Folha` (cabeçalho + carimbo + `salvar` 400 dpi), primitivas `T L R C E` em mm, símbolos `disjuntor` (× + lâmina + polos) e DR (elipse), componentes em escala `mccb`, `modular` (dj, ddr, sdm, sst, res), `canaleta`, `barramento`, `bornes`, cotas `cota_h`/`cota_v`. `configurar(codigo, rev, pasta)` define carimbo e saída |
 | `desenhos.py` (por projeto) | copia o do padrão-ouro e troca dados e posições: `unifilar()`, `ligacao()`, `frontal()` com o dicionário `LAY` de posições em mm da placa, `lateral()` |
-| `scripts/quadro-fabricante-pdf.py PASTA` | importa o gerador OFICIAL da skill `relatorio-tecnico-pdf` (nunca cópia, R18.19), aplica `PASTA/meta.py`, gera em duas passadas, valida (tokens, glifos, margem, órfão, ocupação por página) e grava `conferir-paginas.png`. Sai 1 se houver erro |
-| venv da skill | `~/.claude/skills/relatorio-tecnico-pdf/.venv` (tem `cairosvg`); rodar os dois scripts com esse Python |
+| `scripts/quadro-fabricante-pdf.py PASTA` | importa o gerador OFICIAL da skill `mvc-relatorio-tecnico` (nunca cópia, R18.19), aplica `PASTA/meta.py`, gera em duas passadas, valida (tokens, glifos, margem, órfão, ocupação por página) e grava `conferir-paginas.png`. Sai 1 se houver erro |
+| venv da skill | `.venv` (tem `cairosvg`); rodar os dois scripts com esse Python |
 | Higgsfield (`gpt_image_2_5`, high, 2k) | render 3D e capa, com o recorte da placa da vista frontal como `image_references` |
 
 ## Fluxo

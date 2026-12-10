@@ -1,8 +1,9 @@
+import os
 # -*- coding: utf-8 -*-
 """diagramas_eletricos — motor de desenho técnico de quadros elétricos do MEP Value Council.
 
 Primitivas em SVG com unidade = mm (1:1 na folha), rasterizadas pelo cairosvg a 400 dpi para o PDF da
-skill relatorio-tecnico-pdf (largura útil de figura: 150 mm). Fonte Liberation Sans (métrica Helvetica).
+skill mvc-relatorio-tecnico (largura útil de figura: 150 mm). Fonte Liberation Sans (métrica Helvetica).
 Padrão-ouro: data/projects/obra-n/reports/retrofit-quadro-elevadores/projeto-miolo/ (TNK-202610-073).
 Task: tasks/projetar-quadro.md · Lições: Categoria 28.
 
@@ -22,6 +23,21 @@ import html
 from pathlib import Path
 
 import cairosvg
+
+def _marca_mod():
+    """scripts/marca.py: nome e logo da marca configurada (/mvc-configurar-marca)."""
+    import sys as _s
+    _d = os.path.dirname(os.path.abspath(__file__))
+    while _d != os.path.dirname(_d) and not os.path.exists(os.path.join(_d, 'marca.py')):
+        _d = os.path.dirname(_d)
+    if _d not in _s.path:
+        _s.path.insert(0, _d)
+    import marca
+    return marca
+
+
+EMPRESA = _marca_mod().nome_empresa()
+
 
 DOC = {"codigo": "TNK-AAAAMM-NNN", "rev": "R00", "saida": "figuras"}
 
@@ -110,7 +126,7 @@ def cabecalho(f, titulo, sub):
 def carimbo(f, folha, titulo, escala):
     y = f.h - 11
     R(f, 1, y, f.w - 2, 10, fill=G100, stroke=NAVY, sw=0.3)
-    cols = [(1, 30, "TECNNIKA", "Sistemas Prediais"),
+    cols = [(1, 30, "EMPRESA", EMPRESA),
             (31, 44, "DOCUMENTO", f"{DOC['codigo']} · {DOC['rev']}"),
             (75, 40, "DESENHO", titulo),
             (115, 17, "ESCALA", escala),
@@ -119,9 +135,9 @@ def carimbo(f, folha, titulo, escala):
         if x > 1:
             L(f, x, y, x, y + 10, NAVY, 0.25)
         T(f, x + 2, y + 3.6, lbl, 1.7, fill=G400, weight="bold", ls=0.1)
-        T(f, x + 2, y + 7.6, val, 2.2 if lbl != "TECNNIKA" else 2.0,
+        T(f, x + 2, y + 7.6, val, 2.2 if lbl != "EMPRESA" else 2.0,
           weight="bold" if lbl in ("DESENHO", "DOCUMENTO") else "normal",
-          fill=NAVY_DK if lbl != "TECNNIKA" else G600)
+          fill=NAVY_DK if lbl != "EMPRESA" else G600)
     T(f, 33, y + 3.6, "", 1.7)
 
 

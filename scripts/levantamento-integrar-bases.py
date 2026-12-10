@@ -15,6 +15,21 @@ import argparse, collections, glob, json, os, re, subprocess, sys
 
 import yaml
 
+def _marca_mod():
+    """scripts/marca.py: nome e logo da marca configurada (/mvc-configurar-marca)."""
+    import sys as _s
+    _d = os.path.dirname(os.path.abspath(__file__))
+    while _d != os.path.dirname(_d) and not os.path.exists(os.path.join(_d, 'marca.py')):
+        _d = os.path.dirname(_d)
+    if _d not in _s.path:
+        _s.path.insert(0, _d)
+    import marca
+    return marca
+
+
+EMPRESA = _marca_mod().nome_empresa()
+
+
 SCR = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser()
 ap.add_argument("--config", required=True); ap.add_argument("--saida"); ap.add_argument("--rev", default="R00")
@@ -388,7 +403,7 @@ if "ELE" in so:
     spec = {"modelo": os.path.join(BASES, CFG["bases"]["ELE"]), "saida": arq("ELE", a.rev), "textos": TEXTOS,
             "levantamento": [l3, l4, l5], "consolidadas": [cons],
             "textos_celula": [{"xml": "xl/worksheets/sheet6.xml", "celulas": cel},
-                              {"xml": "xl/worksheets/sheet9.xml", "celulas": {"A2": OB["titulo"], "A3": f"Tecnnika Sistemas Prediais   |   {sum(1 for o in LM if o['disciplina'] in disc_lm)} pranchas de {c['pranchas_txt']}"}}],
+                              {"xml": "xl/worksheets/sheet9.xml", "celulas": {"A2": OB["titulo"], "A3": f"{EMPRESA}   |   {sum(1 for o in LM if o['disciplina'] in disc_lm)} pranchas de {c['pranchas_txt']}"}}],
             "listas_texto": [{"xml": "xl/worksheets/sheet2.xml", "manter_ate": 4,
                               "blocos": secoes_texto(c_e["secoes"], 5, [8, 9]) + [{"modelo": 18, "valores": {}}, {"modelo": 19, "valores": {"B": "EXCLUSÕES"}, "mesclar": "B:C"},
                                          {"modelo": 20, "valores": {"B": "Itens não levantados:"}, "mesclar": "B:C"}, {"modelo": 21, "valores": {"B": "Nº", "C": "ITEM EXCLUÍDO"}}]
